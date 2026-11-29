@@ -1,0 +1,10 @@
+{
+ "url": "rpc",
+ "method": "POST",
+ "requestBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getMultipleAccounts\",\"params\":[[\"Bg4M3QWtpi416fb1njZrXBmusBNav1XsDRc6izxXpump\"],{\"encoding\":\"jsonParsed\",\"commitment\":\"confirmed\"}]}",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7ImNvbnRleHQiOnsic2xvdCI6NDc1NTM3Njc1LCJhcGlWZXJzaW9uIjoiNC4zLjAtYWxwaGEuMiJ9LCJ2YWx1ZSI6W3sibGFtcG9ydHMiOjE0NjE2MDAsImRhdGEiOnsicHJvZ3JhbSI6InNwbC10b2tlbiIsInBhcnNlZCI6eyJpbmZvIjp7ImRlY2ltYWxzIjo2LCJmcmVlemVBdXRob3JpdHkiOm51bGwsImlzSW5pdGlhbGl6ZWQiOnRydWUsIm1pbnRBdXRob3JpdHkiOm51bGwsInN1cHBseSI6Ijk5OTk4NDU5NjcyODUyNCJ9LCJ0eXBlIjoibWludCJ9LCJzcGFjZSI6ODJ9LCJvd25lciI6IlRva2Vua2VnUWZlWnlpTndBSmJOYkdLUEZYQ1d1QnZmOVNzNjIzVlE1REEiLCJleGVjdXRhYmxlIjpmYWxzZSwicmVudEVwb2NoIjoxODQ0Njc0NDA3MzcwOTU1MTYxNSwic3BhY2UiOjgyfV19LCJpZCI6MX0="
+}

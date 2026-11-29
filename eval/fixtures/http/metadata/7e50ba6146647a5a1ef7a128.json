@@ -1,0 +1,9 @@
+{
+ "url": "https://ipfs.filebase.io/ipfs/QmQCtnpgSkm1xuvxkP8CV1YxCHvspAi5C9HEio6p9rc3f1",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiRklTSCBOIENISVBTIiwic3ltYm9sIjoiQ0hJUFBZIiwiZGVzY3JpcHRpb24iOiJUaGUgT3JpZ2luYWwgRmlzaCBOIENoaXAgY29pbiBvbiBTb2xhbmEiLCJpbWFnZSI6Imh0dHBzOi8vY2YtaXBmcy5jb20vaXBmcy9RbWRpSGNFNkZyNkg4cXN5UHR4Y29kVVR2ZHNmSlZTNWlHMjl5c0d6TnNiS0xlIiwic2hvd05hbWUiOnRydWUsImNyZWF0ZWRPbiI6Imh0dHBzOi8vcHVtcC5mdW4ifQ=="
+}

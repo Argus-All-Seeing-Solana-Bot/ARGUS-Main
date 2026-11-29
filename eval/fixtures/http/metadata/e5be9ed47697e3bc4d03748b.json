@@ -1,0 +1,9 @@
+{
+ "url": "https://pump.mypinata.cloud/ipfs/QmdXsgzsY4LpnQ1Ji3cKDbYPXuEvycmVAkrLUvPXz3E6Xg",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiMS4yMSBHaWdhd2F0dHMgIiwic3ltYm9sIjoiMS4yMSIsImRlc2NyaXB0aW9uIjoiTm8sIG5vLCBubywgbm8sIG5vLCB0aGlzIHN1Y2tlcidzIGVsZWN0cmljYWwsIGJ1dCBJIG5lZWQgYSBudWNsZWFyIHJlYWN0aW9uIHRvIGdlbmVyYXRlIHRoZSAxLjIxIGdpZ2F3YXR0cyBvZiBlbGVjdHJpY2l0eSBJIG5lZWQiLCJpbWFnZSI6Imh0dHBzOi8vY2YtaXBmcy5jb20vaXBmcy9RbVdvakduQXY2SnNXbzVZVFFqSDRqS3ZFbkJXVDNTUTRSNGg4NEFGRTZLSmNYIiwic2hvd05hbWUiOnRydWUsImNyZWF0ZWRPbiI6Imh0dHBzOi8vcHVtcC5mdW4ifQ=="
+}

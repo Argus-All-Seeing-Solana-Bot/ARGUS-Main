@@ -1,0 +1,9 @@
+{
+ "url": "https://api.dexscreener.com/latest/dex/search?q=GIGAAAA",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "bodyBase64": "eyJzY2hlbWFWZXJzaW9uIjoiMS4wLjAiLCJwYWlycyI6W119"
+}

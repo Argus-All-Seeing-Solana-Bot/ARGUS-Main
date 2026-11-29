@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turn on the Argus button</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <style>
+    body { align-items: center; justify-content: center; }
+    .enable { flex: none; display: block; width: min(440px, 92vw); margin: auto; padding: 32px 28px 28px; text-align: center;
+      background: linear-gradient(180deg, var(--obsidian-2), var(--obsidian-1)); border: 1px solid var(--ivory-line-2);
+      border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(122,60,240,.08); }
+    .enable .orb { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 18px; box-shadow: 0 0 0 1px var(--ivory-line), 0 0 60px var(--violet-glow); }
+    .enable h1 { font-size: 21px; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .enable p { color: var(--ivory-2); margin: 0 0 18px; }
+    .facts { list-style: none; text-align: left; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
+    .facts li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--obsidian-0); border: 1px solid var(--ivory-line); color: var(--ivory-2); font-size: 12.5px; }
+    .facts svg { width: 16px; height: 16px; color: var(--mint); margin-top: 1px; }
+    .enable .btn { flex: none; width: 100%; height: 46px; }
+    .status { min-height: 20px; margin-top: 14px; font-size: 12.5px; color: var(--ivory-3); }
+    .status.ok { color: var(--mint); }
+    .status.err { color: var(--rose); }
+  </style>
+</head>
+<body>
+  <main class="enable">
+    <img class="orb" src="icons/logo.png" alt="">
+    <h1>Turn on the Argus button</h1>
+    <p>Adds the Argus eye to every post on X, so you can check a post right from your timeline.</p>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Chrome will ask to let Argus access x.com. That is what lets the button appear under posts.</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Argus reads a post only when you click its button.</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Turn it off any time from the Argus panel; the access is removed with it.</li>
+    </ul>
+    <button class="btn" id="allow">Allow and turn on</button>
+    <div class="status" id="status" role="status"></div>
+  </main>
+  <script src="enable.js" type="module"></script>
+</body>
+</html>

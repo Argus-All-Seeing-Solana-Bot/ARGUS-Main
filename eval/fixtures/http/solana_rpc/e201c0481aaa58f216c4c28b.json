@@ -1,0 +1,10 @@
+{
+ "url": "rpc",
+ "method": "POST",
+ "requestBody": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getMultipleAccounts\",\"params\":[[\"ELkJSMRUBboeBDKDaBzTfFzqZZ1hzqAASFzFK4wfDtz1\"],{\"encoding\":\"jsonParsed\",\"commitment\":\"confirmed\"}]}",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJqc29ucnBjIjoiMi4wIiwicmVzdWx0Ijp7ImNvbnRleHQiOnsic2xvdCI6NDc1NTM4MTkwLCJhcGlWZXJzaW9uIjoiNC4zLjAtYWxwaGEuMiJ9LCJ2YWx1ZSI6W3sibGFtcG9ydHMiOjI3MzgxMjAsImRhdGEiOnsicHJvZ3JhbSI6InNwbC10b2tlbi0yMDIyIiwicGFyc2VkIjp7ImluZm8iOnsiZGVjaW1hbHMiOjYsImV4dGVuc2lvbnMiOlt7ImV4dGVuc2lvbiI6Im1ldGFkYXRhUG9pbnRlciIsInN0YXRlIjp7ImF1dGhvcml0eSI6bnVsbCwibWV0YWRhdGFBZGRyZXNzIjoiRUxrSlNNUlVCYm9lQkRLRGFCelRmRnpxWloxaHpxQUFTRnpGSzR3ZkR0ejEifX0seyJleHRlbnNpb24iOiJ0b2tlbk1ldGFkYXRhIiwic3RhdGUiOnsiYWRkaXRpb25hbE1ldGFkYXRhIjpbXSwibWludCI6IkVMa0pTTVJVQmJvZUJES0RhQnpUZkZ6cVpaMWh6cUFBU0Z6Rks0d2ZEdHoxIiwibmFtZSI6IuC4geC4sOC4m+C4tOC4m+C4peC4suC4o+C5ieC4siIsInN5bWJvbCI6IktBUElQTEFSQSIsInVwZGF0ZUF1dGhvcml0eSI6bnVsbCwidXJpIjoiaHR0cHM6Ly9tZXRhLnRoZWNvbXBhbnlzb2wuZnVuL20vOTVlMDMxN2YwODk4NWZhMi5qc29uIn19XSwiZnJlZXplQXV0aG9yaXR5IjpudWxsLCJpc0luaXRpYWxpemVkIjp0cnVlLCJtaW50QXV0aG9yaXR5IjpudWxsLCJzdXBwbHkiOiI5OTk5OTk5OTk3MTk2NjkifSwidHlwZSI6Im1pbnQifSwic3BhY2UiOjQxMX0sIm93bmVyIjoiVG9rZW56UWRCTmJMcVA1VkVoZGtBUzZFUEZMQzFQSG5CcUNYRXBQeHVFYiIsImV4ZWN1dGFibGUiOmZhbHNlLCJyZW50RXBvY2giOjE4NDQ2NzQ0MDczNzA5NTUxNjE1LCJzcGFjZSI6NDExfV19LCJpZCI6MX0="
+}

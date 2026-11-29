@@ -1,0 +1,9 @@
+{
+ "url": "https://ipfs2.extraction.live/ipfs/CPV5kijeSj5ns5vWgH7attMfhKGQLaen2wXeqCDjpump",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiVGhpcyBpcyBGaW5lIiwiaW1hZ2UiOiJodHRwczovL3N0b3JhZ2UuZ29vZ2xlYXBpcy5jb20vZXh0cmFjdGlvbl9pbWFnZXMvdXBsb2Fkcy9pbWctMTc3OTg1MTM2NTc5Mi13aDBkeDUuanBnIiwic3ltYm9sIjoiRmluZSIsInR3aXR0ZXIiOiIiLCJ3ZWJzaXRlIjoiaHR0cHM6Ly93d3cucmVkZGl0LmNvbS9yL1RoZU1hdHBhdEVmZmVjdC9jb21tZW50cy8xamp1NWR2L3RoZV9vcmlnaW5hbF90aGlzX2lzX2ZpbmVfY29taWNfcGx1c190aGVfc2VxdWVsLyIsInRlbGVncmFtIjoiIiwiaW1hZ2VfdHlwZSI6InBuZyIsImRlc2NyaXB0aW9uIjoibWVtZWNvaW4ifQ=="
+}

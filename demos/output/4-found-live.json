@@ -1,0 +1,147 @@
+{
+ "demo": {
+  "name": "4-found-live",
+  "title": "Demo 4: a token outside the index, found by live search",
+  "post": {
+   "postId": "2126974640903840144",
+   "url": "https://x.com/BrianRoemmele/status/2126974640903840144",
+   "author": "BrianRoemmele",
+   "text": "Wow! Grok Bot Growth Is Exploding!\n\nGrok Bots Are On Track To Reach 100,000 Public Grok Bots in 120 days.\n\nThe growth I have tracked on Grok Bots has been staggering and https://t.co/q2kxAocmYm is your secret super power to keep up.\n\nWe have growth that already has surpassed the https://t.co/Xgc79BpumR",
+   "images": [
+    "https://pbs.twimg.com/media/HYSIKanbgAAgXKc.jpg"
+   ]
+  },
+  "hideMints": [
+   "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS"
+  ],
+  "expect": {
+   "verdict": [
+    "match",
+    "ambiguous"
+   ],
+   "mint": "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS"
+  }
+ },
+ "result": {
+  "postId": "2126974640903840144",
+  "status": "complete",
+  "verdict": "match",
+  "headline": "$GROK uses artwork resembling this image. That ties the token to the post; it is not proof the post endorses it.",
+  "candidates": [
+   {
+    "mint": "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS",
+    "program": "spl-token",
+    "name": "Grok Bot Growth",
+    "symbol": "GROK",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's image (found by live search).",
+      "detail": "Perceptual distance 0/64 (gradient 3/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/bcj1re7jb2tt8gy393guh4gozkzzif5jrycxgs6ji6uq",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "BCj1RE7JB2tT8GY393GUh4gozkZZiF5JRYcxGs6Ji6UQ",
+     "pairUrl": "https://dexscreener.com/solana/bcj1re7jb2tt8gy393guh4gozkzzif5jrycxgs6ji6uq",
+     "dexId": "bags",
+     "quoteSymbol": "SOL",
+     "priceUsd": 0.00002108,
+     "liquidityUsd": null,
+     "fdv": 21085.47,
+     "pairCreatedAt": "2026-11-29T09:41:53.000Z",
+     "fetchedAt": "2026-11-29T23:51:00.559Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRooCAABXRUJQVlA4IH4CAACwDgCdASpIAEgAPrVMnUonJCKhsfJLoOAWiWcA0Fm+sZ1bnLA0oLP4Hnht/6GP7913ySDZYec2flp7yJoWPbJz1jYR/kBNejYHba9X0KZpegYstDj09XjlZ6QDkGa2+xI3FqhSk+0mWDSZun+lvm29YUK1vvb3XI6eJZDF5AAA/vFdLFQCQmTS3+w8xrfGmJcD7E0+mpI4cKqbeLYG3bdea+7OyTsr+JinJPXfVBFCpEQ+Q2QTFwUL5leBcCaVjX8Us+g16fpdK3RPhZTMJSlx0vTsUEf5emQYMPsDhJNgf6oTvJdbxvb4zcA89VHcyz3Be5SKVWkwTWOPRSAEdl4N77gr8aNCC4azJHVjdI75uIQS4mn07cu7grlT2gap77AmvgR9Fq/ce9Xtr1pj2VQlbWaGylLusalzqMWzH2S7wCKaeII+i69NhzB/lafNiPxr/v4NUG26zBsxnd67De4cGiPbOpK/eeSCCP+UcBaoKgY8JeJlr+yn88IXMrTSAaaVn5E06uZiaRQ6Qrz86vQxIrk7UBEU27k6Z10dPOhl46C7PdxG27Mcay6/tmUMwJReMO7bWVJmtPAFEuFn1GWGIkHeLOepuE99iPyXgUFoTPqIhLrtVLwMSbC1JE3nlKxiegiW1s1iWUbM4qDNYFMwDX+DP7cLrXqHU/ooNzhy9/pU0LSOB3/C6bPRqZeTG1B73ajOYkPjBnLX5/zSDtO0UhUmU7HtArjYMxu9yGA5xMwjCIJzbT7F4rQu2OGDUVmHWifTe+1XdS5AL5megWsL0+l5zXvNe8x7H+cSn0ULDd2TiQYF6korBHqWKuwmcrpxZ7ltixvhQTKc/AAAAA==",
+    "indexed": true,
+    "description": "Wow! Grok Bot Growth Is Exploding! Grok Bots Are On Track To Reach 100,000 Public Grok Bots in 120 days. The growth I have tracked on Grok Bots has been staggering and is your secret super power to keep up. We have growth that already has surpassed the",
+    "links": [],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.00002108
+   }
+  ],
+  "weakLeads": [],
+  "addresses": [],
+  "conflicts": [],
+  "images": [
+   {
+    "index": 0,
+    "scope": "post",
+    "state": "hashed",
+    "message": "Hashed 1556×2048.",
+    "thumb": "data:image/webp;base64,UklGRoQCAABXRUJQVlA4IHgCAAAQDgCdASpIAEgAPrFMnUmnJKKkMfSboOAWCWcA0Fh5RkjORHC6sVu9FZiDmcg01el/scFYn9z+IA5oghxfcRT49fE12IHjfny/QZ0H1YDUAhpp34ufMZZSjpV6gFP0NvbsyrxzGAdIZmxX7akutQ9k+oRCqZn3v2WQAP7xXAhGVsdyxfvUPJVGryvX7pjTRw4jMKL35ubYCS3Y+g/jrrZaSSqoexqNlyQMI0Gg345fSgyvAuCv56FgX5nar0/S+lpM1aEtH2Yav3/iekvkcbd+PEZgUzDEuselsD/Ga/uxldRsKj/ME7a/06ZoMRBUOBHL5RuKhmT/Mo8PgWV6Y2REl20qVoqs4yTmyzNO63SNxOH57YPf3oPZCjA+UkGCEbcmuttRjO9aTiLnuK4rkLntX2wdABJhvkuB/W+sABOgBuLfZ1GfbZvAgm9scdsd9Sv1EaLFhu2bZL3DRTPIkPHbr/zYJ5OOE8noHIJoCixzP+LtAmz//VM9WSTcvZNHAqXfc/ITC0xbz3O4P7FV+PO0xOUrTBWOcQYagwhfodBu6yaBUV4CxfAPRLfQ59wgMYw+/IjYZjVFarQ7uGuzrWhQF4s5vOHeXTPyzT8HVqxHOlTF49MY2pSsYmyq+r9hlXyS1iL3G5TwcEh3b2BEp03vHZdgKc4rK/zALe109kr52UUwbwUH9bor+7srGDvsfMB67nRuTV+t438UCupL4nL7jrbZIm/UzkwYYw1mDmy6g/ygvl+RsxXhYwKKJ68+a3Zsvgq7JNH2sL0+SwaObQrGjQ0YOtMYhS3dk3oqGabODrjST8nGmrU8BI2d/vZfJ9n8+8biemAAAA=="
+   }
+  ],
+  "providers": [
+   {
+    "provider": "solana_rpc",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "dexscreener",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "post_images",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "link_resolver",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "token_metadata",
+    "state": "ok",
+    "message": "Helius DAS responded"
+   },
+   {
+    "provider": "launch_watcher",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   }
+  ],
+  "coverage": {
+   "tokens": 2124,
+   "tokensWithArtwork": 1648,
+   "artworks": 2096,
+   "artworkSources": {
+    "dexscreener-icon": 625,
+    "onchain-metadata": 1471
+   },
+   "oldestRefresh": "2026-11-29T20:42:40.863Z",
+   "newestRefresh": "2026-11-29T23:51:00.557Z",
+   "lastIndexRun": "2026-11-29T21:39:14.307Z"
+  },
+  "notes": [
+   "Matching artwork shows that a token uses this image. It does not show which token the artist endorsed, and an earlier pair does not either."
+  ],
+  "discovery": {
+   "ran": true,
+   "queries": [
+    "Wow Grok Bot Growth Is Exploding",
+    "Exploding",
+    "Growth",
+    "Public"
+   ],
+   "checked": 24,
+   "found": 1,
+   "added": 24
+  },
+  "elapsedMs": 3421,
+  "generatedAt": "2026-11-29T23:51:00.574Z"
+ }
+}

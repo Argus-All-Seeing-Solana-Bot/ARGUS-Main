@@ -1,0 +1,9 @@
+{
+ "url": "https://i.degencdn.com/ipfs/bafkreidh5jnc7d7rqqnzyh5wvbprki4kmsyw7vg7xo5g4np72lcyxpvzjy",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiSW5maW5pdGUgTW9uZXkgR2xpdGNoIiwic3ltYm9sIjoiSU1HIiwiZGVzY3JpcHRpb24iOiJJbmZpbml0ZSBNb25leSBhdCBZb3VyIERpc3Bvc2FsIiwiaW1hZ2UiOiJodHRwczovL2kuZGVnZW5jZG4uY29tL2lwZnMvYmFma3JlaWNxdWNuaG0zc2FhYzN1eXpuaWVncG5xbGYyaW94dWZ5YW5sbWN3ZmJ4ZnFmbXEzanFneG0ifQ=="
+}

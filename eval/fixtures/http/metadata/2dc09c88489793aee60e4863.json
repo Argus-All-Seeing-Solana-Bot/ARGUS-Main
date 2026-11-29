@@ -1,0 +1,9 @@
+{
+ "url": "https://m.rapidlaunch.io/m/OVP1MFq9v",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiTG9yZCBBdXJhIiwic3ltYm9sIjoiQVVSQSIsInNob3dOYW1lIjp0cnVlLCJpbWFnZSI6Imh0dHBzOi8vbS5yYXBpZGxhdW5jaC5pby9pbWFnZXMvT1ZQMU1GcTl2LmpwZyIsImRlc2NyaXB0aW9uIjoiQ3JlYXRlZCBvbiBodHRwczovL3JhcGlkbGF1bmNoLmlvIiwiY3JlYXRlZE9uIjoiaHR0cHM6Ly9yYXBpZGxhdW5jaC5pbyIsInR3aXR0ZXIiOiJodHRwczovL3guY29tL2NhcHRhaW5fX2NydW5jaC9zdGF0dXMvMjEyMTM1MDQ2NTUzOTQyODU3OSIsIndlYnNpdGUiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PVA4NWZ4X0VDekJZIn0="
+}

@@ -1,0 +1,195 @@
+{
+ "demo": {
+  "name": "1-explicit-mint",
+  "title": "Demo 1: a post with an explicit mint (and another token claiming the post)",
+  "post": {
+   "postId": "2123409883467014330",
+   "url": "https://x.com/LittleBrownBoy_/status/2123409883467014330",
+   "author": "LittleBrownBoy_",
+   "text": "THIS IS GIGAAAA!!\n\nthere is a dog wif hat in snapmatic in GTA6. OMFG I CANT BELIEVE ITT!!\n\nTHIS IS LITERALLY DOG WIF HAT OF GTA6\n\nsolana:CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump https://t.co/DQXCOJFKzJ",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2123409823308070912/img/BZ8yFPRXc2dONC7A.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "match",
+    "conflict"
+   ],
+   "evidence": "explicit_address",
+   "mint": "CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump"
+  }
+ },
+ "result": {
+  "postId": "2123409883467014330",
+  "status": "complete",
+  "verdict": "match",
+  "headline": "$wifhat: Address appears in this post.",
+  "candidates": [
+   {
+    "mint": "CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump",
+    "program": "token-2022",
+    "name": "raccoonwifhat",
+    "symbol": "wifhat",
+    "verifiedMint": true,
+    "tier": "strong",
+    "evidence": [
+     {
+      "kind": "explicit_address",
+      "scope": "post",
+      "tier": "strong",
+      "label": "Address appears in this post."
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": "data:image/webp;base64,UklGRsYCAABXRUJQVlA4ILoCAABwDwCdASpIAEgAPp1InkqlpKKkpmrIsBOJYwDJ/kBeY6p9qswEJCaNVZWJHPSs/39XSiO85+x+RzGOV1RIBYUC/tPfcjQY2//hgn77FhXTpv/Sk/7XoH3bOLoQDVAgW5Rm96O/W1scJVffVC8P4EMNx+QPaIuuOy1DIxlO3Bw2jamf4YwA/u5uJfNpM0vfDuh/S6MDT/f1bTSCXH/21/G94hG4YJqHyz1yu0uKE2PQQ1uG21iGjusDlBSxH/ekUDIuZJuB1zI+J9Xw1mtWPDQ90w1oa/9GE0Zz/aLJj/kFNlyhleUnhT/BOZPl8vsiQh3zcmnT/lZrdwymDENA2W5GXwE/92fQlKgpWsSMeHsOb2nvynMealc6zVNpvWtypdHYAnPkPe6cQqOTrOgu1l7Z/8qvqwmXUiLIE8Mw6u6ABLj/j8U57UsvtxlfwJMJfdrxM/oZ39IPI72RP2bYYYMocKHw1tRyytVAemnw7cmIS+8B3JN4km5xbCk1QkBb8TIPi7ok3TeXH6IAqDr3sUEk36tp31LROaF8it1Fu6PnU6gsdWWwwrLgkC7nmF23wU9GLhvEcRPAJBLCQKrsvA1vudVO+7f12wV3wmqoxppKslHUeMBQheUG9Q3M0KGVkN0tX3z1l+gXhHiAm/BNTjdb39urQUfpArHUobCgKxrg2fGPImdBj3MX+arr1o6f/aaefGfZHk3p5Tg8na7txO96bXZZuvjj+euP+c8+nyNkd3SjfGivliKQj9WuacxZwDRiH8VQ5VTmkZ1I4bQpkBjcm+Sd8iVvLlwr5q7L5yL99/YwBvDGdrjR1CnG1nv4a97hFBvXMP+i8oqJwpfjlyaYBOLSLKiv6Cdum35fhQKd77YsSXgXMr0rzJfz198bS6jurl4saDxbts+M5F1i6VWM3uTvVaqtwEAAAA==",
+    "indexed": false,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "@raccoonwifhatme",
+      "url": "https://x.com/raccoonwifhatme"
+     },
+     {
+      "kind": "website",
+      "label": "raccoonwifhat.co",
+      "url": "https://raccoonwifhat.co/"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 983327144.999834,
+    "priceUsd": null
+   },
+   {
+    "mint": "DD9YaiEC1cyrztQ5aGSbwZZkRGxRm7Mh3Y7b2kfFpump",
+    "program": "token-2022",
+    "name": "Wifhat",
+    "symbol": "WIF",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "That is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/littlebrownboy_/status/2123409883467014330?a=TTZ4NG5Hyz-QLstSXMo&s=46"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/9xrvykbpcqh1npqwhvrdstht7rd5ejjphvspigbglgom",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "9xRvYkbPCQh1npQwhvRDStHt7rD5EjJpHVspiGBGLgom",
+     "pairUrl": "https://dexscreener.com/solana/9xrvykbpcqh1npqwhvrdstht7rd5ejjphvspigbglgom",
+     "dexId": "pumpswap",
+     "quoteSymbol": "TTWO",
+     "priceUsd": 0.00000281,
+     "liquidityUsd": 2944.56,
+     "fdv": 2700,
+     "pairCreatedAt": "2026-11-19T13:49:23.000Z",
+     "fetchedAt": "2026-11-29T23:50:47.463Z"
+    },
+    "artworkThumb": "data:image/webp;base64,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",
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @littlebrownboy_",
+      "url": "https://x.com/littlebrownboy_/status/2123409883467014330?a=TTZ4NG5Hyz-QLstSXMo&s=46"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 960869629.240112,
+    "priceUsd": 0.00000281
+   }
+  ],
+  "weakLeads": [],
+  "addresses": [
+   {
+    "address": "CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump",
+    "scope": "post",
+    "origin": "text",
+    "classification": "mint",
+    "program": "token-2022",
+    "message": "Token mint (Token-2022)."
+   }
+  ],
+  "conflicts": [
+   "Also tied to this post: another token links to it in their own metadata ($WIF). Check the token the post names."
+  ],
+  "images": [
+   {
+    "index": 0,
+    "scope": "post",
+    "state": "hashed",
+    "message": "Hashed 1200×675.",
+    "thumb": "data:image/webp;base64,UklGRqgFAABXRUJQVlA4IJwFAABQGACdASpIAEgAPrVWok0nJKMiJ7VaiOAWiUAWZ3leOHZ72LQPsUJ4N+SEHu0nql8Cfjgo/uR1hvf4wXcL0+D/nSSfHr+aBLXPVuyJQDvHi078KOD98jhF7p1SVY8GfUm8H3uTSJaO5gUTFw688zzUSH1dRHO6jhCIWUX1huPmO7zRzkn1r1mW7cudeSP6vZ2sT1EL4buvqrpz4FBBOxRMlwyXIlMK5iO4ZMv/lg43pFWGzKT3mbMnaCXuVLm1uS9VtCW7U8eeyN9Z4AD+9rd3PmhSXV/r8zLSnpl3MMiZGV9NWL40h6Teiq6jJHuISz3u5TjVSivo9wSDx9aA37Gp+MuFk6f48pz+FRZZEdiQfNuyYg+coHt24ho/zq6gthT8kJD/PdfQznscyvqV9An52BDLA2qGGCciWdRlcmE1kINOfINVbY5cVv3IWJbLz7HmGV3NKz5Qi/3VP6jTaIHNjaWGiMGRjpbO8paKnZ4ZvBsbnCjTnKHINd8bFCppQuhG/eGTlOP9W+Ol4jDGd2i3id4m+50nvsoUlOjMcyHHPPC4Vh+NOxZ3HX4t1nPUAM4wKtUfwmjdWu6jvuq1c17Xi7y8qzInjoL1mljyRFrzHUmPdTPiuhrTVwdOcW/bkPB3js2bNRlcJ/gGwqm2xDNYno1/w2jjnEdyJZj67q2GCW0hSMKs6+LD4d/GEYBRVtlCIFqE16iWEpf5tF+hjyTo5j7uxImqaKAIIyFFcizrhxaQC8YYhNehfBBCSzc1xJkVnUoCvG/AF/cyqSA5l2IhEKO2Dq1G8c9P8FRSVTG+EXp/NORdL77ltE9pIDd8knU0wex7W0pXCnFD9IyY1oItAc7XXIpNMzCG4L4rxf3bcS1tqH3IFOptv+j+YwF6X8qnm/hDwpscuKDZ9ScvufzQkWDpV4wYhcCK6wlgi9v6E3DHVRS34nbIRZUB8PPTth6s+LduzLbE3SaPrtP5T+nUCKl33/N4AvA/u2ysKrLilhMIVKH6HbIoabw9gXiWz0p05oJupvNXVR7dNg0RwlBzqHOGXk/akQlLEyfHdN1PLFQ7DLzhFPF3ApEJ7bg7gfrW0ubRpgKA/JuXimW1ZeL02FO8uRj7uO1pYZTe8bchjzA2XMc+cPqqCeznPVs3eSg75h5vgdcHzJf2zO5c1wRDD9E0GAJaKgIAN0GS9JiaS/ez3hf3IqoLa6VlKpzu3ps1RSxUd4DstMdweSrgR+r97jR72FoHROYKQGmTXcD8zYpg9bgBgaQXM2ZnapjClP6aiPNQmBDgnc+JMrQ9KPLfkeJeicmHsBPilVkR1YFaecRmah1/A3onqmrjdCb8Cb6mp773GeiMejUgPs8BYwvorMZS7bHDbBw9EPdsxHDPhBJropbOusYjBP0wTQXrm6ijx+xCyCas/WhLMene05dOGLojFcr/f+dsXqnuU2YyOBorXVJ9YZHny5cZpXLcyX9LtzH0qv+NOvxCT+wxHuY5ixo2XZBW4CXliL75fXNik7tF2Rj+imqVcVfdCWvIfOR3oUueiswEskuLQyQl9+MrUuKoX0Mo90inB1qOl70tY6zQJgN1C++kpV5J044uP84i8pQWnhA3uprcYSKq2PHBL4VYXJt77TLTxgs8Dzr9M5cJO5x7r/HIjOsxf3yPxi2tZscgKRLGvyX9JnfnO4j6s64dSLvPEtpk+XXcIdNVJ+9IKr+/leVXGCbQAHZ8VMshyD4RPPog2W8s7AUSP5eHIbW++vOqc1Kz7eJgcwVsVjp09+jQJjPdrhWTJ3LyVMBrqjhpVNn6DIN/T9ogEiFfUWCjGgQy6aHJFsWwgMvfhWK4WryWtYKQ8zW/ch+JXiYqFLJKi+rq+3VQYwdpVmwAyJnO2jc9OeEg+KjIpAPboMuqFzDQGDdnDAAAAA=="
+   }
+  ],
+  "providers": [
+   {
+    "provider": "solana_rpc",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "dexscreener",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "post_images",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "link_resolver",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "token_metadata",
+    "state": "ok",
+    "message": "Helius DAS responded"
+   },
+   {
+    "provider": "launch_watcher",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   }
+  ],
+  "coverage": {
+   "tokens": 2053,
+   "tokensWithArtwork": 1631,
+   "artworks": 2079,
+   "artworkSources": {
+    "dexscreener-icon": 625,
+    "onchain-metadata": 1454
+   },
+   "oldestRefresh": "2026-11-29T20:42:40.863Z",
+   "newestRefresh": "2026-11-29T23:50:47.462Z",
+   "lastIndexRun": "2026-11-29T21:39:14.307Z"
+  },
+  "notes": [],
+  "discovery": {
+   "ran": true,
+   "queries": [
+    "THIS IS GIGAAAA",
+    "GIGAAAA",
+    "BELIEVE"
+   ],
+   "checked": 24,
+   "found": 0,
+   "added": 24
+  },
+  "elapsedMs": 4061,
+  "generatedAt": "2026-11-29T23:50:47.478Z"
+ }
+}

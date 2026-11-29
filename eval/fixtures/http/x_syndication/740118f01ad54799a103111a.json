@@ -1,0 +1,9 @@
+{
+ "url": "https://cdn.syndication.twimg.com/tweet-result?id=2124991374768709833&token=REDACTED&lang=en",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "bodyBase64": "eyJfX3R5cGVuYW1lIjoiVHdlZXRUb21ic3RvbmUiLCJ0b21ic3RvbmUiOnsidGV4dCI6eyJlbnRpdGllcyI6W3siZnJvbV9pbmRleCI6NDIsInJlZiI6eyJfX3R5cGVuYW1lIjoiVGltZWxpbmVVcmwiLCJ1cmwiOiJodHRwczovL2hlbHAueC5jb20vcnVsZXMtYW5kLXBvbGljaWVzL25vdGljZXMtb24teCIsInVybF90eXBlIjoiRXh0ZXJuYWxVcmwifSwidG9faW5kZXgiOjUyfV0sInJ0bCI6ZmFsc2UsInRleHQiOiJUaGlzIHBvc3Qgd2FzIGRlbGV0ZWQgYnkgdGhlIHBvc3QgYXV0aG9yLiBMZWFybiBtb3JlIn19fQ=="
+}

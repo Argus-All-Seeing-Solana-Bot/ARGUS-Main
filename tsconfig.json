@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": ["node"] },
+  "include": ["shared/**/*.ts", "server/**/*.ts", "test/**/*.ts", "eval/**/*.ts", "scripts/**/*.ts"],
+  "exclude": ["test/extension/**"]
+}

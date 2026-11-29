@@ -1,0 +1,9 @@
+{
+ "url": "https://pump.mypinata.cloud/ipfs/QmP7urvSkffYWx7PGHxSFRS6yeFPCzhSxKrfVwY6jP6SkY",
+ "method": "GET",
+ "status": 403,
+ "headers": {
+  "content-type": "text/plain;charset=UTF-8"
+ },
+ "bodyBase64": "VGhlIG93bmVyIG9mIHRoaXMgZ2F0ZXdheSBkb2VzIG5vdCBoYXZlIHRoaXMgY29udGVudCBwaW5uZWQgdG8gdGhlaXIgUGluYXRhIGFjY291bnQuIEluIG9yZGVyIHRvIHZpZXcgdGhpcyBjb250ZW50LCBwbGVhc2UgcmVhY2ggb3V0IHRvIHRoZSBvd25lci4gLSBFUlJfSUQ6MDAwMDY="
+}

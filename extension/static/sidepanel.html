@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argus</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="app-header">
+    <img class="logo" src="icons/logo.png" alt="">
+    <div class="wordmark">Argus<small>Token finder for X posts</small></div>
+    <span class="status-pill" id="api-status" title="Argus API"><span class="dot"></span><span class="label">Checking</span></span>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="actions"></div>
+  <footer class="app-footer">Argus never asks you to connect a wallet.</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

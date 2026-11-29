@@ -1,0 +1,10 @@
+{
+ "url": "https://bafkreieyckjkt7sxhyavtwzlo2or4dgut4ljtcvmds4i2vsdyom4eqq3cu.ipfs.nftstorage.link/",
+ "method": "GET",
+ "status": 429,
+ "headers": {
+  "content-type": "text/plain; charset=utf-8",
+  "retry-after": "900"
+ },
+ "bodyBase64": "VGhpcyBJUEZTIGdhdGV3YXkgaXMgc3dpdGNoaW5nIHRvIGEgc2VydmljZSB3b3JrZXIgZ2F0ZXdheSBvbmx5LiBTZWUgaHR0cHM6Ly9nYXRld2F5Y2hhbmdlcy5pcGZzLmlvIy9pcGZzL2JhZmtyZWlleWNramt0N3N4aHlhdnR3emxvMm9yNGRndXQ0bGp0Y3ZtZHM0aTJ2c2R5b200ZXFxM2N1LyBmb3IgbW9yZSBpbmZvcm1hdGlvbi4K"
+}

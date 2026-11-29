@@ -1,0 +1,9 @@
+{
+ "url": "https://mobiusmind.mypinata.cloud/ipfs/bafkreiczen3xu7nqumvxpfbfataiap26iaw63lmrkehoneqq4k6zhnpune",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJjcmVhdGVkT24iOiJodHRwczovL3B1bXAuZnVuIiwiZGVzY3JpcHRpb24iOiIiLCJpbWFnZSI6Imh0dHBzOi8vbW9iaXVzbWluZC5teXBpbmF0YS5jbG91ZC9pcGZzL2JhZmtyZWlkZDI2a2RlbGFicWdsYzV0ZGd1eGxrdDR2aWU1cmMycHk1dzVoajR5YWMybjJxNG55Z2hxIiwibmFtZSI6ImJlbGlldmUiLCJzaG93TmFtZSI6dHJ1ZSwic3ltYm9sIjoiYmVsaWV2ZSIsInR3aXR0ZXIiOiJodHRwczovL3guY29tL2JlbGlldmVwZnNvbC9zdGF0dXMvMjEyNjY2NzU2OTA4ODA3Mzg1NiIsIndlYnNpdGUiOiJodHRwczovL3guY29tL0NyeXB0b19BbGNoL3N0YXR1cy8yMTI2MzExNjcwMDY2NTk3OTc1In0="
+}

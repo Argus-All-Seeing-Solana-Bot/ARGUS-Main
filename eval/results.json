@@ -1,0 +1,1233 @@
+{
+ "metrics": {
+  "sampleSize": 50,
+  "categories": {
+   "answerable": 38,
+   "held_out": 10,
+   "expected_without_artwork": 2,
+   "multiExpected": 3
+  },
+  "top3_all": {
+   "n": 12,
+   "d": 50
+  },
+  "top3_answerable": {
+   "n": 12,
+   "d": 38
+  },
+  "strongIncorrect_all": {
+   "n": 0,
+   "d": 50
+  },
+  "wrongCandidatesOnly_all": {
+   "n": 0,
+   "d": 50
+  },
+  "abstain_all": {
+   "n": 38,
+   "d": 50
+  },
+  "precision": {
+   "n": 12,
+   "d": 12
+  },
+  "abstain_answerable": {
+   "n": 26,
+   "d": 38
+  },
+  "abstain_unanswerable": {
+   "n": 12,
+   "d": 12
+  },
+  "verdicts": {
+   "no_reliable_match": 38,
+   "match": 9,
+   "ambiguous": 3
+  },
+  "partialLookups": 0,
+  "thresholds": {
+   "phash": 10,
+   "dhash": 14
+  },
+  "fetches": {
+   "post_images": {
+    "replayed": 80,
+    "live": 0
+   },
+   "dexscreener": {
+    "replayed": 23,
+    "live": 2
+   }
+  },
+  "coverage": {
+   "tokens": 2019,
+   "tokensWithArtwork": 1615,
+   "artworks": 2059,
+   "artworkSources": {
+    "dexscreener-icon": 620,
+    "onchain-metadata": 1439
+   },
+   "oldestRefresh": "2026-11-29T20:42:40.863Z",
+   "newestRefresh": "2026-11-29T21:39:07.808Z",
+   "lastIndexRun": "2026-11-29T21:39:14.307Z"
+  },
+  "poolSizes": {
+   "collected": 72,
+   "dev": 16,
+   "testPool": 56
+  },
+  "ranAt": "2026-11-29T23:07:47.724Z"
+ },
+ "rows": [
+  {
+   "postId": "2126974640903840144",
+   "url": "https://x.com/BrianRoemmele/status/2126974640903840144",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126868102206177601",
+   "url": "https://x.com/Brekfres/status/2126868102206177601",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "J8rBEwjexLhbQGvnAkUh8o42MFXUyGQyvB1w6wSnpump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126092455011610943",
+   "url": "https://x.com/Fishysrevenge/status/2126092455011610943",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "HmV5Nme96xV94E1oHiuhSARP2qkmpRQTHEfmBY7bpump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125507446118781224",
+   "url": "https://x.com/fearbringschaos/status/2125507446118781224",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "9QDgPpMvsRQwoMmfaWtQah2bjjRFym8YS1xwYCcspump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126878089137344958",
+   "url": "https://x.com/wavecheckers/status/2126878089137344958",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "9hdgogZeMfBqBsN2y73F8QZrKTGYPMP5tGD8TCnmBAGS"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 4,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2102853965213732993",
+   "url": "https://x.com/Nasdaq/status/2102853965213732993",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "9GJQgnwKZL6oqsPcLmSohBb61w6cdj629b1RFhWvUe7j"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "1880446012168249386",
+   "url": "https://x.com/realDonaldTrump/status/1880446012168249386",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127139842085851583",
+   "url": "https://x.com/PumpFunCap/status/2127139842085851583",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "BmbBWBpaQZzEwz9iMmdqYmg9su7b1ecDzWvMZcXQpump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126885234406805875",
+   "url": "https://x.com/Brekfres/status/2126885234406805875",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "9DNMh8nuMLNdR8PhJs7f9nCbU9dL4W8NgYcgNYiCpump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 3,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126679826295656527",
+   "url": "https://x.com/OwenGregorian/status/2126679826295656527",
+   "category": "held_out",
+   "multiExpected": false,
+   "expected": [
+    "883W8K13jVaVyxX2pk6G1G9fsjZJVUCGntKENpkhxBuw"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "1263794609089585153",
+   "url": "https://x.com/Bitcoin/status/1263794609089585153",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "8g8TYcAcR6mEtvZ7X1TcMNPGtcdhDR3az5FqJpwBfcui"
+   ],
+   "answerable": [
+    "8g8TYcAcR6mEtvZ7X1TcMNPGtcdhDR3az5FqJpwBfcui"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "1907711374672933205",
+   "url": "https://x.com/cb_doge/status/1907711374672933205",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "5QeQAM71fkp5Ri4eULf5a3mWkifJ6yDXDbYXgXkjpump"
+   ],
+   "answerable": [
+    "5QeQAM71fkp5Ri4eULf5a3mWkifJ6yDXDbYXgXkjpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126888837893013880",
+   "url": "https://x.com/schizophyllume/status/2126888837893013880",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "EkteSy3vEWoZdaVK3rZFp3LihaMoEd87JqhyB1SSBAGS"
+   ],
+   "answerable": [
+    "EkteSy3vEWoZdaVK3rZFp3LihaMoEd87JqhyB1SSBAGS"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "EkteSy3vEWoZdaVK3rZFp3LihaMoEd87JqhyB1SSBAGS",
+     "symbol": "BEE",
+     "evidence": "same_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2121843373828907448",
+   "url": "https://x.com/AxTrades32/status/2121843373828907448",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "FxoXV4C8DTSYeg5dSXrEsr45zzr8tpNbsrpoiZ8Kpump"
+   ],
+   "answerable": [
+    "FxoXV4C8DTSYeg5dSXrEsr45zzr8tpNbsrpoiZ8Kpump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "FxoXV4C8DTSYeg5dSXrEsr45zzr8tpNbsrpoiZ8Kpump",
+     "symbol": "FUTA",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 5,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126158822536306935",
+   "url": "https://x.com/ThomasKDunphy/status/2126158822536306935",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "5NawJgPe9yoyDYijrdwC3Lg94MJaZ9LaoJP1T6hKBrBL"
+   ],
+   "answerable": [
+    "5NawJgPe9yoyDYijrdwC3Lg94MJaZ9LaoJP1T6hKBrBL"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 6,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125653173725536623",
+   "url": "https://x.com/ddddddd8a/status/2125653173725536623",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "JgGbp5wxqa4ZLxVtQankZqkUhDjMSbaKYYysxUrpump"
+   ],
+   "answerable": [
+    "JgGbp5wxqa4ZLxVtQankZqkUhDjMSbaKYYysxUrpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2121690189508608362",
+   "url": "https://x.com/billtobillion/status/2121690189508608362",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "85RhcSEMy15SNhFLmSArNm7udPKXVagVgsq4YmSopump"
+   ],
+   "answerable": [
+    "85RhcSEMy15SNhFLmSArNm7udPKXVagVgsq4YmSopump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126700391710761324",
+   "url": "https://x.com/MadisonBlakeSOL/status/2126700391710761324",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "BSYMXFbk7CYHUawFRttUzwhqUvyYVwyLrdiPwvRPpump"
+   ],
+   "answerable": [
+    "BSYMXFbk7CYHUawFRttUzwhqUvyYVwyLrdiPwvRPpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126801156106023330",
+   "url": "https://x.com/barnsrebirth0/status/2126801156106023330",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "BZw7gVLsgoDDdwiNyeHz4TBHTuFDJznbuVRTjmr4pump"
+   ],
+   "answerable": [
+    "BZw7gVLsgoDDdwiNyeHz4TBHTuFDJznbuVRTjmr4pump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125332088475795667",
+   "url": "https://x.com/DevBySouvenir/status/2125332088475795667",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "289yQ61jY1iHKpdrzv4pQjkKsEzCXgMxTK2DF7Xhpump"
+   ],
+   "answerable": [
+    "289yQ61jY1iHKpdrzv4pQjkKsEzCXgMxTK2DF7Xhpump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "289yQ61jY1iHKpdrzv4pQjkKsEzCXgMxTK2DF7Xhpump",
+     "symbol": "ANGRY",
+     "evidence": "same_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127139705653518434",
+   "url": "https://x.com/cb_doge/status/2127139705653518434",
+   "category": "answerable",
+   "multiExpected": true,
+   "expected": [
+    "3Jz8oPA5LisdW7g6qMFeSq95fhiCJBXJDYgwgKYYpump",
+    "D74TbHnjWXuwurfQsyDHLthsGyz3dVp9ib9TsmwJpump",
+    "DQ8Z935FHWP8xUVaKGxoyticy3rjkhcgEnDtFkHrpump",
+    "J4JVemnetT8GuYyxbq3rFx6VBAcEkJTDZ6wxHPUMpump"
+   ],
+   "answerable": [
+    "3Jz8oPA5LisdW7g6qMFeSq95fhiCJBXJDYgwgKYYpump",
+    "D74TbHnjWXuwurfQsyDHLthsGyz3dVp9ib9TsmwJpump",
+    "DQ8Z935FHWP8xUVaKGxoyticy3rjkhcgEnDtFkHrpump",
+    "J4JVemnetT8GuYyxbq3rFx6VBAcEkJTDZ6wxHPUMpump"
+   ],
+   "verdict": "ambiguous",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "DQ8Z935FHWP8xUVaKGxoyticy3rjkhcgEnDtFkHrpump",
+     "symbol": "ELON",
+     "evidence": "similar_artwork",
+     "distance": 0
+    },
+    {
+     "mint": "D74TbHnjWXuwurfQsyDHLthsGyz3dVp9ib9TsmwJpump",
+     "symbol": "Elon",
+     "evidence": "similar_artwork",
+     "distance": 0
+    },
+    {
+     "mint": "3Jz8oPA5LisdW7g6qMFeSq95fhiCJBXJDYgwgKYYpump",
+     "symbol": "ELON",
+     "evidence": "similar_artwork",
+     "distance": 0
+    },
+    {
+     "mint": "8LkaL6buHxKmmkTUG8rphvfiBQwZD4B592pYnbekpump",
+     "symbol": "Elon",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126451588781031873",
+   "url": "https://x.com/jstdonut/status/2126451588781031873",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "CfbQFKv1STTjvKjQk1CKtdTtGS921VZN7JuZD7EKpump"
+   ],
+   "answerable": [
+    "CfbQFKv1STTjvKjQk1CKtdTtGS921VZN7JuZD7EKpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2078114535819628809",
+   "url": "https://x.com/WatcherGuru/status/2078114535819628809",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "2Dyh7EUSbqxZBz1PAa1BeCvrzpBNtenVVVLxbgmWtMrL"
+   ],
+   "answerable": [
+    "2Dyh7EUSbqxZBz1PAa1BeCvrzpBNtenVVVLxbgmWtMrL"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124255447154889123",
+   "url": "https://x.com/hardcatmemes/status/2124255447154889123",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "8HusqhhyrYwNSbxqtK56tucqMXhLx4EatWkYD3sQpump"
+   ],
+   "answerable": [
+    "8HusqhhyrYwNSbxqtK56tucqMXhLx4EatWkYD3sQpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2120943629308969413",
+   "url": "https://x.com/Exorioooo/status/2120943629308969413",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "7cPKubouxwsSy4aAKHtDKUETZ6uxVZDntRuy7Cappump"
+   ],
+   "answerable": [
+    "7cPKubouxwsSy4aAKHtDKUETZ6uxVZDntRuy7Cappump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "7cPKubouxwsSy4aAKHtDKUETZ6uxVZDntRuy7Cappump",
+     "symbol": "GOAT",
+     "evidence": "same_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2080416415375605858",
+   "url": "https://x.com/TheInternetFish/status/2080416415375605858",
+   "category": "expected_without_artwork",
+   "multiExpected": false,
+   "expected": [
+    "F2xTjio7J18i8XxGvSnki55MvgW5SJaKWfzaSYDoUjb"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124924169943155041",
+   "url": "https://x.com/Gambla100x/status/2124924169943155041",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "6Ncsox6oJptTepXojfgpUpE21siCoz46oDDCwQqMuvNV"
+   ],
+   "answerable": [
+    "6Ncsox6oJptTepXojfgpUpE21siCoz46oDDCwQqMuvNV"
+   ],
+   "verdict": "ambiguous",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "6Ncsox6oJptTepXojfgpUpE21siCoz46oDDCwQqMuvNV",
+     "symbol": "birds",
+     "evidence": "similar_artwork",
+     "distance": 0
+    },
+    {
+     "mint": "FhpKJSHxdUhMVUhANnyDvNT4NsmnwpFTYcr4X9mPpump",
+     "symbol": "birds",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126711619874853128",
+   "url": "https://x.com/MILLY17h/status/2126711619874853128",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "Fx1MwgHoFuHr2vbBv5Wn3L5VNZ4eRno6siKvHxeWpump"
+   ],
+   "answerable": [
+    "Fx1MwgHoFuHr2vbBv5Wn3L5VNZ4eRno6siKvHxeWpump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "Fx1MwgHoFuHr2vbBv5Wn3L5VNZ4eRno6siKvHxeWpump",
+     "symbol": "Monkey",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124857240276636054",
+   "url": "https://x.com/Setsu2k/status/2124857240276636054",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "q4GNX1sK86V3GXR8r8xrfWV1JXserMD5ERz4NHbQ5gY"
+   ],
+   "answerable": [
+    "q4GNX1sK86V3GXR8r8xrfWV1JXserMD5ERz4NHbQ5gY"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126830386130870581",
+   "url": "https://x.com/Bcrypto00/status/2126830386130870581",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "7WES2s7rhfa6gSfM3FSWbdfD3LzYykgePx47co9Apump"
+   ],
+   "answerable": [
+    "7WES2s7rhfa6gSfM3FSWbdfD3LzYykgePx47co9Apump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "7WES2s7rhfa6gSfM3FSWbdfD3LzYykgePx47co9Apump",
+     "symbol": "Baby",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126194678873694368",
+   "url": "https://x.com/thedevrrrrrrr/status/2126194678873694368",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "FbrKhFFrYgEAN3VCTiodjuqGE8Y23EaCuTELkz9xxdxd"
+   ],
+   "answerable": [
+    "FbrKhFFrYgEAN3VCTiodjuqGE8Y23EaCuTELkz9xxdxd"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124338776764019015",
+   "url": "https://x.com/0xPurpled/status/2124338776764019015",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "8HusqhhyrYwNSbxqtK56tucqMXhLx4EatWkYD3sQpump"
+   ],
+   "answerable": [
+    "8HusqhhyrYwNSbxqtK56tucqMXhLx4EatWkYD3sQpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2111646333387907211",
+   "url": "https://x.com/Humanevolvd/status/2111646333387907211",
+   "category": "answerable",
+   "multiExpected": true,
+   "expected": [
+    "4VPXB5Fks6Vq66hsUjjxQscQ3FLUMC62nF6vdnVqpump",
+    "DCeUXqdRRKctYG6izGts9kv7QMVzmskFiTPW1wBtpump"
+   ],
+   "answerable": [
+    "4VPXB5Fks6Vq66hsUjjxQscQ3FLUMC62nF6vdnVqpump",
+    "DCeUXqdRRKctYG6izGts9kv7QMVzmskFiTPW1wBtpump"
+   ],
+   "verdict": "ambiguous",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "4VPXB5Fks6Vq66hsUjjxQscQ3FLUMC62nF6vdnVqpump",
+     "symbol": "Apple",
+     "evidence": "similar_artwork",
+     "distance": 0
+    },
+    {
+     "mint": "DCeUXqdRRKctYG6izGts9kv7QMVzmskFiTPW1wBtpump",
+     "symbol": "Apple",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124529824978931793",
+   "url": "https://x.com/bbaoo777/status/2124529824978931793",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "FD3ib3uP9upX5qUSSjhpZj7yBGN1HjyT5hzztQvMpump"
+   ],
+   "answerable": [
+    "FD3ib3uP9upX5qUSSjhpZj7yBGN1HjyT5hzztQvMpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2080619523841900745",
+   "url": "https://x.com/blknoiz06/status/2080619523841900745",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "DVee9B1Ja8pRWRLLruUAaN4Q7zHMh1x5CzdFat98iYv"
+   ],
+   "answerable": [
+    "DVee9B1Ja8pRWRLLruUAaN4Q7zHMh1x5CzdFat98iYv"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127004374807593204",
+   "url": "https://x.com/firstpost/status/2127004374807593204",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "9JqKtQ7PAvkTVoa1CaVMpto64KTv5haspZ1uQBCppump"
+   ],
+   "answerable": [
+    "9JqKtQ7PAvkTVoa1CaVMpto64KTv5haspZ1uQBCppump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2102177082080190868",
+   "url": "https://x.com/mattyp/status/2102177082080190868",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "6HU4CmRb15C2nQDx8Ld2f2W2wTdmog6aZiiXdrT5Pzi8"
+   ],
+   "answerable": [
+    "6HU4CmRb15C2nQDx8Ld2f2W2wTdmog6aZiiXdrT5Pzi8"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 5,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125478838293651888",
+   "url": "https://x.com/KhaokheowZoo/status/2125478838293651888",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "2UyrvgCRXiEwiKRVk96gs6B4myrBHZAfcLyMVLE8vSCy"
+   ],
+   "answerable": [
+    "2UyrvgCRXiEwiKRVk96gs6B4myrBHZAfcLyMVLE8vSCy"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127085446496764206",
+   "url": "https://x.com/zumpsol/status/2127085446496764206",
+   "category": "expected_without_artwork",
+   "multiExpected": false,
+   "expected": [
+    "28KgD7mxPUZncyxNxjzaDnShfQRMTKkufRyETyegpump"
+   ],
+   "answerable": [],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126805561903882550",
+   "url": "https://x.com/Brekfres/status/2126805561903882550",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "vc6HXaf4SorPXt7kdv7gmeyGGfhN6YS2kHRjmoGpump"
+   ],
+   "answerable": [
+    "vc6HXaf4SorPXt7kdv7gmeyGGfhN6YS2kHRjmoGpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125239900819607703",
+   "url": "https://x.com/lana_goat/status/2125239900819607703",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "3QUrDTez1H6UyhLS5tMHBZgS79j9fJvwm7EPG2Fbpump"
+   ],
+   "answerable": [
+    "3QUrDTez1H6UyhLS5tMHBZgS79j9fJvwm7EPG2Fbpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127085844746084707",
+   "url": "https://x.com/TigerLoaf_/status/2127085844746084707",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "CjSSo4mAzBAVq3to1XaTs5RyCNpT6BzMyCqKwgHkpump"
+   ],
+   "answerable": [
+    "CjSSo4mAzBAVq3to1XaTs5RyCNpT6BzMyCqKwgHkpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2126787420863569960",
+   "url": "https://x.com/nypost/status/2126787420863569960",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "BZw7gVLsgoDDdwiNyeHz4TBHTuFDJznbuVRTjmr4pump"
+   ],
+   "answerable": [
+    "BZw7gVLsgoDDdwiNyeHz4TBHTuFDJznbuVRTjmr4pump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2027172574459773400",
+   "url": "https://x.com/GorillaWhaleSol/status/2027172574459773400",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "C4tTbK4gYB2ky6mNWL7HZpyKKqYLfnju8CJY7svYpump"
+   ],
+   "answerable": [
+    "C4tTbK4gYB2ky6mNWL7HZpyKKqYLfnju8CJY7svYpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2125081083561853081",
+   "url": "https://x.com/Brekfres/status/2125081083561853081",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "8EakoV8ox4RMK9R8r59X74iiK5bHLmYmgVyBeK29pump"
+   ],
+   "answerable": [
+    "8EakoV8ox4RMK9R8r59X74iiK5bHLmYmgVyBeK29pump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "8EakoV8ox4RMK9R8r59X74iiK5bHLmYmgVyBeK29pump",
+     "symbol": "Spidercow",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2084809215978164444",
+   "url": "https://x.com/ares2_/status/2084809215978164444",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "CrJPSvj625TnPdWS42aG5ybMcHeFvnNqq5AExVespump"
+   ],
+   "answerable": [
+    "CrJPSvj625TnPdWS42aG5ybMcHeFvnNqq5AExVespump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 1,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2119823688673751416",
+   "url": "https://x.com/bubblemaps/status/2119823688673751416",
+   "category": "answerable",
+   "multiExpected": true,
+   "expected": [
+    "4EDZqQePCopYQDGBvyB4dk8E7KxpytZUyun2JqJHgF2n",
+    "D2Zkpv4m8M9Yh7tSDDCtcyZb6WQYVKzkQjM4x5eMQDZB"
+   ],
+   "answerable": [
+    "4EDZqQePCopYQDGBvyB4dk8E7KxpytZUyun2JqJHgF2n",
+    "D2Zkpv4m8M9Yh7tSDDCtcyZb6WQYVKzkQjM4x5eMQDZB"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 3,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2127130194343260389",
+   "url": "https://x.com/ProofOfEly/status/2127130194343260389",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "HCAFdr71vBWPqqDDYEyMybHoPC1fCpmcyvb1SPYUpump"
+   ],
+   "answerable": [
+    "HCAFdr71vBWPqqDDYEyMybHoPC1fCpmcyvb1SPYUpump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "HCAFdr71vBWPqqDDYEyMybHoPC1fCpmcyvb1SPYUpump",
+     "symbol": "RAT",
+     "evidence": "similar_artwork",
+     "distance": 0
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 4,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124587143892709858",
+   "url": "https://x.com/ZzzzzSol/status/2124587143892709858",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "CH3WtieJabaXvVyAQqMgd1kNQL14WKJLmbXqiX4qpump"
+   ],
+   "answerable": [
+    "CH3WtieJabaXvVyAQqMgd1kNQL14WKJLmbXqiX4qpump"
+   ],
+   "verdict": "match",
+   "status": "complete",
+   "returned": [
+    {
+     "mint": "CH3WtieJabaXvVyAQqMgd1kNQL14WKJLmbXqiX4qpump",
+     "symbol": "Monkey",
+     "evidence": "similar_artwork",
+     "distance": 6
+    }
+   ],
+   "top3Hit": true,
+   "abstained": false,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 2,
+   "imagesFailed": 0
+  },
+  {
+   "postId": "2124007317096079676",
+   "url": "https://x.com/w_willmoney/status/2124007317096079676",
+   "category": "answerable",
+   "multiExpected": false,
+   "expected": [
+    "65giRCBNStcWk5S7ditbwre4Z4d3hkbm7z2GY6Kwpump"
+   ],
+   "answerable": [
+    "65giRCBNStcWk5S7ditbwre4Z4d3hkbm7z2GY6Kwpump"
+   ],
+   "verdict": "no_reliable_match",
+   "status": "complete",
+   "returned": [],
+   "top3Hit": false,
+   "abstained": true,
+   "strongIncorrect": false,
+   "wrongCandidatesOnly": false,
+   "imagesHashed": 3,
+   "imagesFailed": 0
+  }
+ ]
+}

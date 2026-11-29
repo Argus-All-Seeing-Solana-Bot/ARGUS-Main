@@ -1,0 +1,19 @@
+{
+  // Argus launch watcher: always-on stream of new Solana tokens -> D1.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "argus-launch-watcher",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": {
+    "bindings": [{ "name": "WATCHER", "class_name": "LaunchWatcher" }]
+  },
+  // SQLite-backed Durable Objects run on the Workers Free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LaunchWatcher"] }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "argus-launches", "database_id": "56a5cdeb-40b2-4039-be42-1b6351dffe50" }
+  ],
+  // Keep-alive: restart the stream every minute if Cloudflare evicted the object.
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+  // Secrets (wrangler secret put): MOBULA_API_KEY, ARGUS_WATCHER_TOKEN
+}

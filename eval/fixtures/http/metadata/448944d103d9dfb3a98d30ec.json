@@ -1,0 +1,9 @@
+{
+ "url": "https://j7m.io/metadata/071e1780e8bb4458.json",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJjcmVhdGVkT24iOiJwdW1wLmZ1biIsImRlc2NyaXB0aW9uIjoiIiwiaW1hZ2UiOiJodHRwczovL2F4aW9tLXNvbC12Mi5zZm8zLmNkbi5kaWdpdGFsb2NlYW5zcGFjZXMuY29tL1ZIOUtpWUZBaE1iZjRQRWdxaHZMTWd1WkZtbVVETDQzOGdtQVB6cGJRWXcud2VicCIsIm5hbWUiOiJncm9rIGNvbmZpcm1zIiwic3ltYm9sIjoiaXRzIGJvdGgiLCJ0d2l0dGVyIjoiaHR0cHM6Ly94LmNvbS9pL3N0YXR1cy8yMTI3MTU5NjY5OTk1Mjk0ODE0Iiwid2Vic2l0ZSI6Imh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3dhdGNoP3Y9OXpWNlpEYUUtbFEmdD0xMDdzIn0="
+}

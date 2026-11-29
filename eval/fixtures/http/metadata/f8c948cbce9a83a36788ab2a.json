@@ -1,0 +1,9 @@
+{
+ "url": "https://gateway.irys.xyz/bky40KSxuYwGlKj9imKfNT-x6qCJmRDoKTcKaEgo-NU",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiVHdpdHRlciBEb2dlIiwic3ltYm9sIjoiWERvZyIsImltYWdlIjoiaHR0cHM6Ly9nYXRld2F5LmlyeXMueHl6L2ljdWRFVGt0dXdBN0d0Um9qRUxZcW5WUUtleVpWeUhrYnlBLWpVXzVzQXciLCJkZXNjcmlwdGlvbiI6IlRoZSBjdXRlc3QgbWVtZWFibGUgZG9nIG9uIHRoZSBpbnRlcm5ldCIsImV4dGVuc2lvbnMiOnsid2Vic2l0ZSI6Imh0dHBzOi8vd3d3Lnhkb2djb2luLnZpcC8iLCJ0d2l0dGVyIjoiaHR0cHM6Ly94LmNvbS9YRG9nU29sYW5hIiwidGVsZWdyYW0iOiJodHRwczovL3QubWUvWERvZ1NvbCJ9LCJ0YWdzIjpbIiN4MTAwMCIsIiNYRG9nIiwiI01lbWUiLCIjTkZUIl0sImNyZWF0b3IiOnsibmFtZSI6IkRFWExBQiBNSU5USU5HIExBQiIsInNpdGUiOiJodHRwczovL3d3dy5kZXhsYWIuc3BhY2UifX0="
+}

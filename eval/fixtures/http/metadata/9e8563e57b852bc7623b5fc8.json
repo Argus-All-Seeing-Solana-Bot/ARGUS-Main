@@ -1,0 +1,9 @@
+{
+ "url": "https://ipfs.filebase.io/ipfs/bafkreig65matri75qb26h23x6z3ylffvhoml5ydqr4hgfdehswx452mgz4",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiVHJhbGFsZXJvIFRyYWxhbGEiLCJzeW1ib2wiOiJEb3VibGVUIiwiZGVzY3JpcHRpb24iOiJUcmFsYWxlcm8gVHJhbGFsYSBha2EgRG91YmxlIFQuIEJyYWlucm90ICIsImltYWdlIjoiaHR0cHM6Ly9pcGZzLmlvL2lwZnMvYmFma3JlaWJ4aGNmbzRvZ2R4ams2YmlhdXg0NGhjZ2Joams3b20zNTJzYXZreWp1c3ZveG1tN2N5MmkiLCJzaG93TmFtZSI6dHJ1ZSwiY3JlYXRlZE9uIjoiaHR0cHM6Ly9wdW1wLmZ1biIsInR3aXR0ZXIiOiJodHRwczovL3guY29tL2kvY29tbXVuaXRpZXMvMjAyODQzNDE2MzMzODk3NzU2NSIsIndlYnNpdGUiOiJodHRwczovL3guY29tL0RvdWJsZVRvblB1bXAifQ=="
+}

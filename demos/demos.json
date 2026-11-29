@@ -1,0 +1,83 @@
+[
+ {
+  "name": "1-explicit-mint",
+  "title": "Demo 1: a post with an explicit mint (and another token claiming the post)",
+  "post": {
+   "postId": "2123409883467014330",
+   "url": "https://x.com/LittleBrownBoy_/status/2123409883467014330",
+   "author": "LittleBrownBoy_",
+   "text": "THIS IS GIGAAAA!!\n\nthere is a dog wif hat in snapmatic in GTA6. OMFG I CANT BELIEVE ITT!!\n\nTHIS IS LITERALLY DOG WIF HAT OF GTA6\n\nsolana:CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump https://t.co/DQXCOJFKzJ",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2123409823308070912/img/BZ8yFPRXc2dONC7A.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "match",
+    "conflict"
+   ],
+   "evidence": "explicit_address",
+   "mint": "CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump"
+  }
+ },
+ {
+  "name": "2-shared-image",
+  "title": "Demo 2: an image shared by multiple mints",
+  "post": {
+   "postId": "2127139705653518434",
+   "url": "https://x.com/cb_doge/status/2127139705653518434",
+   "author": "cb_doge",
+   "text": "The Lord of the Watts \u26a1 https://t.co/adfukh1zIl",
+   "images": [
+    "https://pbs.twimg.com/media/HYUeSQNaEAAukJR.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "ambiguous"
+   ],
+   "minCandidates": 2
+  }
+ },
+ {
+  "name": "3-unknown-meme",
+  "title": "Demo 3: an unknown meme (no token uses the image or links the post)",
+  "post": {
+   "postId": "1585341984679469056",
+   "url": "https://x.com/elonmusk/status/1585341984679469056",
+   "author": "elonmusk",
+   "text": "Entering Twitter HQ \u2013 let that sink in! https://t.co/D68z4K2wq7",
+   "images": [
+    "https://pbs.twimg.com/ext_tw_video_thumb/1585341912877146112/pu/img/DwJ7wlGIe9iryk6N.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "no_reliable_match"
+   ]
+  }
+ },
+ {
+  "name": "4-found-live",
+  "title": "Demo 4: a token outside the index, found by live search",
+  "post": {
+   "postId": "2126974640903840144",
+   "url": "https://x.com/BrianRoemmele/status/2126974640903840144",
+   "author": "BrianRoemmele",
+   "text": "Wow! Grok Bot Growth Is Exploding!\n\nGrok Bots Are On Track To Reach 100,000 Public Grok Bots in 120 days.\n\nThe growth I have tracked on Grok Bots has been staggering and https://t.co/q2kxAocmYm is your secret super power to keep up.\n\nWe have growth that already has surpassed the https://t.co/Xgc79BpumR",
+   "images": [
+    "https://pbs.twimg.com/media/HYSIKanbgAAgXKc.jpg"
+   ]
+  },
+  "hideMints": [
+   "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS"
+  ],
+  "expect": {
+   "verdict": [
+    "match",
+    "ambiguous"
+   ],
+   "mint": "CauJ2eXLtLJm5bkZDh2ofswz3zGeBBbwwjmC2ADgBAGS"
+  }
+ }
+]

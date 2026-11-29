@@ -1,0 +1,9 @@
+{
+ "url": "https://api.dexscreener.com/tokens/v1/solana/CUqsXGf5oqHxaPMdeRrPR2DsCaXA6bLDJ7fZqtpJpump",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json; charset=utf-8"
+ },
+ "bodyBase64": "W10="
+}

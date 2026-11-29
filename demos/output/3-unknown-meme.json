@@ -1,0 +1,97 @@
+{
+ "demo": {
+  "name": "3-unknown-meme",
+  "title": "Demo 3: an unknown meme (no token uses the image or links the post)",
+  "post": {
+   "postId": "1585341984679469056",
+   "url": "https://x.com/elonmusk/status/1585341984679469056",
+   "author": "elonmusk",
+   "text": "Entering Twitter HQ – let that sink in! https://t.co/D68z4K2wq7",
+   "images": [
+    "https://pbs.twimg.com/ext_tw_video_thumb/1585341912877146112/pu/img/DwJ7wlGIe9iryk6N.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "no_reliable_match"
+   ]
+  }
+ },
+ "result": {
+  "postId": "1585341984679469056",
+  "status": "complete",
+  "verdict": "no_reliable_match",
+  "headline": "No reliable match in the current index.",
+  "candidates": [],
+  "weakLeads": [],
+  "addresses": [],
+  "conflicts": [],
+  "images": [
+   {
+    "index": 0,
+    "scope": "post",
+    "state": "hashed",
+    "message": "Hashed 1200×675.",
+    "thumb": "data:image/webp;base64,UklGRnQEAABXRUJQVlA4IGgEAACwFACdASpIAEgAPrVYok2nJSMiJTQLaOAWiWUAwgA9C1K3/MGGezs7XZe7C/TrtVIlQlFi5Fe70b1Nj6pQoa+axfzMM8VpznVmMuWCp08jL5t6ckDJzcQl9nZeNRB0fONh0HI6EfW7PTCYZPDOjkr9FauUjtmBzktI7NkCD0KYwRy9yh7YwTCmzar+fqldUP89rN4JAiaLQliUZRQGOhr/4z9SmFXTtyyJ8dLxpgAA/vi6cFDyVxInswN3vtohjIUrxktlAq+3NTJKSKzB8WeihnpeoZmZe7qFgPtQj3cihUGLKAKN7XfxWAUOVcndCYs4tYOkUvKtinZQEhwtG9qnzGCEWbNGRcdg0Uc7rxdanOghmRSNT/G+2tm+SRATHfoJJzTEoWPuwy5t7cgbQxxZ4FcP2dfx5vtP58EpoWwmikHejPP/5eUy7Eb29b1u29T0eT96wfymuEMKoxQLpVh1GyAzBKhY5XUZ9aVqKWHuU+fHlwsubSD7C5Xp8qdiEEvDw6HA8HdZ31bZfP6dG4AUHvb+bvyUTxIWKqjLIRcP+uahmSHRYtsP7sjQy0LOcp4UTFyOOUzBm+5K2I6B70OtHPyQJZXAi0bM1S2hfVZrGwwwI5tdXNwFuoXcoKQMV1mZAmU9bAY9IDJj/0c09MjJzxhfPHRWyc3BiAlljfiiILaIQbRQz+Y/dK+6ih78tIm7kNVK0S9bBS36ev96ZLZhrjA1DpGmgOpzejoj4G22RaL0hIuYKxuwCcciIM5ibvdUryYJuuiISrNypigdTlntc0mh72Wq2usR++Q9SkjS+JD9bRrOL82k0Bb/H6LG/SARPeabDxB4qCiQSVToBohM9uGd8DWKvfFoIj5YlailUjv2JxfQp4IeQl3W6Rv4+x12cjBlVr+Oav6DuEAqOeWeXq/MXCLSzfF+P4vLEKwWjf/wC0Bxwtb3EL5C+fG3f6wJBu5y4UKm6Pdos3WFbtmBi06EF6mYWLwlX/JIkll6SNTmiPSsrVcnuLrmBRk/1gvuXbLvik9NBOulZKffxJdPEZYz3JDNyhdpGwwOcv7Y4qp12oaOIIK2y17UKQa4FeYko49dyKM1cmSIvE1iVL42IPNIUls73pjuLg2uWIUwXxhZCec28NiYFTomH5AT1VYG0Ag80PqEBw4HH0NQ7wZZRdD909eGrS8nHCk5pOsubkKVTq1rgxxhEfWq+Elrey8xxY8eVZGLiBtdnwGnTSpiWxLnN17lcV15sbyoL5COzIvNi9xzEmWgpBz2rkoYeSpJrn77UzGmBL2JM4PF++ThL/gZ1bSSPE12PUIeyBBd/Rehl1NrYX6PWvRXdqwGRz1PZL8ncRNhL+Yi/DBjPIx626uo1dDiwGjzJb/hfWLTWDbEIc+h+/tvtXraiU+f4IxCV6P7yOe0U2zfKV+/JW4/LrVgVYhXGZgE6WP0boM6sjB4pHlqhSeNz3ySbvkAkAC6jfCB7eIh8gGJgu/zPAiRoE7i5OwaYAA="
+   }
+  ],
+  "providers": [
+   {
+    "provider": "solana_rpc",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "dexscreener",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "post_images",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "link_resolver",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "token_metadata",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "launch_watcher",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   }
+  ],
+  "coverage": {
+   "tokens": 2101,
+   "tokensWithArtwork": 1642,
+   "artworks": 2090,
+   "artworkSources": {
+    "dexscreener-icon": 625,
+    "onchain-metadata": 1465
+   },
+   "oldestRefresh": "2026-11-29T20:42:40.863Z",
+   "newestRefresh": "2026-11-29T23:50:57.117Z",
+   "lastIndexRun": "2026-11-29T21:39:14.307Z"
+  },
+  "notes": [],
+  "discovery": {
+   "ran": true,
+   "queries": [
+    "Twitter",
+    "Entering",
+    "sink"
+   ],
+   "checked": 24,
+   "found": 0,
+   "added": 24
+  },
+  "elapsedMs": 5560,
+  "generatedAt": "2026-11-29T23:50:57.134Z"
+ }
+}

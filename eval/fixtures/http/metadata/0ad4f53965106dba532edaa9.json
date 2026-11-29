@@ -1,0 +1,9 @@
+{
+ "url": "https://meta.uxento.io/data/b9486118-2fbf-4e73-952b-af4cce2c6802",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiYmVsaWV2ZSIsInN5bWJvbCI6ImJlbGlldmUiLCJpbWFnZSI6Imh0dHBzOi8vbWV0YS51eGVudG8uaW8vaXBmcy9RbVJVM29rUnozQlpWdm9aVFFZRmNwNVBpUkFqaThOQXo0SGVWeXRic1FadUZ0IiwiZGVzY3JpcHRpb24iOiJMYXVuY2hlZCBvbiBkaXNjb3JkLmdnL3V4ZW50byIsImNyZWF0ZWRPbiI6Imh0dHBzOi8vcHVtcC5mdW4iLCJ3ZWJzaXRlIjoiaHR0cHM6Ly94LmNvbS9iZWxpZXZlb25wZiIsInR3aXR0ZXIiOiJodHRwczovL3guY29tL2JlbGlldmVvbnBmL3N0YXR1cy8yMTI2OTIyNTU1NjEzMjI1MTEwIn0="
+}

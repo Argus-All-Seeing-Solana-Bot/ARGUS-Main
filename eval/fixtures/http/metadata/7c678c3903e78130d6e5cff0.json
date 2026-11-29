@@ -1,0 +1,9 @@
+{
+ "url": "https://4everland.io/ipfs/QmcJSDQk3nRrLDqjvfVfVjLTukEqXMvVDraxxTNPvryE4H",
+ "method": "GET",
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "bodyBase64": "eyJuYW1lIjoiR3JvayIsInN5bWJvbCI6Ikdyb2siLCJkZXNjcmlwdGlvbiI6Im9mZmljaWFsIGdyb2sgYWkiLCJzaG93TmFtZSI6dHJ1ZSwiaW1hZ2UiOiJodHRwczovL2lwZnMuaW8vaXBmcy9iYWZrcmVpZXA2MnllYnZwcmRmZnR4b3hleDNvN2Q3YWZ5Y2syZ2toeTYzYmYyY2o1YmVqNXZqM2I1eSIsImNyZWF0ZWRPbiI6Imh0dHBzOi8vcHVtcC5mdW4ifQ=="
+}

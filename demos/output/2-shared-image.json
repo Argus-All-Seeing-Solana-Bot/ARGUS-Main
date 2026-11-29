@@ -1,0 +1,616 @@
+{
+ "demo": {
+  "name": "2-shared-image",
+  "title": "Demo 2: an image shared by multiple mints",
+  "post": {
+   "postId": "2127139705653518434",
+   "url": "https://x.com/cb_doge/status/2127139705653518434",
+   "author": "cb_doge",
+   "text": "The Lord of the Watts ⚡ https://t.co/adfukh1zIl",
+   "images": [
+    "https://pbs.twimg.com/media/HYUeSQNaEAAukJR.jpg"
+   ]
+  },
+  "expect": {
+   "verdict": [
+    "ambiguous"
+   ],
+   "minCandidates": 2
+  }
+ },
+ "result": {
+  "postId": "2127139705653518434",
+  "status": "partial",
+  "verdict": "ambiguous",
+  "headline": "12 tokens are tied to this post (9 link to it in their metadata, 8 use its image). Argus cannot tell which one, if any, the post means.",
+  "candidates": [
+   {
+    "mint": "DQ8Z935FHWP8xUVaKGxoyticy3rjkhcgEnDtFkHrpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "That is the token’s claim, not the post author’s endorsement.",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     },
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's on-chain metadata image.",
+      "detail": "Perceptual distance 0/64 (gradient 1/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/73acrschtxkyjhnsslcx5u153v3g47rz44fcjs8ujl9c",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "73ACRsChTXKYJHNSsLCX5U153v3g47rZ44FCJS8UJL9c",
+     "pairUrl": "https://dexscreener.com/solana/73acrschtxkyjhnsslcx5u153v3g47rz44fcjs8ujl9c",
+     "dexId": "pumpfun",
+     "quoteSymbol": "SPCX",
+     "priceUsd": 0.000003078,
+     "liquidityUsd": null,
+     "fdv": 3078.93,
+     "pairCreatedAt": "2026-11-29T20:36:45.000Z",
+     "fetchedAt": "2026-11-29T23:50:51.557Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRhQFAABXRUJQVlA4IAgFAAAQGACdASpIAEgAPrVOn0wnJCKiK5VbgOAWiUAZPKvf+9oT0hy0NHCfDXyzifz/FAfa3LtfQ+denLaO/bFSHODh57K/zrqGeokL9oqd3pMljXFUOOvmLOUNMsNcRNRuUUp0KAd3ukci73a+yuuCnhfK8tmERlsXPZ6ETMXlx6clejZbS9vdh8vrI+6hA0B4c0IFQ1q+XOjXXh4HXRF/3xGKcHLbMmp/zyEBZWrGze7dY+/sHlzzgPMSrjvblvEWC6DMf8gzquqA6AAA/v4n7DkOV3rah3b+zcaycOgl0jNT4zKrZNOkL5xF2DhRn7USxOzmf1s5TSfxI8P2V2JbBlSKnUyRkBYbtIxvIGk9E4WbLnukxPd6qVoBFcaav9/78BQI0SHqJxg4jLo3rayrwSCAFoQvVf7yT3DhzpU01h3KyICCfpz5L2oDPUEeFYtzgKbNBhpLkp6kntwmz9SI4wYJYwVKMfTmZwyAJp5Y/NZPzolnB+U+XiPhOMbAcKBt1/v7DaKtTakPqx3LnieEXWWjIw4q5D5/pEItTts/sbUhfYW0nEoEtOd/CkudbNSOhOtiWsY9uHT/3uRb4fvvvMzvEEiDfLX0jCn1spQkQh/4MyOp6cjsqZ1JcaJX6PMDUVe73Sgfou97u5OU7a2JJLzGvckBpJwPkGtJkyD8IO806HTS76iVGM6QIP2lQn2/VUJxdWiH1P3D8c6B72fBOUiX142uf0/V2moqIiNDsMHUSBvfsGByp8GyG4bs4N46YzUXNWzrrPNLGJ/cintc9UjB9z+1zS1o54g82KrxnRKDtPagp696evYVwXlNsDEWMW7aam+HDEuRosVK7iXs7698vr9jWTagUvmOdgDk9WLHwzmYT0w5nk962eabr8GMgjqSbdws9/e2Q7rX1FjlPh36bJDIpwHnQmqCEBk0MMa5UtJOPtUtWzDC8sIT/GqRMfGFqKD38io0pLzihNHX+XSxCEbcrB+plwuitcY9BlQEftZ3L37uut/Z/fhdjOuITyZlCTMhpXsoOfuOiDzFZtjRqJpFm71lwuKf/jhDs0+JsafHYWIm3hTvfgnI/pfkv8pDhrwWg/8bO3HC9+7AfPzjSPv+lBc1aSUSbX8Eu5r+t53jFLbml9dxTjtKWyF5Uok62zpJf+Y0rL9Hd6q7F5DatddIe7FsE/8ryTV+rXTG1W4J89tbsrg+YTWkxzTdGGipgnXuhcUUO1FVmHyqSKm6n1392u18lXASoESCX0GcBlnvADV+LhEf7So1qEjRCikPzWTsP4YPRtTApbmVu3BkcrM0tHC8tWXmg3a9gxnm0HvxxWYurR1pUoKoRkgphhJEbue6z44dxE/ny7qBIxhG2vuryu8cqy4+WAZcaMB1Ik4jtzwW+n11x7yPp4A0wy8rNJPApUE78D0uPEFSAxL7Ltuby0ffo7lEAGZ9h7pJSfJreJfpGO+N3gXaE2JBdJWRHEIrjJnLTSc/bPu283B0PjU9jWXad9XlVD2/rYjY1wfeV3TBqE7zjcCCCYoplUBvgvBbELFp6CumuLOUFbWMSuYHiEyJRMrH+jia1vXCXqzJXqI8KlgqvLQV3ehekjr/+NcszqMOKTEiAo3c098YX4AoCWivsMzIoMd3Raj2kEuYjJf5Q0J8OiQeDkjqN430QIkjk+WzOCPW2gdaY0gsQ8t3fdHflagLSo20ibXQwdc1BEAMQAAA",
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.000003078
+   },
+   {
+    "mint": "D74TbHnjWXuwurfQsyDHLthsGyz3dVp9ib9TsmwJpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "Elon",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "That is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     },
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's on-chain metadata image.",
+      "detail": "Perceptual distance 0/64 (gradient 3/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/fst24nzgmcpuf46kjnbjebs1nmzejtywvzrzpqz3ebw",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "FsT24nzgmcPuF46KJNbjebS1nmZEJTyWVZrZPqz3eBW",
+     "pairUrl": "https://dexscreener.com/solana/fst24nzgmcpuf46kjnbjebs1nmzejtywvzrzpqz3ebw",
+     "dexId": "pumpfun",
+     "quoteSymbol": "SPCX",
+     "priceUsd": 0.000004803,
+     "liquidityUsd": null,
+     "fdv": 4803.72,
+     "pairCreatedAt": "2026-11-29T20:36:55.000Z",
+     "fetchedAt": "2026-11-29T23:50:51.558Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAACQFQCdASpIAEgAPrVQnkwnJKKiK5cbgOAWiWMAyIxp0mN2VKh4yug8SwtCd5ud1mc1HyqPnV8V/OuU7RxQADWsIgjnsdiJgqyshQcLYqU+M0/47MelhGnNYgDLTZAOG3JIsCowcmeVT4NpbvGtSiSDeScune7m3aToXscRhquHNs8c0pr/F4FikDtooqZQnzA6YYQblHEA/0STNARGeTuMpFFf29gzTfpkKhNw91F9SmTD+PWAAP798ri8QIl77nZgQe6OLQAU0gOKnCbue3noOr3gayeWJiu+c6ymFEv7+xc0UoYgOHkUt/eUxzG8JHy34uDVe5ZEsXCqv/l98A79Z4c1Wi7Yc0bG9M+XpPQ7cyzv2RW6sN+jC0rn99UkapsXnv8ne4Rk5gjx367h4ZgLzaavQDQsTLIOS7hFYMZo24+exvKQyzzTApcXUTi0yruz6MqF2Vr6FoODYvw1g9+i4H4f0J4MKyPOOEDVhXtgqr4eQJoKTDmbvHtYEr7ky524oSKdy0ouN5WQr4WFtdxGG9twrTeCtdsUQkUFm3vs4z1xl2PMVl8RvSLK+prZP+zUS7uCpTuTb/XX0fBOKwbZuJn58uENknS0kuThJd7KHuY88JGFTS9uq+EVjNwcHWerIqxtonAGKTmrXHliCprr2CBAKne9BKXy9OXx5XDwn/5kU1KOht90o+p1aX9C34Hbyh6rCbB09MAb3dOrmKqlv5vlgESnC8VWr7LGii94ZLrYfOhxLQhNI7+S2luZOx2E75m19beCRZ1Nnp+ozwKaGfNAMZE/AaqKW3q7S9ZlIUEBLBgyb31U/LNYkOMnUroE+vNNsTCFtT1hpxzOYuG6SSaza/nREumnhpBAePVciPQ5BrvME9hw4o/R8+hWSCpJgW2KEmkTO7chNdyLagjeI73x4HxWBIHZkZNhD2yaYf4mZ3F7U73GKjXYuxGiJ4UJerHmLGWHGNA0QuIz2TAoI7AFYHb+J5fyFubLg/5sEFfhzhKYjgk/pYbKnGXgijxqWevDbKyeVV9PWGr/w6SFkI4w7dJ5WqfkW1jQi2K5t63Z6ociCa6eU68J8nzKQp4SPZ0NNYavrpad/119t+JOtTm1GPgZVZAWPfFr9zPQLgZizzMDcVOpAzC/3mR9s8Yfb9dTNeUPctFukUDliOIf5hBGPHH97eQyZuDoWLJ/9LKSjm881UNLqAYQxIW89iNAD65vYaNmKCyYloHfN/4aVKBDDacfw3VM4OVh4CWZbW5qmd0/esZvRVEn2WQtA3BZiSr78l8aLB7R0g7t5/HMld8NFIWXHJMaicpZp8q/tJ74CeGzqvduB3bYZlcwXaZqlLT4NUCAZFplTULnXA9MNyzVKoaz5XJcXE58vZpnj0EUDNFfVHzkXp+da37NqWWNzun8IMXL4NpPQc/3vaGX8hyJa75Yj4gH5ivdQ5LsjJE0tdYClTfiz9WZQdpv+j8Vp8iaBRZJeEnBEdMHhvDMviQe+BixypnDor2NZrGd1wC8Mq91sHayd7Iargr7P2aE/wz36Ua8Oh7WNc+weGu5rbCiv48mUZYIY1IFQR3HwZDRx3MawQHYsxlLr9UqlxAJ8UEDBDONeQbMY39HiLZa8OayAAAA",
+    "indexed": true,
+    "description": "Deployed using https://j7tracker.io",
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 999999999.999999,
+    "priceUsd": 0.000004803
+   },
+   {
+    "mint": "3Jz8oPA5LisdW7g6qMFeSq95fhiCJBXJDYgwgKYYpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "That is the token’s claim, not the post author’s endorsement.",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     },
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's on-chain metadata image.",
+      "detail": "Perceptual distance 0/64 (gradient 3/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/dzyrdqjvvpbhrvltg8jl9wtqbxtoxvacrzsrbsybtso6",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "DzyRDQjVvPBhrVLTg8jL9wtQBxToXvaCrZSrBSYBTso6",
+     "pairUrl": "https://dexscreener.com/solana/dzyrdqjvvpbhrvltg8jl9wtqbxtoxvacrzsrbsybtso6",
+     "dexId": "pumpfun",
+     "quoteSymbol": "TSLAx",
+     "priceUsd": 0.000003089,
+     "liquidityUsd": null,
+     "fdv": 3089.52,
+     "pairCreatedAt": "2026-11-29T20:36:51.000Z",
+     "fetchedAt": "2026-11-29T23:50:51.558Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAACQFQCdASpIAEgAPrVQnkwnJKKiK5cbgOAWiWMAyIxp0mN2VKh4yug8SwtCd5ud1mc1HyqPnV8V/OuU7RxQADWsIgjnsdiJgqyshQcLYqU+M0/47MelhGnNYgDLTZAOG3JIsCowcmeVT4NpbvGtSiSDeScune7m3aToXscRhquHNs8c0pr/F4FikDtooqZQnzA6YYQblHEA/0STNARGeTuMpFFf29gzTfpkKhNw91F9SmTD+PWAAP798ri8QIl77nZgQe6OLQAU0gOKnCbue3noOr3gayeWJiu+c6ymFEv7+xc0UoYgOHkUt/eUxzG8JHy34uDVe5ZEsXCqv/l98A79Z4c1Wi7Yc0bG9M+XpPQ7cyzv2RW6sN+jC0rn99UkapsXnv8ne4Rk5gjx367h4ZgLzaavQDQsTLIOS7hFYMZo24+exvKQyzzTApcXUTi0yruz6MqF2Vr6FoODYvw1g9+i4H4f0J4MKyPOOEDVhXtgqr4eQJoKTDmbvHtYEr7ky524oSKdy0ouN5WQr4WFtdxGG9twrTeCtdsUQkUFm3vs4z1xl2PMVl8RvSLK+prZP+zUS7uCpTuTb/XX0fBOKwbZuJn58uENknS0kuThJd7KHuY88JGFTS9uq+EVjNwcHWerIqxtonAGKTmrXHliCprr2CBAKne9BKXy9OXx5XDwn/5kU1KOht90o+p1aX9C34Hbyh6rCbB09MAb3dOrmKqlv5vlgESnC8VWr7LGii94ZLrYfOhxLQhNI7+S2luZOx2E75m19beCRZ1Nnp+ozwKaGfNAMZE/AaqKW3q7S9ZlIUEBLBgyb31U/LNYkOMnUroE+vNNsTCFtT1hpxzOYuG6SSaza/nREumnhpBAePVciPQ5BrvME9hw4o/R8+hWSCpJgW2KEmkTO7chNdyLagjeI73x4HxWBIHZkZNhD2yaYf4mZ3F7U73GKjXYuxGiJ4UJerHmLGWHGNA0QuIz2TAoI7AFYHb+J5fyFubLg/5sEFfhzhKYjgk/pYbKnGXgijxqWevDbKyeVV9PWGr/w6SFkI4w7dJ5WqfkW1jQi2K5t63Z6ociCa6eU68J8nzKQp4SPZ0NNYavrpad/119t+JOtTm1GPgZVZAWPfFr9zPQLgZizzMDcVOpAzC/3mR9s8Yfb9dTNeUPctFukUDliOIf5hBGPHH97eQyZuDoWLJ/9LKSjm881UNLqAYQxIW89iNAD65vYaNmKCyYloHfN/4aVKBDDacfw3VM4OVh4CWZbW5qmd0/esZvRVEn2WQtA3BZiSr78l8aLB7R0g7t5/HMld8NFIWXHJMaicpZp8q/tJ74CeGzqvduB3bYZlcwXaZqlLT4NUCAZFplTULnXA9MNyzVKoaz5XJcXE58vZpnj0EUDNFfVHzkXp+da37NqWWNzun8IMXL4NpPQc/3vaGX8hyJa75Yj4gH5ivdQ5LsjJE0tdYClTfiz9WZQdpv+j8Vp8iaBRZJeEnBEdMHhvDMviQe+BixypnDor2NZrGd1wC8Mq91sHayd7Iargr7P2aE/wz36Ua8Oh7WNc+weGu5rbCiv48mUZYIY1IFQR3HwZDRx3MawQHYsxlLr9UqlxAJ8UEDBDONeQbMY39HiLZa8OayAAAA",
+    "indexed": true,
+    "description": "Deployed using https://j7tracker.io",
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.000003089
+   },
+   {
+    "mint": "CF26MPfoJKZ5QtiywrQmgSSLwAjZXg8fm29Eux8g2r2A",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "Found by live search; that is the token’s claim, not the post author’s endorsement.",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     },
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's image (found by live search).",
+      "detail": "Perceptual distance 0/64 (gradient 1/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/CF26MPfoJKZ5QtiywrQmgSSLwAjZXg8fm29Eux8g2r2A",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": "data:image/webp;base64,UklGRhQFAABXRUJQVlA4IAgFAAAQGACdASpIAEgAPrVOn0wnJCKiK5VbgOAWiUAZPKvf+9oT0hy0NHCfDXyzifz/FAfa3LtfQ+denLaO/bFSHODh57K/zrqGeokL9oqd3pMljXFUOOvmLOUNMsNcRNRuUUp0KAd3ukci73a+yuuCnhfK8tmERlsXPZ6ETMXlx6clejZbS9vdh8vrI+6hA0B4c0IFQ1q+XOjXXh4HXRF/3xGKcHLbMmp/zyEBZWrGze7dY+/sHlzzgPMSrjvblvEWC6DMf8gzquqA6AAA/v4n7DkOV3rah3b+zcaycOgl0jNT4zKrZNOkL5xF2DhRn7USxOzmf1s5TSfxI8P2V2JbBlSKnUyRkBYbtIxvIGk9E4WbLnukxPd6qVoBFcaav9/78BQI0SHqJxg4jLo3rayrwSCAFoQvVf7yT3DhzpU01h3KyICCfpz5L2oDPUEeFYtzgKbNBhpLkp6kntwmz9SI4wYJYwVKMfTmZwyAJp5Y/NZPzolnB+U+XiPhOMbAcKBt1/v7DaKtTakPqx3LnieEXWWjIw4q5D5/pEItTts/sbUhfYW0nEoEtOd/CkudbNSOhOtiWsY9uHT/3uRb4fvvvMzvEEiDfLX0jCn1spQkQh/4MyOp6cjsqZ1JcaJX6PMDUVe73Sgfou97u5OU7a2JJLzGvckBpJwPkGtJkyD8IO806HTS76iVGM6QIP2lQn2/VUJxdWiH1P3D8c6B72fBOUiX142uf0/V2moqIiNDsMHUSBvfsGByp8GyG4bs4N46YzUXNWzrrPNLGJ/cintc9UjB9z+1zS1o54g82KrxnRKDtPagp696evYVwXlNsDEWMW7aam+HDEuRosVK7iXs7698vr9jWTagUvmOdgDk9WLHwzmYT0w5nk962eabr8GMgjqSbdws9/e2Q7rX1FjlPh36bJDIpwHnQmqCEBk0MMa5UtJOPtUtWzDC8sIT/GqRMfGFqKD38io0pLzihNHX+XSxCEbcrB+plwuitcY9BlQEftZ3L37uut/Z/fhdjOuITyZlCTMhpXsoOfuOiDzFZtjRqJpFm71lwuKf/jhDs0+JsafHYWIm3hTvfgnI/pfkv8pDhrwWg/8bO3HC9+7AfPzjSPv+lBc1aSUSbX8Eu5r+t53jFLbml9dxTjtKWyF5Uok62zpJf+Y0rL9Hd6q7F5DatddIe7FsE/8ryTV+rXTG1W4J89tbsrg+YTWkxzTdGGipgnXuhcUUO1FVmHyqSKm6n1392u18lXASoESCX0GcBlnvADV+LhEf7So1qEjRCikPzWTsP4YPRtTApbmVu3BkcrM0tHC8tWXmg3a9gxnm0HvxxWYurR1pUoKoRkgphhJEbue6z44dxE/ny7qBIxhG2vuryu8cqy4+WAZcaMB1Ik4jtzwW+n11x7yPp4A0wy8rNJPApUE78D0uPEFSAxL7Ltuby0ffo7lEAGZ9h7pJSfJreJfpGO+N3gXaE2JBdJWRHEIrjJnLTSc/bPu283B0PjU9jWXad9XlVD2/rYjY1wfeV3TBqE7zjcCCCYoplUBvgvBbELFp6CumuLOUFbWMSuYHiEyJRMrH+jia1vXCXqzJXqI8KlgqvLQV3ehekjr/+NcszqMOKTEiAo3c098YX4AoCWivsMzIoMd3Raj2kEuYjJf5Q0J8OiQeDkjqN430QIkjk+WzOCPW2gdaY0gsQ8t3fdHflagLSo20ibXQwdc1BEAMQAAA",
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://twitter.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": null
+   },
+   {
+    "mint": "CyhGHhZ321ncs5oq4SwtiCpyRfxDB8aMA7ZHNMB459bH",
+    "program": "token-2022",
+    "name": "THE LORDOF THE WATTS",
+    "symbol": "WATTSLORD",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "Found by live search; that is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     },
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's image (found by live search).",
+      "detail": "Perceptual distance 0/64 (gradient 3/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/CyhGHhZ321ncs5oq4SwtiCpyRfxDB8aMA7ZHNMB459bH",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": "data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAACQFQCdASpIAEgAPrVQnkwnJKKiK5cbgOAWiWMAyIxp0mN2VKh4yug8SwtCd5ud1mc1HyqPnV8V/OuU7RxQADWsIgjnsdiJgqyshQcLYqU+M0/47MelhGnNYgDLTZAOG3JIsCowcmeVT4NpbvGtSiSDeScune7m3aToXscRhquHNs8c0pr/F4FikDtooqZQnzA6YYQblHEA/0STNARGeTuMpFFf29gzTfpkKhNw91F9SmTD+PWAAP798ri8QIl77nZgQe6OLQAU0gOKnCbue3noOr3gayeWJiu+c6ymFEv7+xc0UoYgOHkUt/eUxzG8JHy34uDVe5ZEsXCqv/l98A79Z4c1Wi7Yc0bG9M+XpPQ7cyzv2RW6sN+jC0rn99UkapsXnv8ne4Rk5gjx367h4ZgLzaavQDQsTLIOS7hFYMZo24+exvKQyzzTApcXUTi0yruz6MqF2Vr6FoODYvw1g9+i4H4f0J4MKyPOOEDVhXtgqr4eQJoKTDmbvHtYEr7ky524oSKdy0ouN5WQr4WFtdxGG9twrTeCtdsUQkUFm3vs4z1xl2PMVl8RvSLK+prZP+zUS7uCpTuTb/XX0fBOKwbZuJn58uENknS0kuThJd7KHuY88JGFTS9uq+EVjNwcHWerIqxtonAGKTmrXHliCprr2CBAKne9BKXy9OXx5XDwn/5kU1KOht90o+p1aX9C34Hbyh6rCbB09MAb3dOrmKqlv5vlgESnC8VWr7LGii94ZLrYfOhxLQhNI7+S2luZOx2E75m19beCRZ1Nnp+ozwKaGfNAMZE/AaqKW3q7S9ZlIUEBLBgyb31U/LNYkOMnUroE+vNNsTCFtT1hpxzOYuG6SSaza/nREumnhpBAePVciPQ5BrvME9hw4o/R8+hWSCpJgW2KEmkTO7chNdyLagjeI73x4HxWBIHZkZNhD2yaYf4mZ3F7U73GKjXYuxGiJ4UJerHmLGWHGNA0QuIz2TAoI7AFYHb+J5fyFubLg/5sEFfhzhKYjgk/pYbKnGXgijxqWevDbKyeVV9PWGr/w6SFkI4w7dJ5WqfkW1jQi2K5t63Z6ociCa6eU68J8nzKQp4SPZ0NNYavrpad/119t+JOtTm1GPgZVZAWPfFr9zPQLgZizzMDcVOpAzC/3mR9s8Yfb9dTNeUPctFukUDliOIf5hBGPHH97eQyZuDoWLJ/9LKSjm881UNLqAYQxIW89iNAD65vYaNmKCyYloHfN/4aVKBDDacfw3VM4OVh4CWZbW5qmd0/esZvRVEn2WQtA3BZiSr78l8aLB7R0g7t5/HMld8NFIWXHJMaicpZp8q/tJ74CeGzqvduB3bYZlcwXaZqlLT4NUCAZFplTULnXA9MNyzVKoaz5XJcXE58vZpnj0EUDNFfVHzkXp+da37NqWWNzun8IMXL4NpPQc/3vaGX8hyJa75Yj4gH5ivdQ5LsjJE0tdYClTfiz9WZQdpv+j8Vp8iaBRZJeEnBEdMHhvDMviQe+BixypnDor2NZrGd1wC8Mq91sHayd7Iargr7P2aE/wz36Ua8Oh7WNc+weGu5rbCiv48mUZYIY1IFQR3HwZDRx3MawQHYsxlLr9UqlxAJ8UEDBDONeQbMY39HiLZa8OayAAAA",
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": null
+   },
+   {
+    "mint": "J4JVemnetT8GuYyxbq3rFx6VBAcEkJTDZ6wxHPUMpump",
+    "program": "token-2022",
+    "name": "THE LORD OF THE WATTS ",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "That is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434?a=rEK6XjZP2OgRMR-ogWo&s=46"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/5ab1u8h2sxmefgbd5cbn9ehdkea2auawgbrfrna5c55u",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "5ab1u8H2SxmefgBd5cBN9ehdKea2AuAwGBrFRnA5C55U",
+     "pairUrl": "https://dexscreener.com/solana/5ab1u8h2sxmefgbd5cbn9ehdkea2auawgbrfrna5c55u",
+     "dexId": "pumpfun",
+     "quoteSymbol": "SOL",
+     "priceUsd": 6.899e-9,
+     "liquidityUsd": null,
+     "fdv": 6.9,
+     "pairCreatedAt": "2026-11-29T20:39:12.000Z",
+     "fetchedAt": "2026-11-29T23:50:51.558Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRjIFAABXRUJQVlA4ICYFAADwFgCdASpIAEgAPrVSn0wnJKKiKPSc4OAWiWMAyfhnyA2zH889tdyG9AV5ji459w1W6ZLGuGPYedmoZaM3mpykQPIDCWURX3LYGmamS98sQSQzTDoa7goJ9x1HdEHkCCxyzseqbbaQCX5C5W9wK0sqxbxbkxl1uFToXkZRhL9Y+AlbqtUElSX7vJ45qBX2cPQ/5EiogE9+619NcRQOaCKRA3aiLLYgeHo1iPueUFP+PEvw080039YrvFzQbcRG44AA/vwCMmqqokcmAXGaRkjtqSzDb66t8lCGuC4py86SYA9n2sLoEeQOR1EHsTToU3S+fQC+9kpJ5wl5rGF3vjknA5eY2j7oJqwCZnJsrN4zQ71n24tMsyraEaJAlZ5ktaGcxNrpDBVJgO+Zp8fq/mlunPUKAxFuMb4iFfjBgr0DwT6BAB1ibkzYDhDSCGoo6u8PaP5mvjctdtAATslpGGRkzL9cjRWCGCLdaFNW1n3OFuGk7lpPejAUv7RAq+aUX5+RGzOvaeEOssyAdV/uuflv0AuDUVKujroW7BCyyD0w03wy/pKztsLZfZfwUVCdYTBPhj2RzqqwalYSg6uEnL6W87XBzT+91AE2QBtNYEfhhh7ramQWonBXNSm94rJrzviOliCGbjnMmYkazgDoUNFttcqqV/QVDU0L79gNuoGEU5uW8kiaDyjuTTLsXDY/vpl54/dj02+3d2KGSZyFtN+wPLxw587BTKH8/X3iQMaY5tJVryr072lR6Uz/VbGNBe/AsCTpMZfUV1Rnzed+xmhCqGUkfqaVhrAtKee6MFxX5S4HZSJYRFLaObkXoL7d5BB+FUl8Wi+qwNbkSNqnvfyIe1391o7Q5u4ewubk5c0cVFcTWhxPF3piBaXissv2zDs5qxNnVYmdJf2i4g5p9SjQgxLJyt/fHLL7K+eyPpeAiFBPOv6MKKyiBqwjDjQ+p/bsyCnvN4uUt0eQK4Ry6F9W8n/IFuodG40DUbIUqfs5Th3Anpafq0LsYA1+TOvxIoa82lqBTEpS9qQ8noAQ1hOO/AgJSlEM8rjqJdopA3ku+I/mbVx9VXitg9vP3/ky1mxZ2lS1G6bKUebf7Owj785nu6JvRS/04BcJuEV421zQr2VDqjF/kjk0h8zxi9GtQ3LewspAjiYSG3Kfz05mMr9b+hTFQYnGJsEf1JRsPnv54gnZVUzsFxtxKNa/jRdgFxUQdl1vcai8B3pAGY7eleD6HGpUGB23Jlu4na4xo1TMORKqzHtUT3vx08gLPY5qYxkb+2TiISLpzOr8zMVpxa1ulVrOekR0dIErekE62mz6+qFtNkebAgo3UbRNhMxUMRM3dmQXisUD2t+vczIvrS44gh9N3fkNgqhbLAxblhmLCGUmq2jG7B7/Ii9bhdXhi5mgZjJWyb3ReRPdDkGhdImewIc3/pZTLCeKoW8HJa9x6aBmGkqePlWOzqH2zb3OjO9xr9UTFN0aE0iksJw57WucIDvCoBqQb5fna+EjhfIBJVdUENI/CTLupk2qo/TVxVcMJcAwMpzsCuntyt0Isj+GhVIoXDBMwzViE2YSOkZ/STY750plS7A7BFCjxMfaeJHbabsxp1R8xcG54XH5YY6MvBJCVJ0IbnRH91O5ss3NdW2yxkGtgafO/wF3o9AXSZbQdoPR2UwwagNg710pny8LaQOMbUAnSz1stGikRNGXIwcN4PZ2IEjDDXrO5GvOndjkACSHuBXQiRQDpqKhzOYOIgDLRAAA",
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434?a=rEK6XjZP2OgRMR-ogWo&s=46"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 2000000000,
+    "priceUsd": 6.899e-9
+   },
+   {
+    "mint": "8moJUr5rdRTKtZBNHae7HH8soKXzPM5E2N2NcYdrpump",
+    "program": "token-2022",
+    "name": "THE LORD OF THE WATTS",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "Found by live search; that is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434?a=rEK6XjZP2OgRMR-ogWo&s=46"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/8moJUr5rdRTKtZBNHae7HH8soKXzPM5E2N2NcYdrpump",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": null,
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434?a=rEK6XjZP2OgRMR-ogWo&s=46"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 2000000000,
+    "priceUsd": null
+   },
+   {
+    "mint": "Gxk4UYMbb5rbtv6k5UxJgFz3QsiNU5HNnNMWxDSDpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "Elon",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "Found by live search; that is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/Gxk4UYMbb5rbtv6k5UxJgFz3QsiNU5HNnNMWxDSDpump",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": null,
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": null
+   },
+   {
+    "mint": "4Gjun2EE3tXtC45aRAh9wEQ6TMUGrYhAykuQKFfTpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "Elon",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "linked_post",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "This token links to this post in its own metadata or DEX Screener profile.",
+      "detail": "Found by live search; that is the token’s claim, not the post author’s endorsement.",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/4Gjun2EE3tXtC45aRAh9wEQ6TMUGrYhAykuQKFfTpump",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": null,
+    "indexed": true,
+    "description": null,
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @cb_doge",
+      "url": "https://x.com/cb_doge/status/2127139705653518434"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.0000020102252
+   },
+   {
+    "mint": "8LkaL6buHxKmmkTUG8rphvfiBQwZD4B592pYnbekpump",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "Elon",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's on-chain metadata image.",
+      "detail": "Perceptual distance 0/64 (gradient 3/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://dexscreener.com/solana/d6o3wz1tp2fvyrtdbene8ukb8clhlpeg6r7a28d6cvmy",
+    "sourceLabel": "DEX Screener",
+    "market": {
+     "pairAddress": "D6o3Wz1tp2fvyRTdbEne8uKB8CLhLpEG6R7a28D6cVMy",
+     "pairUrl": "https://dexscreener.com/solana/d6o3wz1tp2fvyrtdbene8ukb8clhlpeg6r7a28d6cvmy",
+     "dexId": "pumpfun",
+     "quoteSymbol": "SPCX",
+     "priceUsd": 0.000003081,
+     "liquidityUsd": null,
+     "fdv": 3081.14,
+     "pairCreatedAt": "2026-11-29T20:38:14.000Z",
+     "fetchedAt": "2026-11-29T23:50:51.558Z"
+    },
+    "artworkThumb": "data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAACQFQCdASpIAEgAPrVQnkwnJKKiK5cbgOAWiWMAyIxp0mN2VKh4yug8SwtCd5ud1mc1HyqPnV8V/OuU7RxQADWsIgjnsdiJgqyshQcLYqU+M0/47MelhGnNYgDLTZAOG3JIsCowcmeVT4NpbvGtSiSDeScune7m3aToXscRhquHNs8c0pr/F4FikDtooqZQnzA6YYQblHEA/0STNARGeTuMpFFf29gzTfpkKhNw91F9SmTD+PWAAP798ri8QIl77nZgQe6OLQAU0gOKnCbue3noOr3gayeWJiu+c6ymFEv7+xc0UoYgOHkUt/eUxzG8JHy34uDVe5ZEsXCqv/l98A79Z4c1Wi7Yc0bG9M+XpPQ7cyzv2RW6sN+jC0rn99UkapsXnv8ne4Rk5gjx367h4ZgLzaavQDQsTLIOS7hFYMZo24+exvKQyzzTApcXUTi0yruz6MqF2Vr6FoODYvw1g9+i4H4f0J4MKyPOOEDVhXtgqr4eQJoKTDmbvHtYEr7ky524oSKdy0ouN5WQr4WFtdxGG9twrTeCtdsUQkUFm3vs4z1xl2PMVl8RvSLK+prZP+zUS7uCpTuTb/XX0fBOKwbZuJn58uENknS0kuThJd7KHuY88JGFTS9uq+EVjNwcHWerIqxtonAGKTmrXHliCprr2CBAKne9BKXy9OXx5XDwn/5kU1KOht90o+p1aX9C34Hbyh6rCbB09MAb3dOrmKqlv5vlgESnC8VWr7LGii94ZLrYfOhxLQhNI7+S2luZOx2E75m19beCRZ1Nnp+ozwKaGfNAMZE/AaqKW3q7S9ZlIUEBLBgyb31U/LNYkOMnUroE+vNNsTCFtT1hpxzOYuG6SSaza/nREumnhpBAePVciPQ5BrvME9hw4o/R8+hWSCpJgW2KEmkTO7chNdyLagjeI73x4HxWBIHZkZNhD2yaYf4mZ3F7U73GKjXYuxGiJ4UJerHmLGWHGNA0QuIz2TAoI7AFYHb+J5fyFubLg/5sEFfhzhKYjgk/pYbKnGXgijxqWevDbKyeVV9PWGr/w6SFkI4w7dJ5WqfkW1jQi2K5t63Z6ociCa6eU68J8nzKQp4SPZ0NNYavrpad/119t+JOtTm1GPgZVZAWPfFr9zPQLgZizzMDcVOpAzC/3mR9s8Yfb9dTNeUPctFukUDliOIf5hBGPHH97eQyZuDoWLJ/9LKSjm881UNLqAYQxIW89iNAD65vYaNmKCyYloHfN/4aVKBDDacfw3VM4OVh4CWZbW5qmd0/esZvRVEn2WQtA3BZiSr78l8aLB7R0g7t5/HMld8NFIWXHJMaicpZp8q/tJ74CeGzqvduB3bYZlcwXaZqlLT4NUCAZFplTULnXA9MNyzVKoaz5XJcXE58vZpnj0EUDNFfVHzkXp+da37NqWWNzun8IMXL4NpPQc/3vaGX8hyJa75Yj4gH5ivdQ5LsjJE0tdYClTfiz9WZQdpv+j8Vp8iaBRZJeEnBEdMHhvDMviQe+BixypnDor2NZrGd1wC8Mq91sHayd7Iargr7P2aE/wz36Ua8Oh7WNc+weGu5rbCiv48mUZYIY1IFQR3HwZDRx3MawQHYsxlLr9UqlxAJ8UEDBDONeQbMY39HiLZa8OayAAAA",
+    "indexed": true,
+    "description": "Deployed using https://j7tracker.io",
+    "links": [
+     {
+      "kind": "x",
+      "label": "Post by @uyhuuhgyhhy",
+      "url": "https://x.com/uyhuuhgyhhy/status/2127140063704224030"
+     }
+    ],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.000003081
+   },
+   {
+    "mint": "ivYofvUSckqJCmcn16kidZ53KA7EcWk7KkDYrzfQdRG",
+    "program": "token-2022",
+    "name": "The Lord of the Watts",
+    "symbol": "WATTS",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's image (found by live search).",
+      "detail": "Perceptual distance 0/64 (gradient 1/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/ivYofvUSckqJCmcn16kidZ53KA7EcWk7KkDYrzfQdRG",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": "data:image/webp;base64,UklGRhQFAABXRUJQVlA4IAgFAAAQGACdASpIAEgAPrVOn0wnJCKiK5VbgOAWiUAZPKvf+9oT0hy0NHCfDXyzifz/FAfa3LtfQ+denLaO/bFSHODh57K/zrqGeokL9oqd3pMljXFUOOvmLOUNMsNcRNRuUUp0KAd3ukci73a+yuuCnhfK8tmERlsXPZ6ETMXlx6clejZbS9vdh8vrI+6hA0B4c0IFQ1q+XOjXXh4HXRF/3xGKcHLbMmp/zyEBZWrGze7dY+/sHlzzgPMSrjvblvEWC6DMf8gzquqA6AAA/v4n7DkOV3rah3b+zcaycOgl0jNT4zKrZNOkL5xF2DhRn7USxOzmf1s5TSfxI8P2V2JbBlSKnUyRkBYbtIxvIGk9E4WbLnukxPd6qVoBFcaav9/78BQI0SHqJxg4jLo3rayrwSCAFoQvVf7yT3DhzpU01h3KyICCfpz5L2oDPUEeFYtzgKbNBhpLkp6kntwmz9SI4wYJYwVKMfTmZwyAJp5Y/NZPzolnB+U+XiPhOMbAcKBt1/v7DaKtTakPqx3LnieEXWWjIw4q5D5/pEItTts/sbUhfYW0nEoEtOd/CkudbNSOhOtiWsY9uHT/3uRb4fvvvMzvEEiDfLX0jCn1spQkQh/4MyOp6cjsqZ1JcaJX6PMDUVe73Sgfou97u5OU7a2JJLzGvckBpJwPkGtJkyD8IO806HTS76iVGM6QIP2lQn2/VUJxdWiH1P3D8c6B72fBOUiX142uf0/V2moqIiNDsMHUSBvfsGByp8GyG4bs4N46YzUXNWzrrPNLGJ/cintc9UjB9z+1zS1o54g82KrxnRKDtPagp696evYVwXlNsDEWMW7aam+HDEuRosVK7iXs7698vr9jWTagUvmOdgDk9WLHwzmYT0w5nk962eabr8GMgjqSbdws9/e2Q7rX1FjlPh36bJDIpwHnQmqCEBk0MMa5UtJOPtUtWzDC8sIT/GqRMfGFqKD38io0pLzihNHX+XSxCEbcrB+plwuitcY9BlQEftZ3L37uut/Z/fhdjOuITyZlCTMhpXsoOfuOiDzFZtjRqJpFm71lwuKf/jhDs0+JsafHYWIm3hTvfgnI/pfkv8pDhrwWg/8bO3HC9+7AfPzjSPv+lBc1aSUSbX8Eu5r+t53jFLbml9dxTjtKWyF5Uok62zpJf+Y0rL9Hd6q7F5DatddIe7FsE/8ryTV+rXTG1W4J89tbsrg+YTWkxzTdGGipgnXuhcUUO1FVmHyqSKm6n1392u18lXASoESCX0GcBlnvADV+LhEf7So1qEjRCikPzWTsP4YPRtTApbmVu3BkcrM0tHC8tWXmg3a9gxnm0HvxxWYurR1pUoKoRkgphhJEbue6z44dxE/ny7qBIxhG2vuryu8cqy4+WAZcaMB1Ik4jtzwW+n11x7yPp4A0wy8rNJPApUE78D0uPEFSAxL7Ltuby0ffo7lEAGZ9h7pJSfJreJfpGO+N3gXaE2JBdJWRHEIrjJnLTSc/bPu283B0PjU9jWXad9XlVD2/rYjY1wfeV3TBqE7zjcCCCYoplUBvgvBbELFp6CumuLOUFbWMSuYHiEyJRMrH+jia1vXCXqzJXqI8KlgqvLQV3ehekjr/+NcszqMOKTEiAo3c098YX4AoCWivsMzIoMd3Raj2kEuYjJf5Q0J8OiQeDkjqN430QIkjk+WzOCPW2gdaY0gsQ8t3fdHflagLSo20ibXQwdc1BEAMQAAA",
+    "indexed": true,
+    "description": null,
+    "links": [],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": 0.0000031315913
+   },
+   {
+    "mint": "6JkoNVEU53gn2HoowSeeXFo1RLEFhUJZFREZEaDfRZJV",
+    "program": "token-2022",
+    "name": "THE LORDOF THE WATTS",
+    "symbol": "ELON",
+    "verifiedMint": true,
+    "tier": "moderate",
+    "evidence": [
+     {
+      "kind": "similar_artwork",
+      "scope": "post",
+      "tier": "moderate",
+      "label": "Similar artwork as this token's image (found by live search).",
+      "detail": "Perceptual distance 0/64 (gradient 1/64).",
+      "distance": 0,
+      "imageIndex": 0,
+      "artworkSource": "onchain-metadata"
+     }
+    ],
+    "sourceUrl": "https://solscan.io/token/6JkoNVEU53gn2HoowSeeXFo1RLEFhUJZFREZEaDfRZJV",
+    "sourceLabel": "Solscan",
+    "market": null,
+    "artworkThumb": "data:image/webp;base64,UklGRhQFAABXRUJQVlA4IAgFAAAQGACdASpIAEgAPrVOn0wnJCKiK5VbgOAWiUAZPKvf+9oT0hy0NHCfDXyzifz/FAfa3LtfQ+denLaO/bFSHODh57K/zrqGeokL9oqd3pMljXFUOOvmLOUNMsNcRNRuUUp0KAd3ukci73a+yuuCnhfK8tmERlsXPZ6ETMXlx6clejZbS9vdh8vrI+6hA0B4c0IFQ1q+XOjXXh4HXRF/3xGKcHLbMmp/zyEBZWrGze7dY+/sHlzzgPMSrjvblvEWC6DMf8gzquqA6AAA/v4n7DkOV3rah3b+zcaycOgl0jNT4zKrZNOkL5xF2DhRn7USxOzmf1s5TSfxI8P2V2JbBlSKnUyRkBYbtIxvIGk9E4WbLnukxPd6qVoBFcaav9/78BQI0SHqJxg4jLo3rayrwSCAFoQvVf7yT3DhzpU01h3KyICCfpz5L2oDPUEeFYtzgKbNBhpLkp6kntwmz9SI4wYJYwVKMfTmZwyAJp5Y/NZPzolnB+U+XiPhOMbAcKBt1/v7DaKtTakPqx3LnieEXWWjIw4q5D5/pEItTts/sbUhfYW0nEoEtOd/CkudbNSOhOtiWsY9uHT/3uRb4fvvvMzvEEiDfLX0jCn1spQkQh/4MyOp6cjsqZ1JcaJX6PMDUVe73Sgfou97u5OU7a2JJLzGvckBpJwPkGtJkyD8IO806HTS76iVGM6QIP2lQn2/VUJxdWiH1P3D8c6B72fBOUiX142uf0/V2moqIiNDsMHUSBvfsGByp8GyG4bs4N46YzUXNWzrrPNLGJ/cintc9UjB9z+1zS1o54g82KrxnRKDtPagp696evYVwXlNsDEWMW7aam+HDEuRosVK7iXs7698vr9jWTagUvmOdgDk9WLHwzmYT0w5nk962eabr8GMgjqSbdws9/e2Q7rX1FjlPh36bJDIpwHnQmqCEBk0MMa5UtJOPtUtWzDC8sIT/GqRMfGFqKD38io0pLzihNHX+XSxCEbcrB+plwuitcY9BlQEftZ3L37uut/Z/fhdjOuITyZlCTMhpXsoOfuOiDzFZtjRqJpFm71lwuKf/jhDs0+JsafHYWIm3hTvfgnI/pfkv8pDhrwWg/8bO3HC9+7AfPzjSPv+lBc1aSUSbX8Eu5r+t53jFLbml9dxTjtKWyF5Uok62zpJf+Y0rL9Hd6q7F5DatddIe7FsE/8ryTV+rXTG1W4J89tbsrg+YTWkxzTdGGipgnXuhcUUO1FVmHyqSKm6n1392u18lXASoESCX0GcBlnvADV+LhEf7So1qEjRCikPzWTsP4YPRtTApbmVu3BkcrM0tHC8tWXmg3a9gxnm0HvxxWYurR1pUoKoRkgphhJEbue6z44dxE/ny7qBIxhG2vuryu8cqy4+WAZcaMB1Ik4jtzwW+n11x7yPp4A0wy8rNJPApUE78D0uPEFSAxL7Ltuby0ffo7lEAGZ9h7pJSfJreJfpGO+N3gXaE2JBdJWRHEIrjJnLTSc/bPu283B0PjU9jWXad9XlVD2/rYjY1wfeV3TBqE7zjcCCCYoplUBvgvBbELFp6CumuLOUFbWMSuYHiEyJRMrH+jia1vXCXqzJXqI8KlgqvLQV3ehekjr/+NcszqMOKTEiAo3c098YX4AoCWivsMzIoMd3Raj2kEuYjJf5Q0J8OiQeDkjqN430QIkjk+WzOCPW2gdaY0gsQ8t3fdHflagLSo20ibXQwdc1BEAMQAAA",
+    "indexed": true,
+    "description": null,
+    "links": [],
+    "mintAuthority": "renounced",
+    "freezeAuthority": "renounced",
+    "supply": 1000000000,
+    "priceUsd": null
+   }
+  ],
+  "weakLeads": [],
+  "addresses": [],
+  "conflicts": [],
+  "images": [
+   {
+    "index": 0,
+    "scope": "post",
+    "state": "hashed",
+    "message": "Hashed 1125×1523.",
+    "thumb": "data:image/webp;base64,UklGRiAFAABXRUJQVlA4IBQFAAAwGACdASpIAEgAPrVOnkwnJCKiK5VbgOAWiUAZMBQYaB/PSdt3buRjhXhj5rRD7S/sWn/7ZZa36Lzn1A7Rv7aKQ5XuEnNtTyJJhY5hDzgbUwDOA2AdiaOuYnZX7gctUc7+MkAvpNdow3K1jsQfxlLPQ3g2cKIG6DfOocp2ZIKK2q/qLO5sPP1fnrjs+yDJTR6Ple9vzCxPUlDhkvePzQ2EgVGYmTao+4NriFFPoV8jTjVa5FuFKj+ZKL7+UyMWluW/0zOL4HwUXSdwAP7+J1MWjrrdfO5mIFTU8FaDZuVJwRURCsJWw1hrpgQRxmXUB87E2dB2+goLiMcDx+1oMqy9hIaLjEvCwaEjifKhg98j2zNLSkG5/7vlHEXCv/16etkw3e9yYxPGKKirGSqRryx+Qg0vkOP/yO/wc7/T5pX9FoOCv6+jx9XlL8g0EaFNed8zVlcQOiUP4TNPH48U+fP6jCbZZCRCwE6cEO0cH5J+Sm2HzMTDJXFNIsDJOsVM8oqqC2+/sOXWPTRfFJwpcjZeM/ZkfarXoyNyf87xBdDpf3Xz89mOl9TV26F2+H7bDtD6syjLv4YvK+cRG4x/N0j2BdB4bOSXJh1Y1ib8yJJ+I5OCCRDtFeecR5YCqWgZ1IC+YDao90sIbXmHuBvWjsSO78RzD/qX/0ogDtzuFrIC1vdswiZfplTP0OfejstVMXnEn1ZBF7d8kvbSJGU4uhmt8f4VXyZ+faYnvlEYIObAF0Rxeg5hYLoxwpXvP1lvsSulJWyXiRQ9p5/517N5hvErPh1Lt6ZCIZmmwTg2F5S2zjZggVajL6nEvdu1H76HjTQm1d7FT84Kr0SwJX7Kgt4r3S0Ki+SUgLx7qt5n9LcSQl+DxbqD2oEvXyEjMjFiaZfBqTOVHr9DTL5sMl5vq76zd0lZXsXTD3hfJOOekvSsHpYww4bqi4i05ub/9tSYJ+kjhcwsETXo7zv/8xLYoUZzP+///v4aN8tney26aTHijm85yJGPp2qDzd3euMyyBmNXkGvMsMk5SBJMJkmayulVirHtXbo+VYf/HCLDtn6xU/HYWql1BlXwjC+0POe9ajcStjzX3mP9mgZY00Sjh1oN7Pn+vn7uneo8JobaNOKg8/fdNkpvKIG2t6j8xAiyYzWncq4gpWvZKHmfN4fq15IaNiPNaoP3o6OHEQS0lSn2srr6D2x+pBV3RB0XjLCPPNkl7+MMyFJBLAkkP6AXk+57lXKovesXlXEWBxW7escklU4bdzz2mSWRiR9brZAuVJXBPO0267IQR8xC9e9P1TR2MkIMBIJiRtxvww02lGIFsRPPquL99IBH2wTeRv7sMQLXQKMztaU257VgVDX5FfTHzhIeJYRhBWS9NxP3KjaVKgL/v69kC5RfYtZ0sdSioHPRX0ZDeN6DYPwkMsXqnXbyqkYwKdktiiR1A/Rt84+zc0Qb8yVeQu8J6ftY1FdAanSS84r4Js0Nzk6i5FmllvNzJBDaI8CuPWk9NbVu9vLJDnlyo381kJ5aOrbzxBK6lODByjod4FvSYksRdCSJweOIgaFoqpWH30nzdZjAD3i10VeM5YT1dSecOJQL3CO8gbpeGiVkc97en+ux8ImqmTNjC9MA2VXImFo2qg1UtV+t8Qa3Ne4XJd2m1/V8BvB+DF6AWM+zmZsO6wcPQAaxN2qZPuPmdz+Sy7wscucsOxvUwzlbHbvpCa33IZwjZgT7gsGwAAAA"
+   }
+  ],
+  "providers": [
+   {
+    "provider": "solana_rpc",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "dexscreener",
+    "state": "degraded",
+    "message": "A response is missing from demos/eval recordings. Run `npm run demo -- --live` once to record it."
+   },
+   {
+    "provider": "post_images",
+    "state": "ok",
+    "message": "Responded"
+   },
+   {
+    "provider": "link_resolver",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   },
+   {
+    "provider": "token_metadata",
+    "state": "ok",
+    "message": "Helius DAS responded"
+   },
+   {
+    "provider": "launch_watcher",
+    "state": "not_needed",
+    "message": "Not needed for this post"
+   }
+  ],
+  "coverage": {
+   "tokens": 2077,
+   "tokensWithArtwork": 1641,
+   "artworks": 2089,
+   "artworkSources": {
+    "dexscreener-icon": 625,
+    "onchain-metadata": 1464
+   },
+   "oldestRefresh": "2026-11-29T20:42:40.863Z",
+   "newestRefresh": "2026-11-29T23:50:51.555Z",
+   "lastIndexRun": "2026-11-29T21:39:14.307Z"
+  },
+  "notes": [
+   "Market context is missing because DEX Screener did not respond.",
+   "Matching artwork shows that a token uses this image. It does not show which token the artist endorsed, and an earlier pair does not either."
+  ],
+  "discovery": {
+   "ran": true,
+   "queries": [
+    "The Lord of the Watts",
+    "Watts",
+    "Lord"
+   ],
+   "checked": 24,
+   "found": 7,
+   "added": 24
+  },
+  "elapsedMs": 4083,
+  "generatedAt": "2026-11-29T23:50:51.570Z"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "argus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Argus: identify Solana memecoins referenced by X posts",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "api": "node server/src/server.ts",
+    "index": "node server/cli/index.ts",
+    "coverage": "node server/cli/coverage.ts",
+    "build": "node extension/build.mjs",
+    "build:test": "node extension/build.mjs --test",
+    "typecheck": "tsc -p tsconfig.json && tsc -p extension/tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "smoke": "node scripts/smoke.ts",
+    "demo": "node demos/run.ts",
+    "eval": "node eval/run.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "typescript": "^5.9.3"
+  }
+}
