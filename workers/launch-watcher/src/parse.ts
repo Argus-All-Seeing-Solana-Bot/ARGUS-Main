@@ -1,5 +1,6 @@
-// Pure parsing for the launch watcher (no Cloudflare APIs), shared with the
-// local Argus tests.
+import { launchMillis } from '../../../shared/launch-time.ts';
+import { gatewayUrl, ipfsPath } from '../../../shared/media-urls.ts';
+import { isSolanaAddressFormat } from '../../../shared/solana.ts';
 
 export interface Launch {
   mint: string;
@@ -17,37 +18,66 @@ export interface Launch {
 }
 
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 500) : null);
+export const LAUNCH_VIEW = 'argus-launches';
+export const LAUNCH_VIEW_LIMIT = 5;
 
-/** A new launch from a Mobula Pulse V2 "new-token" message (asset mode), or null for anything else. */
-export function launchFromMobula(msg: unknown): Launch | null {
-  const m = msg as { type?: string; payload?: { token?: Record<string, unknown> } };
-  if (m?.type !== 'new-token') return null;
-  const d = m.payload?.token;
-  if (!d) return null;
-  const t = ((d.token as Record<string, unknown> | undefined) ?? d) as Record<string, unknown>;
+export function launchFromToken(value: unknown): Launch | null {
+  if (typeof value !== 'object' || !value) return null;
+  const d = value as Record<string, unknown>;
+  const t = d.token && typeof d.token === 'object' ? (d.token as Record<string, unknown>) : d;
   const mint = str(t.address) ?? str(d.address);
   const chain = str(t.chainId) ?? str(d.chainId);
-  if (!mint || (chain && chain !== 'solana:solana')) return null;
-  const socials = (d.socials ?? {}) as Record<string, unknown>;
-  const created = str(t.createdAt) ?? str(d.createdAt) ?? str(d.created_at);
+  if (!mint || !isSolanaAddressFormat(mint) || (chain && chain !== 'solana:solana')) return null;
+  const socials = (d.socials ?? t.socials ?? {}) as Record<string, unknown>;
+  const createdAt = launchMillis(t.createdAt ?? t.created_at ?? d.createdAt ?? d.created_at);
   return {
     mint,
     name: str(t.name) ?? str(d.name),
     symbol: str(t.symbol) ?? str(d.symbol),
     logo: str(t.logo) ?? str(d.logo),
-    description: str(d.description),
+    description: str(d.description) ?? str(t.description),
     source: str(t.source) ?? str(d.source),
     deployer: str(t.deployer) ?? str(d.deployer),
-    createdAt: created ? Date.parse(created) || null : null,
-    metadataUri: str(socials.uri),
+    createdAt,
+    metadataUri: str(socials.uri) ?? str(t.uri) ?? str(d.uri),
     twitter: str(socials.twitter),
     website: str(socials.website),
     telegram: str(socials.telegram),
   };
 }
 
+export function pulseViewRows(payload: unknown, view: string): unknown[] | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const value = (payload as Record<string, { data?: unknown } | undefined>)[view];
+  return Array.isArray(value?.data) ? value.data : null;
+}
+
+export function launchesFromMobula(msg: unknown): Launch[] | null {
+  if (typeof msg !== 'object' || !msg) return null;
+  const m = msg as { type?: string; payload?: Record<string, unknown> };
+  if (m.type === 'new-token') {
+    if (m.payload?.viewName && m.payload.viewName !== LAUNCH_VIEW) return null;
+    const launch = launchFromToken(m.payload?.token);
+    return launch ? [launch] : null;
+  }
+  if (m.type !== 'init' && m.type !== 'sync') return null;
+  const rows = pulseViewRows(m.payload, LAUNCH_VIEW);
+  return (
+    rows?.slice(0, LAUNCH_VIEW_LIMIT).flatMap((entry) => {
+      const launch = launchFromToken(entry);
+      return launch ? [launch] : [];
+    }) ?? null
+  );
+}
+
 /** Links from a token's off-chain metadata JSON (pump.fun style and Metaplex "extensions"). */
-export function linksFromMetadata(json: unknown): { twitter: string | null; website: string | null; telegram: string | null; description: string | null; image: string | null } {
+export function linksFromMetadata(json: unknown): {
+  twitter: string | null;
+  website: string | null;
+  telegram: string | null;
+  description: string | null;
+  image: string | null;
+} {
   const j = (json ?? {}) as Record<string, unknown>;
   const ext = (j.extensions ?? {}) as Record<string, unknown>;
   const url = (v: unknown) => {
@@ -59,24 +89,21 @@ export function linksFromMetadata(json: unknown): { twitter: string | null; webs
     website: url(j.website) ?? url(ext.website) ?? url(j.external_url),
     telegram: url(j.telegram) ?? url(ext.telegram),
     description: str(j.description),
-    image: url(j.image),
+    image: typeof j.image === 'string' ? url(gatewayUrl(j.image)) : null,
   };
-}
-
-/** X status ID linked by a URL (x.com / twitter.com, any handle), or null. */
-export function postIdOfLink(url: string | null): string | null {
-  if (!url) return null;
-  const m = url.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[A-Za-z0-9_]{1,15}|i)\/(?:web\/)?status\/(\d{5,25})/);
-  return m ? m[1]! : null;
 }
 
 /** Same content on other public IPFS gateways, for rate-limited ipfs.io URLs. */
 export function gatewayAlternatives(url: string): string[] {
-  const m = url.match(/^https?:\/\/[^/]+\/ipfs\/(.+)$/) ?? url.match(/^https?:\/\/([a-z0-9]{46,})\.ipfs\.[^/]+\/?(.*)$/i);
-  if (!m) return [url];
-  const path = m.length === 3 && m[2] ? `${m[1]}/${m[2]}` : m[1]!;
-  // Measured 2026-11-30: ipfs.io, dweb.link, w3s.link and nftstorage.link answer 429 to server requests;
-  // these three serve pump.fun metadata reliably. The original URL goes last.
+  const normalized = gatewayUrl(url);
+  let parsed: URL;
+  try {
+    parsed = new URL(normalized);
+  } catch {
+    return [normalized];
+  }
+  const path = parsed.protocol === 'https:' ? ipfsPath(parsed) : null;
+  if (!path) return [normalized];
   const alts = ['pump.mypinata.cloud', 'ipfs.filebase.io', '4everland.io'].map((g) => `https://${g}/ipfs/${path}`);
-  return [...alts.filter((a) => a !== url), url];
+  return [...alts.filter((candidate) => candidate !== normalized), normalized];
 }

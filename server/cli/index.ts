@@ -41,7 +41,9 @@ for (const f of values.file ?? [])
   }
 if (values['retry-failed']) {
   const rows = deps.store.db
-    .prepare("SELECT t.mint FROM tokens t WHERE t.index_status='ok' AND (EXISTS (SELECT 1 FROM artworks a WHERE a.mint=t.mint AND a.status='failed') OR NOT EXISTS (SELECT 1 FROM artworks a WHERE a.mint=t.mint))")
+    .prepare(
+      "SELECT t.mint FROM tokens t WHERE t.index_status='ok' AND (EXISTS (SELECT 1 FROM artworks a WHERE a.mint=t.mint AND (a.status='failed' OR a.error IS NOT NULL)) OR NOT EXISTS (SELECT 1 FROM artworks a WHERE a.mint=t.mint))",
+    )
     .all() as { mint: string }[];
   console.log(`Retrying ${rows.length} tokens with failed or missing artwork.`);
   mints.push(...rows.map((r) => r.mint));
@@ -52,7 +54,10 @@ if (values.file?.length) via.push(`file:${values.file.join(',')}`);
 if (values.mint?.length) via.push('cli');
 if (values.discover || values['discover-latest']) {
   const found = await discoverMints(deps, {
-    searches: (values.discover ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+    searches: (values.discover ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
     latest: !!values['discover-latest'],
     limit: Number(values.limit),
   });
@@ -77,5 +82,7 @@ console.log(
   `\nRequested ${sum.requested}: indexed ${sum.indexed}, skipped (fresh) ${sum.skipped}, not a mint ${sum.notMint}, failed ${sum.failed}. ` +
     `Artwork hashed ${sum.artworksHashed}, failed ${sum.artworksFailed}. ${((Date.now() - t0) / 1000).toFixed(1)} s`,
 );
-console.log(`Index now: ${cov.tokens} tokens, ${cov.tokensWithArtwork} with artwork, ${cov.artworks} artworks ${JSON.stringify(cov.artworkSources)}`);
+console.log(
+  `Index now: ${cov.tokens} tokens, ${cov.tokensWithArtwork} with artwork, ${cov.artworks} artworks ${JSON.stringify(cov.artworkSources)}`,
+);
 deps.store.close();

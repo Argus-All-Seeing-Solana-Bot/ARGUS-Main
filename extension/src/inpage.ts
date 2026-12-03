@@ -1,65 +1,111 @@
-// Optional content script (registered only after the user turns on "Argus button
-// on posts" and grants x.com access). It adds a small Argus button to each post's
-// action row. It reads nothing from posts by itself: a click sends only the post
-// ID to the service worker, which then extracts that one post.
+// Adds Argus post and profile controls after X permission is granted.
+import { statusIdFromUrl } from '../../shared/solana.ts';
+import { argusMark } from './argus-mark.ts';
+import { loadBrandFonts } from './brand-fonts.ts';
+import { createInlineFeed } from './inline-feed.ts';
+import { LOOKUP_ACCESS_KEY, lookupAccessGranted } from './lookup-access.ts';
+import { profileTokenView } from './profile-token-card.ts';
+import { createProfileTokenInpage } from './profile-token-inpage.ts';
+import { INPAGE_ORIGINS_KEY } from './xorigins.ts';
+
 (() => {
   const w = window as unknown as { __argusInpage?: boolean };
   if (w.__argusInpage) return;
   w.__argusInpage = true;
-
   const ATTR = 'data-argus-btn';
+  document
+    .querySelectorAll(`[${ATTR}], [data-argus-inline], [data-argus-investigate]`)
+    .forEach((host) => host.remove());
+  const actions = new WeakMap<Element, HTMLElement>();
+  const feed = createInlineFeed();
+  const profiles = createProfileTokenInpage(document, {
+    makeMark: argusMark,
+    makeView: profileTokenView,
+    send: (message) => chrome.runtime.sendMessage(message),
+    shadowMode: __ARGUS_TEST__ ? 'open' : 'closed',
+  });
+  // The eye in each post's action row: X's grey at rest so it sits quietly with the
+  // other actions, the brand violet and a glow on hover, mint once a lookup lands.
   const STYLE = `
     :host { display: flex; align-items: center; }
     button {
       all: unset; box-sizing: border-box; cursor: pointer; position: relative;
-      display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; border-radius: 999px;
-      color: rgb(113, 118, 123); font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background-color .15s ease, color .15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      width: 34px; height: 34px; padding: 0; border-radius: 999px;
+      color: rgb(113, 118, 123);
+      font: 600 12px/1 "Argus Chakra", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color .18s ease, color .18s ease, filter .18s ease;
     }
-    button:hover, button:focus-visible { background: rgba(122, 60, 240, .14); color: #a77bff; }
-    button:focus-visible { outline: 2px solid #a77bff; }
-    svg { width: 19px; height: 19px; flex: none; }
+    button:hover, button:focus-visible {
+      background: rgba(118, 28, 244, .16); color: #b48cff;
+      filter: drop-shadow(0 0 6px rgba(118, 28, 244, .55));
+    }
+    button:focus-visible { outline: 1.5px solid #a370ff; outline-offset: 1px; }
+    svg { width: 19px; height: 19px; flex: none; color: inherit; }
     .tip {
-      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) translateY(4px);
-      white-space: nowrap; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      background: #16141c; color: #f3ecdf; box-shadow: 0 0 0 1px rgba(243,236,223,.1), 0 8px 20px rgba(0,0,0,.45);
-      opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+      display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; padding: 6px 10px 6px 9px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; letter-spacing: .01em;
+      background: linear-gradient(180deg, rgba(28, 18, 44, .96), rgba(10, 7, 16, .96)); color: #faeed7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 0 0 1px rgba(163, 112, 255, .4), 0 10px 26px rgba(0, 0, 0, .55);
+      filter: none; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
+    }
+    .tip::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: #a370ff; box-shadow: 0 0 8px #a370ff;
     }
     button:hover .tip, button:focus-visible .tip { opacity: 1; transform: translateX(-50%); }
-    .busy svg { animation: pulse 1s ease-in-out infinite; color: #a77bff; }
-    .done { color: #4ade9b; }
-    @keyframes pulse { 50% { opacity: .35; } }
+    .busy { color: #b48cff; background: rgba(118, 28, 244, .12); }
+    .busy .argus-mark__triangle {
+      transform-box: view-box; transform-origin: 50% 50%;
+      animation: argus-rotate 1.3s linear infinite;
+    }
+    .done { color: #5bf0a2; filter: drop-shadow(0 0 6px rgba(91, 240, 162, .5)); }
+    @keyframes argus-rotate { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .busy .argus-mark__triangle { animation: none; }
+    }
   `;
-  // The Argus mark: triangle with the eye, iris in brand violet.
-  const ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" opacity=".9"/>
-    <circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0"/><circle cx="12" cy="14.2" r=".9" fill="#050407"/>
-  </svg>`;
 
-  const idFromHref = (href: string | null) => href?.match(/\/status\/(\d{1,25})(?:\/|$)/)?.[1] ?? null;
   const quotes = (art: Element) =>
-    [...art.querySelectorAll('div[role="link"]')].filter((q) => q.closest('article') === art && q.querySelector('[data-testid="User-Name"]'));
+    [...art.querySelectorAll('div[role="link"]')].filter(
+      (q) => q.closest('article') === art && q.querySelector('[data-testid="User-Name"]'),
+    );
 
-  function postIdOf(art: Element): string | null {
-    const qs = quotes(art);
+  function postOf(art: Element, qs: Element[]) {
     for (const t of art.querySelectorAll('a[href*="/status/"] time')) {
       const a = t.closest('a');
       if (!a || t.closest('article') !== art || qs.some((q) => q.contains(a))) continue;
-      const id = idFromHref(a.getAttribute('href'));
-      if (id) return id;
+      const href = a.getAttribute('href');
+      const id = statusIdFromUrl(a.href);
+      if (id && href) {
+        const time = Date.parse(t.getAttribute('datetime') ?? '');
+        return { id, permalink: a, href, postedAt: Number.isFinite(time) ? time : null };
+      }
     }
     return null;
   }
 
   function decorate(art: Element) {
-    if (art.querySelector(`[${ATTR}]`)) return;
-    const id = postIdOf(art);
-    if (!id) return;
     const qs = quotes(art);
-    const bars = [...art.querySelectorAll('[role="group"]')].filter((g) => g.closest('article') === art && !qs.some((q) => q.contains(g)));
+    const post = postOf(art, qs);
+    const bars = [...art.querySelectorAll('[role="group"]')].filter(
+      (g) => g.closest('article') === art && !qs.some((q) => q.contains(g)),
+    );
     const bar = bars[bars.length - 1];
-    if (!bar) return;
+    if (!post || !bar) {
+      actions.get(art)?.remove();
+      actions.delete(art);
+      feed.untrack(art);
+      return;
+    }
+    feed.track(art, { ...post, actionRow: bar, quotes: qs });
+
+    const { id } = post;
+    const existing = actions.get(art);
+    if (existing?.parentElement === bar && existing.getAttribute(ATTR) === id) return;
+    existing?.remove();
 
     const host = document.createElement('div');
     host.setAttribute(ATTR, id);
@@ -69,8 +115,20 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Check this post with Argus');
-    btn.innerHTML = `${ICON}<span class="tip">Check with Argus</span>`; // constant markup
+    const tip = document.createElement('span');
+    tip.className = 'tip';
+    tip.textContent = 'Check with Argus';
+    let mark = argusMark();
+    btn.append(mark, tip);
     root.append(style, btn);
+
+    function setLoading(loading: boolean) {
+      const next = argusMark(loading);
+      mark.replaceWith(next);
+      mark = next;
+      btn.classList.toggle('busy', loading);
+      btn.setAttribute('aria-busy', String(loading));
+    }
 
     const stop = (e: Event) => e.stopPropagation();
     btn.addEventListener('pointerdown', stop);
@@ -78,28 +136,91 @@
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      btn.className = 'busy';
+      if (!allowed || btn.classList.contains('busy')) return;
+      btn.classList.remove('done');
+      setLoading(true);
       chrome.runtime
         .sendMessage({ type: 'inpage-lookup', postId: id })
-        .then(() => {
-          btn.className = 'done';
-          setTimeout(() => (btn.className = ''), 1500);
+        .then((result: { phase?: string } | undefined) => {
+          if (result?.phase !== 'done') return;
+          btn.classList.add('done');
+          setTimeout(() => btn.classList.remove('done'), 1500);
         })
-        .catch(() => (btn.className = ''));
+        .catch(() => {})
+        .finally(() => setLoading(false));
     });
+    actions.set(art, host);
     bar.append(host);
   }
 
   let queued = false;
+  let allowed = false;
   const scan = () => {
     queued = false;
+    if (!allowed) return;
+    profiles.sync();
     document.querySelectorAll('article').forEach(decorate);
+    feed.prune();
   };
-  new MutationObserver(() => {
-    if (!queued) {
+  function scheduleScan() {
+    if (allowed && !queued) {
       queued = true;
       requestAnimationFrame(scan);
     }
-  }).observe(document.documentElement, { childList: true, subtree: true });
-  scan();
+  }
+  window.addEventListener('popstate', scheduleScan);
+  (window as Window & { navigation?: EventTarget }).navigation?.addEventListener('currententrychange', scheduleScan);
+  const observer = new MutationObserver(scheduleScan);
+  const origin = `${location.origin}/*`;
+  function setAllowed(next: boolean) {
+    if (next === allowed) return;
+    allowed = next;
+    if (!allowed) {
+      observer.disconnect();
+      profiles.clear();
+      feed.clear();
+      document.querySelectorAll(`[${ATTR}]`).forEach((host) => host.remove());
+      return;
+    }
+    loadBrandFonts();
+    observer.observe(document.documentElement, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributeFilter: ['href', 'datetime', 'poster', 'data-testid', 'aria-hidden', 'hidden'],
+    });
+    scheduleScan();
+  }
+
+  let originChanged = false;
+  let originAllowed = false;
+  let lookupAllowed = false;
+  let accessRevision = 0;
+  const applyAccess = () => setAllowed(originAllowed && lookupAllowed);
+  async function checkLookupAccess() {
+    const revision = ++accessRevision;
+    const granted = await lookupAccessGranted().catch(() => false);
+    if (revision !== accessRevision) return;
+    lookupAllowed = granted;
+    applyAccess();
+  }
+
+  chrome.storage.local.onChanged.addListener((changes) => {
+    if (LOOKUP_ACCESS_KEY in changes) void checkLookupAccess();
+    if (!(INPAGE_ORIGINS_KEY in changes)) return;
+    originChanged = true;
+    const origins: unknown = changes[INPAGE_ORIGINS_KEY]?.newValue;
+    originAllowed = Array.isArray(origins) && origins.includes(origin);
+    applyAccess();
+  });
+  void checkLookupAccess();
+  void chrome.storage.local
+    .get(INPAGE_ORIGINS_KEY)
+    .then((settings) => {
+      if (originChanged) return;
+      const origins: unknown = settings[INPAGE_ORIGINS_KEY];
+      originAllowed = origins === undefined || (Array.isArray(origins) && origins.includes(origin));
+      applyAccess();
+    })
+    .catch(() => {});
 })();

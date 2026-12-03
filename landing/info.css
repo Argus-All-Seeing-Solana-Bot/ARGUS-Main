@@ -1,0 +1,65 @@
+.info-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 75% 0%, #211239, transparent 34rem), var(--bg);
+}
+
+.info-shell {
+  width: min(760px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.info-nav {
+  min-height: 68px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-nav .footer-links {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.info-main {
+  padding-block: clamp(36px, 8vw, 84px);
+}
+
+.info-main h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 8vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.info-main .intro {
+  margin: 20px 0 36px;
+  color: var(--ivory-2);
+}
+
+.info-main section {
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.info-main h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.info-main section p,
+.info-main section li {
+  color: var(--ivory-2);
+}
+
+.info-main section p:last-child {
+  margin-bottom: 0;
+}
+
+.info-main li + li {
+  margin-top: 8px;
+}
+
+.info-main a {
+  color: var(--violet-hi);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

@@ -1,21 +1,23 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Argus</title>
-  <link rel="stylesheet" href="sidepanel.css">
-</head>
-<body>
-  <header class="app-header">
-    <img class="logo" src="icons/logo.png" alt="">
-    <div class="wordmark">Argus<small>Token finder for X posts</small></div>
-    <span class="status-pill" id="api-status" title="Argus API"><span class="dot"></span><span class="label">Checking</span></span>
-  </header>
-  <main id="app" aria-live="polite"></main>
-  <div id="actions"></div>
-  <footer class="app-footer">Argus never asks you to connect a wallet.</footer>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="sidepanel.js" type="module"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ARGUS</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body class="panel-page" data-view="matches">
+    <canvas id="tide-background" aria-hidden="true"></canvas>
+    <header class="brand">
+      <span class="wordmark">ARGUS</span>
+      <span class="connection" id="api-status" title="Argus API" role="status">
+        <span class="connection-dot"></span>
+        <span class="label">Connecting</span>
+      </span>
+    </header>
+    <main id="app" aria-label="Argus panel"></main>
+    <nav id="navigation" class="navigation" aria-label="Argus navigation"></nav>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="sidepanel.js" type="module"></script>
+  </body>
 </html>

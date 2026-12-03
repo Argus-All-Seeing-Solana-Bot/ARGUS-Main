@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How ARGUS Pro handles data in the Argus Chrome extension." />
+    <meta name="theme-color" content="#050407" />
+    <title>Argus Privacy Policy</title>
+    <link rel="icon" href="assets/argus-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body class="info-page">
+    <header class="info-shell">
+      <nav class="nav info-nav" aria-label="Main">
+        <a class="brand" href="./" aria-label="Argus home">
+          <img src="assets/logo.png" alt="" width="28" height="28" />
+          <span class="wordmark">ARGUS</span>
+        </a>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+        </div>
+      </nav>
+    </header>
+    <main class="info-shell info-main">
+      <span class="label">Chrome extension</span>
+      <h1>Privacy policy</h1>
+      <p class="intro">
+        ARGUS Pro operates the Argus Chrome extension and its lookup service. This policy explains what Argus uses to
+        identify Solana tokens referenced on X and how you can control that use.
+      </p>
+      <section>
+        <h2>What Argus processes</h2>
+        <ul>
+          <li>
+            <strong>Post checks.</strong> When you request a check after enabling lookups, Argus sends the post URL and
+            ID, author handle, text, links, token references, and image or video-thumbnail references to its service. A
+            quoted post may also be included. The service uses this information to identify tokens and show match
+            evidence.
+          </li>
+          <li>
+            <strong>Profile checks.</strong> When you ask Argus to check a profile, it sends the profile handle and
+            recognized token references from its bio or website.
+          </li>
+          <li>
+            <strong>Optional inline previews.</strong> If you turn these on, Argus sends recognized token references and
+            cashtags, plus the associated post URL, ID, and author handle when available. Previews can include visible
+            posts you can see while signed in. They don’t send the full post text.
+          </li>
+          <li>
+            <strong>Security and reliability.</strong> The hosted service uses the request’s IP address for rate
+            limiting. Service errors may be logged for troubleshooting.
+          </li>
+        </ul>
+        <p>
+          Argus does not require an account or a wallet connection. It does not collect X login credentials or read
+          direct messages. It does not collect your general browsing history.
+        </p>
+      </section>
+      <section>
+        <h2>Who processes the data</h2>
+        <p>
+          Cloudflare hosts the Argus lookup service, cache, and image processor. To complete a lookup, Argus may fetch
+          referenced media from X’s media servers and resolve X short links. It may send relevant token search terms,
+          token or pair addresses, and public wallet addresses to DEX Screener, Mobula, and the configured Solana RPC
+          provider for market and blockchain data. Argus may also fetch public token metadata or artwork from launchpad
+          hosts and media gateways.
+        </p>
+        <p>
+          If you email support, your email address and message are processed by our support email provider, Proton, so
+          we can respond. Argus does not sell personal data or use lookup data for advertising or lending.
+        </p>
+      </section>
+      <section>
+        <h2>Storage and retention</h2>
+        <p>
+          Chrome stores saved calls, which can include post links, token references, and price snapshots, along with
+          your settings and tracked public wallets. The extension stores per-tab lookup state for the browser session.
+          Argus does not sync your saved calls or tracked-wallet list to its servers.
+        </p>
+        <p>
+          The lookup service processes requests as they arrive. Cached post-image fingerprints, thumbnails, and source
+          references expire after 24 hours. Successful X short-link resolutions expire after seven days. The service
+          also uses expiring caches for token and market data.
+        </p>
+      </section>
+      <section>
+        <h2>Your choices and contact</h2>
+        <p>
+          You can turn off inline previews, revoke site access, or disable lookups in Argus settings. You can remove
+          saved calls and untrack wallets in Argus. For privacy questions or requests, email ARGUS Pro at
+          <a href="mailto:getargus@proton.me">getargus@proton.me</a>.
+        </p>
+      </section>
+      <section>
+        <h2>Chrome Web Store Limited Use</h2>
+        <p>
+          Argus’s use and transfer of information received through the extension comply with the Chrome Web Store User
+          Data Policy, including its Limited Use requirements.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

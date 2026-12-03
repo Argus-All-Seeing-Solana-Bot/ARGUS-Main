@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createController, ApiError, type TabState } from '../extension/src/controller.ts';
+import { createController, ApiError, type ControllerDeps, type TabState } from '../extension/src/controller.ts';
 import type { ExtractedPost, LookupResult } from '../shared/types.ts';
 
 const URL1 = 'https://x.com/a/status/111';
@@ -12,10 +12,19 @@ function deferred<T>() {
   const promise = new Promise<T>((a, b) => ((resolve = a), (reject = b)));
   return { promise, resolve, reject };
 }
-const postFor = (id: string): ExtractedPost => ({ postId: id, url: '', author: 'a', text: '', links: [], images: [], cashtags: [], quoted: null });
+const postFor = (id: string): ExtractedPost => ({
+  postId: id,
+  url: '',
+  author: 'a',
+  text: '',
+  links: [],
+  images: [],
+  cashtags: [],
+  quoted: null,
+});
 const resultFor = (id: string) => ({ postId: id, verdict: 'match' }) as unknown as LookupResult;
 
-function harness() {
+function harness(overrides: Partial<ControllerDeps> = {}, persisted = new Map<number, TabState>()) {
   const saved: TabState[] = [];
   const pageUrl = new Map<number, string>();
   const apiCalls: { post: ExtractedPost; d: ReturnType<typeof deferred<LookupResult>>; signal: AbortSignal }[] = [];
@@ -33,14 +42,21 @@ function harness() {
       apiCalls.push({ post, d, signal });
       return d.promise;
     },
-    save: (s) => void saved.push(s),
-    clear: () => {},
+    read: async (id) => persisted.get(id),
+    save: (s) => {
+      persisted.set(s.tabId, s);
+      saved.push(s);
+    },
+    clear: (id) => {
+      persisted.delete(id);
+    },
     newId: () => `L${++n}`,
     now: () => 0,
+    ...overrides,
   });
   const last = (tab: number) => [...saved].reverse().find((s) => s.tabId === tab);
   const tick = () => new Promise((r) => setTimeout(r, 0));
-  return { c, saved, pageUrl, apiCalls, last, tick };
+  return { c, saved, persisted, pageUrl, apiCalls, last, tick };
 }
 
 test('normal lookup ends in done with the result', async () => {
@@ -115,6 +131,106 @@ test('navigation the browser did not report is caught by the final URL check', a
   t.pageUrl.delete(1); // activeTab grant revoked by a navigation we never heard about
   t.apiCalls[0]!.d.resolve(resultFor('111'));
   assert.equal((await p).phase, 'stale');
+});
+
+const prior = (phase: TabState['phase'] = 'done'): TabState => ({
+  tabId: 1,
+  lookupId: 'old',
+  phase,
+  trigger: 'toolbar',
+  postId: '111',
+  url: URL1,
+  post: postFor('111'),
+  ...(phase === 'done' ? { result: resultFor('111') } : {}),
+  startedAt: 0,
+});
+
+test('a restarted worker discards restored results only after the tab leaves its original post', async () => {
+  const saved = prior();
+  const t = harness({}, new Map([[1, saved]]));
+  await t.c.onNavigated(1, `${URL1}/photo/1`);
+  assert.equal(t.persisted.get(1), saved);
+  await t.c.onNavigated(1, URL2);
+  const stale = t.persisted.get(1);
+  assert.equal(stale?.phase, 'stale');
+  assert.equal(stale?.result, undefined);
+  assert.equal(stale?.post, undefined);
+});
+
+test('reloading a worker marks interrupted work retryable without making another API call', async () => {
+  const t = harness({}, new Map([[1, prior('searching')]]));
+  await t.c.onNavigated(1, URL1);
+  await t.c.onNavigated(1, URL1);
+  assert.equal(t.saved.length, 1);
+  assert.match(t.last(1)?.message ?? '', /interrupted/);
+  assert.equal(t.last(1)?.post, undefined);
+  assert.equal(t.apiCalls.length, 0);
+});
+
+test('a delayed recovery cannot overwrite a newer lookup or recreate state for a closed tab', async () => {
+  const read = deferred<TabState | undefined>();
+  const t = harness({ read: () => read.promise });
+  const recovery = t.c.onNavigated(1, URL2);
+  t.pageUrl.set(1, URL2);
+  const lookup = t.c.start(1, URL2, 'toolbar');
+  await t.tick();
+  read.resolve(prior());
+  await recovery;
+  t.apiCalls[0]!.d.resolve(resultFor('222'));
+  assert.equal((await lookup).phase, 'done');
+  assert.equal(t.last(1)?.postId, '222');
+
+  const closing = deferred<TabState | undefined>();
+  const other = harness({ read: () => closing.promise }, new Map([[1, prior()]]));
+  const late = other.c.onNavigated(1, URL2);
+  await other.c.onRemoved(1);
+  closing.resolve(prior());
+  await late;
+  assert.equal(other.persisted.has(1), false);
+});
+
+test('after the API answered, navigation during the final URL check cannot republish the old result', async () => {
+  const entered = deferred<void>();
+  const url = deferred<string>();
+  const t = harness({
+    currentUrl: () => {
+      entered.resolve();
+      return url.promise;
+    },
+  });
+  const lookup = t.c.start(1, URL1, 'toolbar');
+  await t.tick();
+  t.apiCalls[0]!.d.resolve(resultFor('111'));
+  await entered.promise;
+  await t.c.onNavigated(1, URL2);
+  url.resolve(URL1);
+  await lookup;
+  assert.equal(t.last(1)?.phase, 'stale');
+  assert.ok(!t.saved.some((row) => row.phase === 'done'));
+});
+
+test('after an API acknowledgement, recovery respects whether a failed browser save took effect', async () => {
+  for (const committed of [false, true]) {
+    const persisted = new Map<number, TabState>();
+    const t = harness(
+      {
+        save(row) {
+          if (row.phase !== 'done' || committed) persisted.set(row.tabId, row);
+          if (row.phase === 'done') throw new Error('browser save failed');
+        },
+      },
+      persisted,
+    );
+    t.pageUrl.set(1, URL1);
+    const lookup = t.c.start(1, URL1, 'toolbar');
+    const failed = assert.rejects(lookup, /browser save failed/);
+    await t.tick();
+    t.apiCalls[0]!.d.resolve(resultFor('111'));
+    await failed;
+    await t.c.onNavigated(1, URL1);
+    assert.equal(persisted.get(1)?.phase, committed ? 'done' : 'stale');
+    assert.equal(t.apiCalls.length, 1);
+  }
 });
 
 test('an answer for a different post is discarded', async () => {

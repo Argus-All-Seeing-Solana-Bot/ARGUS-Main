@@ -4,6 +4,7 @@ const KIND_TEXT: Record<string, string> = {
   explicit_address: 'address in post',
   token_link: 'token link in post',
   linked_post: 'links this post',
+  account_ticker: 'account and ticker match',
   same_artwork: 'same artwork',
   similar_artwork: 'similar artwork',
   ticker_text: 'ticker only',
@@ -23,8 +24,7 @@ export function formatFindings(r: LookupResult): string {
   if (r.verdict === 'no_reliable_match') {
     out.push(`Argus: no reliable match in the current index (${r.coverage.tokens.toLocaleString('en-US')} tokens searched).`);
   } else if (r.verdict === 'incomplete') {
-    const down = r.providers.filter((p) => p.state === 'unavailable' || p.state === 'degraded').map((p) => p.provider.replace('_', ' '));
-    out.push(`Argus: search incomplete (${down.join(', ')} unavailable). No match in what could be checked.`);
+    out.push('Argus: search incomplete. No match in the sources checked.');
   } else {
     out.push(r.verdict === 'match' ? 'Argus findings:' : 'Argus findings (ambiguous, check each):');
     for (const c of r.candidates.slice(0, 4)) out.push(line(c));

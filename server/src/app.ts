@@ -1,18 +1,12 @@
 import { loadConfig, type Config } from './config.ts';
 import { Store } from './db.ts';
 import { makeHttp, type Http } from './http.ts';
-import { DexScreener, SolanaRpc } from './providers.ts';
-import type { Deps } from './lookup.ts';
+import { nodeImageProcessor } from './imaging.ts';
+import { createRuntimeDeps } from './runtime-deps.ts';
 
-export function createDeps(overrides: Partial<Config> = {}, http?: Http): Deps {
+export function createDeps(overrides: Partial<Config> = {}, http?: Http) {
   const cfg = loadConfig(overrides);
+  const outbound = http ?? makeHttp(cfg.httpMode, cfg.fixtureDir);
   const store = new Store(cfg.dbPath);
-  const h = http ?? makeHttp(cfg.httpMode, cfg.fixtureDir);
-  return {
-    cfg,
-    store,
-    http: h,
-    rpc: new SolanaRpc(h, cfg.rpcUrl, cfg.rpcRps, store),
-    ds: new DexScreener(h, cfg.dexscreenerBase, cfg.dexscreenerRpm, store),
-  };
+  return createRuntimeDeps(cfg, outbound, store, nodeImageProcessor);
 }

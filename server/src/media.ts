@@ -1,5 +1,6 @@
-import type { Http, HttpResponse } from './http.ts';
-import { ProviderError } from './http.ts';
+import { gatewayUrl, ipfsPath } from '../../shared/media-urls.ts';
+import type { Http, HttpResponse } from './live-http.ts';
+import { ProviderError } from './live-http.ts';
 import { RateLimiter, RateLimitWait, retryAfterMs } from './ratelimit.ts';
 
 /**
@@ -48,21 +49,16 @@ function gateways(): string[] {
 }
 
 /** For IPFS-addressed URLs, the same content on each configured gateway. Otherwise just the URL. */
-export function ipfsAlternatives(url: string): string[] {
+export function ipfsAlternatives(input: string): string[] {
+  const url = gatewayUrl(input);
   let u: URL;
   try {
     u = new URL(url);
   } catch {
     return [url];
   }
-  let cidPath: string | null = null;
-  const pathMatch = u.pathname.match(/^\/ipfs\/(.+)$/);
-  const sub = u.hostname.match(/^([a-z0-9]{46,}|baf[a-z0-9]{50,})\.ipfs\./i);
-  if (pathMatch) cidPath = pathMatch[1]!;
-  else if (sub) cidPath = `${sub[1]}${u.pathname === '/' ? '' : u.pathname}`;
+  const cidPath = ipfsPath(u);
   if (!cidPath) return [url];
-  // Spread load: start at a gateway chosen by the CID, and try the original last when it is a busy public gateway.
-  // Spread load across the working gateways (chosen by the CID), keep the slow ones as a last resort.
   const gws = gateways();
   const good = gws.slice(0, 3);
   let h = 0;

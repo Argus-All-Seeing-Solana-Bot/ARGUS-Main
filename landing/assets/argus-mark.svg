@@ -1,0 +1,21 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  class="argus-mark"
+  viewBox="7 1 82 72"
+  color="#faeed7"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    class="argus-mark__triangle"
+    d="M48 7 83.5 68.5H12.5Z"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="4.4"
+  />
+  <g class="argus-mark__eye">
+    <path d="M28 48Q48 29.2 68 48 48 66.8 28 48Z" fill="currentColor" />
+    <circle cx="48" cy="48" r="9.5" fill="#761cf4" />
+    <circle cx="48" cy="48" r="3.8" fill="#100d18" />
+  </g>
+</svg>

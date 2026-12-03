@@ -1,0 +1,35 @@
+{
+  "$schema": "../launch-watcher/node_modules/wrangler/config-schema.json",
+  "name": "argus-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "argus-api-index", "database_id": "80c7a9a9-7fd8-4a3f-9252-bcbbd486dfca" },
+  ],
+  "ratelimits": [
+    { "name": "API_RATE_LIMIT", "namespace_id": "8742101", "simple": { "limit": 120, "period": 60 } },
+    { "name": "SCAN_RATE_LIMIT", "namespace_id": "8742102", "simple": { "limit": 15, "period": 60 } },
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "IMAGE_CONTAINER", "class_name": "ArgusImageContainer" }],
+  },
+  "exports": { "ArgusImageContainer": { "type": "durable-object", "storage": "sqlite" } },
+  "containers": [
+    {
+      "class_name": "ArgusImageContainer",
+      "name": "argus-image",
+      "scheduling_policy": "durable_object",
+      "observability": { "logs": { "enabled": true } },
+      "images": {
+        "base": {
+          "image": "registry.cloudflare.com/c9f1777944765c67ae67acfac7ece6c1/argus-image@sha256:3f87a920157cea1f075e11a46a831fa1c04d298b0c587b52c8fcf4152ee3284c",
+        },
+      },
+    },
+  ],
+  "triggers": { "crons": ["7 * * * *"] },
+}

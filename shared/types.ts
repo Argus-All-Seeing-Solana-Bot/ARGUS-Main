@@ -40,10 +40,97 @@ export interface LookupRequest {
   post: ExtractedPost;
 }
 
+export interface InlineToken {
+  mint: string;
+  name: string | null;
+  symbol: string | null;
+  pairAddress: string | null;
+  marketCapUsd: number | null;
+  liquidityUsd: number | null;
+  volume24hUsd: number | null;
+  holders: number | null;
+  createdAt: string | null;
+}
+
+export interface InlinePreviewRequest {
+  references: { address: string; role: 'token' | 'pair' | 'either'; canonical: boolean }[];
+  cashtags: string[];
+  post: { postId: string; author: string | null; url: string } | null;
+}
+
+export interface InlinePreviewResult {
+  status: 'matched' | 'ambiguous' | 'filtered' | 'unverified' | 'no_match';
+  tokens: InlineToken[];
+  match: 'contract' | 'account' | 'ticker' | null;
+  reason?: 'liquidity' | 'origin' | 'risk';
+}
+
+export interface HolderPosition {
+  wallet: string;
+  sharePct: number | null;
+  amount: number | null;
+  valueUsd: number | null;
+  entity: string | null;
+  labels: string[];
+  buys: number | null;
+  sells: number | null;
+  realizedPnlUsd: number | null;
+}
+
+export interface HolderProfile {
+  mint: string;
+  status: 'ready' | 'partial' | 'unavailable';
+  fetchedAt: string | null;
+  totalHolders: number | null;
+  top10SharePct: number | null;
+  top50SharePct: number | null;
+  positions: HolderPosition[];
+}
+
+export interface KolIdentity {
+  wallet: string;
+  name: string;
+  xHandle: string | null;
+  avatarUrl: string | null;
+}
+
+export interface KolPosition extends Omit<KolIdentity, 'avatarUrl'> {
+  avatar: string | null;
+  state: 'holding' | 'exited';
+  realizedPnlUsd: number | null;
+  unrealizedPnlUsd: number | null;
+  firstBuyAt?: number | null;
+}
+
+export interface KolTokenActivity {
+  status: 'ready' | 'partial' | 'unavailable';
+  positions: KolPosition[];
+  checkedAt: string | null;
+  walletsChecked: number;
+  walletsTotal: number;
+}
+
+export interface InlineHistory {
+  points: { time: number; priceUsd: number }[];
+  baselineAt: number | null;
+  sincePostPct: number | null;
+  receipt?: CallReceiptHistory;
+}
+
+export interface CallReceiptHistory {
+  points: InlineHistory['points'];
+  beforePct: number | null;
+  beforeFrom?: number;
+  afterPct: number | null;
+  asOf: number;
+  complete: boolean;
+}
+
 export type EvidenceKind =
   | 'explicit_address'
   | 'token_link'
   | 'linked_post'
+  | 'account_ticker'
   | 'same_artwork'
   | 'similar_artwork'
   | 'ticker_text';
@@ -67,6 +154,7 @@ export interface Evidence {
 
 export interface MarketContext {
   pairAddress: string;
+  baseMint?: string;
   pairUrl: string;
   dexId: string;
   quoteSymbol: string | null;
@@ -83,6 +171,22 @@ export interface TokenLinkOut {
   url: string;
 }
 
+export type MetricSource = 'mobula' | 'dexscreener' | 'launch_watcher';
+
+export interface TokenMetric<T> {
+  value: T;
+  source: MetricSource;
+  /** When ARGUS fetched this value, if available. */
+  fetchedAt?: string;
+}
+
+export interface TokenMetrics {
+  marketCapUsd: TokenMetric<number> | null;
+  holders: TokenMetric<number> | null;
+  volume24hUsd: TokenMetric<number> | null;
+  createdAt: TokenMetric<string> | null;
+}
+
 export interface Candidate {
   mint: string;
   program: 'spl-token' | 'token-2022' | null;
@@ -95,6 +199,8 @@ export interface Candidate {
   sourceUrl: string;
   sourceLabel: string;
   market: MarketContext | null;
+  screenedLiquidityUsd?: number;
+  metrics: TokenMetrics;
   artworkThumb: string | null;
   indexed: boolean;
   /** Enrichment (Helius DAS + on-chain mint account). */
@@ -129,7 +235,17 @@ export interface AddressFinding {
   linkUrl?: string;
 }
 
-export type ProviderName = 'solana_rpc' | 'dexscreener' | 'post_images' | 'link_resolver' | 'token_metadata' | 'launch_watcher';
+export type ProviderName =
+  | 'solana_rpc'
+  | 'dexscreener'
+  | 'post_images'
+  | 'link_resolver'
+  | 'token_metadata'
+  | 'launch_watcher'
+  | 'mobula_search'
+  | 'token_metrics'
+  | 'token_screening'
+  | 'live_discovery';
 export interface ProviderStatus {
   provider: ProviderName;
   state: 'ok' | 'degraded' | 'unavailable' | 'not_needed';
@@ -156,12 +272,20 @@ export interface Coverage {
 
 export type Verdict = 'match' | 'conflict' | 'ambiguous' | 'no_reliable_match' | 'incomplete';
 
+export interface TokenScreeningReport {
+  minLiquidityUsd: number;
+  excluded: { origin: number; liquidity: number; risk: number; unverified: number };
+}
+
 export interface LookupResult {
   postId: string;
   status: 'complete' | 'partial';
   verdict: Verdict;
   headline: string;
   candidates: Candidate[];
+  /** Resolved contracts named by the focal post, including filtered mints. */
+  directMints?: string[];
+  directCheck?: 'filtered' | 'unverified' | 'not_found';
   /** Ticker-only leads. Never presented as a match. */
   weakLeads: Candidate[];
   addresses: AddressFinding[];
@@ -170,6 +294,7 @@ export interface LookupResult {
   providers: ProviderStatus[];
   coverage: Coverage;
   notes: string[];
+  screening?: TokenScreeningReport;
   /** Live search beyond the index for related tokens. */
   discovery: { ran: boolean; queries: string[]; checked: number; found: number; added: number } | null;
   elapsedMs: number;

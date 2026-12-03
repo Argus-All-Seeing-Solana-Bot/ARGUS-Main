@@ -1,19 +1,22 @@
+import { gatewayUrl } from '../../shared/media-urls.ts';
 // Token name/symbol/artwork URL from on-chain metadata: the Token-2022 metadata
 // extension when present, otherwise the Metaplex Token Metadata account.
-import { PublicKey } from '@solana/web3.js';
-import type { Http } from './http.ts';
-import { ProviderError } from './http.ts';
+import { address, getAddressEncoder, getProgramDerivedAddress } from '@solana/addresses';
+import type { Http } from './live-http.ts';
+import { ProviderError } from './live-http.ts';
 import type { SolanaRpc, Classified } from './providers.ts';
 import { fetchWithFallback } from './media.ts';
 
-const METAPLEX = new PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
+const METAPLEX = address('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
+const addressEncoder = getAddressEncoder();
+const metaplexSeed = addressEncoder.encode(METAPLEX);
 
-export function metaplexPda(mint: string): string {
-  const [pda] = PublicKey.findProgramAddressSync(
-    [Buffer.from('metadata'), METAPLEX.toBuffer(), new PublicKey(mint).toBuffer()],
-    METAPLEX,
-  );
-  return pda.toBase58();
+export async function metaplexPda(mint: string): Promise<string> {
+  const [pda] = await getProgramDerivedAddress({
+    programAddress: METAPLEX,
+    seeds: ['metadata', metaplexSeed, addressEncoder.encode(address(mint))],
+  });
+  return pda;
 }
 
 export function parseMetaplexMetadata(buf: Buffer): { name: string; symbol: string; uri: string } | null {
@@ -45,17 +48,10 @@ export async function readOnchainMetadata(rpc: SolanaRpc, mint: string, c: Class
     const m = c.token2022Metadata;
     return { name: m.name || null, symbol: m.symbol || null, uri: m.uri || null, source: 'token-2022' };
   }
-  const raw = prefetched !== undefined ? prefetched : await rpc.getAccountBase64(metaplexPda(mint), signal);
+  const raw = prefetched !== undefined ? prefetched : await rpc.getAccountBase64(await metaplexPda(mint), signal);
   const m = raw ? parseMetaplexMetadata(raw) : null;
   if (!m) return { name: null, symbol: null, uri: null, source: null };
   return { name: m.name || null, symbol: m.symbol || null, uri: m.uri || null, source: 'metaplex' };
-}
-
-/** Rewrite ipfs:// URIs to a gateway we allow. */
-export function gatewayUrl(uri: string): string {
-  if (uri.startsWith('ipfs://')) return `https://ipfs.io/ipfs/${uri.slice(7).replace(/^ipfs\//, '')}`;
-  if (uri.startsWith('ar://')) return `https://arweave.net/${uri.slice(5)}`;
-  return uri;
 }
 
 export interface OffchainMetadata {
@@ -73,13 +69,15 @@ export async function fetchOffchainMetadata(http: Http, uri: string, allowHosts:
   if (res.body.length > 256_000) throw new ProviderError('metadata', 'too_large', 'Metadata JSON larger than 256 KB');
   let j: Record<string, unknown>;
   try {
-    j = JSON.parse(res.body.toString('utf8'));
+    const data: unknown = JSON.parse(res.body.toString('utf8'));
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Expected a JSON object');
+    j = data as Record<string, unknown>;
   } catch {
     throw new ProviderError('metadata', 'bad_content', 'Metadata URI did not return JSON');
   }
   const links = new Set<string>();
   const ext = (j.extensions ?? {}) as Record<string, unknown>;
-  for (const v of [j.twitter, j.website, j.telegram, j.external_url, ext.twitter, ext.website, ext.telegram])
+  for (const v of [j.twitter, j.x, j.website, j.telegram, j.external_url, ext.twitter, ext.website, ext.telegram])
     if (typeof v === 'string' && /^https?:\/\//.test(v) && v.length < 500) links.add(v);
   return { image: typeof j.image === 'string' && j.image ? gatewayUrl(j.image) : null, links: [...links] };
 }

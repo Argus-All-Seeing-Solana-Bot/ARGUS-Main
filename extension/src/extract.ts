@@ -75,6 +75,22 @@ export async function extractPostFromPage(expectedId: string, waitMs = 4000, any
     return out.replace(/ /g, ' ').trim();
   };
 
+  const searchCashtag = (href: string) => {
+    try {
+      const url = new URL(href, loc.href);
+      const query = url.searchParams.get('q');
+      if (
+        url.protocol === 'https:' &&
+        HOSTS.includes(url.hostname) &&
+        url.pathname === '/search' &&
+        query &&
+        /^\$[A-Za-z][A-Za-z0-9_]{0,14}$/.test(query)
+      )
+        return query.slice(1).toUpperCase();
+    } catch {}
+    return null;
+  };
+
   const section = (root: Element, exclude: Element[]): ExtractedSection => {
     const own = (sel: string) => [...root.querySelectorAll(sel)].filter((e) => !exclude.some((x) => x.contains(e)));
     const textEl = own('[data-testid="tweetText"]')[0];
@@ -83,9 +99,9 @@ export async function extractPostFromPage(expectedId: string, waitMs = 4000, any
     if (textEl)
       for (const a of textEl.querySelectorAll('a[href]')) {
         const href = a.getAttribute('href') ?? '';
-        if (href.includes('cashtag_click')) {
-          const t = (a.textContent ?? '').trim().replace(/^\$/, '');
-          if (t) cashtags.add(t.toUpperCase());
+        const tag = searchCashtag(href);
+        if (tag) {
+          cashtags.add(tag);
           continue;
         }
         if (href.startsWith('/')) continue; // mentions, hashtags

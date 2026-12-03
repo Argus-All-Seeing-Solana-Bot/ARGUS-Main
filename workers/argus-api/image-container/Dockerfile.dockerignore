@@ -1,0 +1,11 @@
+**
+!package.json
+!package-lock.json
+!server/src/api-request.ts
+!server/src/api-policy.ts
+!server/src/hash-distance.ts
+!server/src/image-processing.ts
+!server/src/imaging.ts
+!workers/argus-api/src/image-protocol.ts
+!workers/argus-api/image-container/Dockerfile
+!workers/argus-api/image-container/server.ts

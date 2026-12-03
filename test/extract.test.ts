@@ -54,6 +54,23 @@ test('keeps quoted-post evidence separate from the post', async () => {
   assert.ok(!r.post.images.some((i) => i.src.includes('QUOTE')));
 });
 
+test('reads cashtags from X search links even when the rendered label omits the dollar sign', async () => {
+  const p: FxPost = {
+    id: '42',
+    handle: 'project',
+    html:
+      'Read about <a href="https://x.com/search?q=%24Project&amp;src=ctag">Project</a> in this article ' +
+      '<a href="https://example.com/search?q=%24Spoof&amp;src=cashtag_click">the article</a>',
+  };
+  const r = await run(statusPage({ focal: p }), 'https://x.com/project/status/42', '42');
+  assert.ok(r.ok);
+  assert.deepEqual(r.post.cashtags, ['PROJECT']);
+  assert.deepEqual(
+    r.post.links.map(({ href }) => href),
+    ['https://example.com/search?q=%24Spoof&src=cashtag_click'],
+  );
+});
+
 test('when the focal post is itself a reply, the parent above it is ignored', async () => {
   const parent: FxPost = { id: '1850000000000000000', handle: 'root', html: `parent ${PARENT_MINT}`, photos: ['https://pbs.twimg.com/media/PARENT?format=jpg&name=small'] };
   const r = await run(statusPage({ parent, focal: { ...focal, quote: undefined } }), `https://x.com/alice/status/${focal.id}`, focal.id);

@@ -1,40 +1,194 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Turn on the Argus button</title>
-  <link rel="stylesheet" href="sidepanel.css">
-  <style>
-    body { align-items: center; justify-content: center; }
-    .enable { flex: none; display: block; width: min(440px, 92vw); margin: auto; padding: 32px 28px 28px; text-align: center;
-      background: linear-gradient(180deg, var(--obsidian-2), var(--obsidian-1)); border: 1px solid var(--ivory-line-2);
-      border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(122,60,240,.08); }
-    .enable .orb { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 18px; box-shadow: 0 0 0 1px var(--ivory-line), 0 0 60px var(--violet-glow); }
-    .enable h1 { font-size: 21px; letter-spacing: -0.02em; margin: 0 0 8px; }
-    .enable p { color: var(--ivory-2); margin: 0 0 18px; }
-    .facts { list-style: none; text-align: left; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
-    .facts li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--obsidian-0); border: 1px solid var(--ivory-line); color: var(--ivory-2); font-size: 12.5px; }
-    .facts svg { width: 16px; height: 16px; color: var(--mint); margin-top: 1px; }
-    .enable .btn { flex: none; width: 100%; height: 46px; }
-    .status { min-height: 20px; margin-top: 14px; font-size: 12.5px; color: var(--ivory-3); }
-    .status.ok { color: var(--mint); }
-    .status.err { color: var(--rose); }
-  </style>
-</head>
-<body>
-  <main class="enable">
-    <img class="orb" src="icons/logo.png" alt="">
-    <h1>Turn on the Argus button</h1>
-    <p>Adds the Argus eye to every post on X, so you can check a post right from your timeline.</p>
-    <ul class="facts">
-      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Chrome will ask to let Argus access x.com. That is what lets the button appear under posts.</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Argus reads a post only when you click its button.</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Turn it off any time from the Argus panel; the access is removed with it.</li>
-    </ul>
-    <button class="btn" id="allow">Allow and turn on</button>
-    <div class="status" id="status" role="status"></div>
-  </main>
-  <script src="enable.js" type="module"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Argus to X</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <style>
+      .enable-page {
+        position: relative;
+        display: grid;
+        grid-template: 1fr / minmax(0, 1fr);
+        min-height: 100dvh;
+        height: auto;
+        place-items: center;
+        padding: clamp(12px, 4vw, 28px);
+        overflow: auto;
+        background:
+          radial-gradient(60% 50% at 50% 0%, rgba(118, 28, 244, 0.28), transparent 70%),
+          radial-gradient(40% 40% at 85% 100%, rgba(118, 28, 244, 0.14), transparent 70%), var(--bg);
+      }
+      .enable-card {
+        position: relative;
+        width: min(100%, 440px);
+        padding: clamp(20px, 5vw, 32px);
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--glass), var(--surface);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          inset 0 0 0 1px rgba(163, 112, 255, 0.3),
+          0 30px 80px -30px rgba(118, 28, 244, 0.6);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        backdrop-filter: blur(16px) saturate(150%);
+      }
+      .enable-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(100% 70% at 0% 0%, rgba(118, 28, 244, 0.22), transparent 60%);
+        pointer-events: none;
+      }
+      .enable-card > * {
+        position: relative;
+      }
+      .enable-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+        color: var(--text);
+        font: 700 13px/1 var(--font);
+        letter-spacing: 0.3em;
+      }
+      .enable-brand img {
+        display: block;
+        width: 30px;
+        height: 30px;
+        filter: drop-shadow(0 0 8px var(--glow));
+      }
+      .enable-platform {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        margin-inline-start: auto;
+        border-radius: 999px;
+        background: rgba(250, 238, 215, 0.05);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .enable-platform img {
+        width: 13px;
+        height: 13px;
+      }
+      .enable-card h1 {
+        margin: 0 0 8px;
+        color: var(--text);
+        font-size: clamp(26px, 7vw, 32px);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+      .enable-card p {
+        color: var(--muted);
+      }
+      .enable-facts {
+        display: grid;
+        gap: 6px;
+        margin: 22px 0;
+        padding: 0;
+        list-style: none;
+      }
+      .enable-facts li {
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr);
+        align-items: center;
+        column-gap: 11px;
+        padding: 10px 12px 10px 10px;
+        border-radius: 6px;
+        background: var(--inset);
+        box-shadow: inset 0 0 0 1px var(--line-soft);
+        color: var(--subtle);
+      }
+      .enable-facts .fact-icon {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: radial-gradient(circle at 30% 20%, rgba(163, 112, 255, 0.35), rgba(118, 28, 244, 0.1) 70%);
+        box-shadow: inset 0 0 0 1px rgba(163, 112, 255, 0.4);
+      }
+      .enable-facts svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: var(--text);
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .enable-card .primary-button {
+        display: flex;
+        width: 100%;
+        min-height: 46px;
+        font-size: 14.5px;
+      }
+      .enable-card .primary-button:hover:enabled {
+        background: #fff;
+      }
+      .enable-card .primary-button:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+      .enable-card .status {
+        color: var(--muted);
+        font: 400 12px/1.45 var(--mono);
+        letter-spacing: 0.02em;
+        overflow-wrap: anywhere;
+      }
+      .enable-card .status:not(:empty) {
+        margin-top: 12px;
+      }
+      .enable-card .status.ok {
+        color: var(--mint);
+      }
+      .enable-card .status.err {
+        color: var(--rose);
+      }
+    </style>
+  </head>
+  <body class="enable-page">
+    <main class="enable-card" aria-labelledby="enable-title">
+      <div class="enable-brand">
+        <img src="icons/logo.png" width="30" height="30" alt="" />
+        ARGUS
+        <span class="enable-platform"><img src="brands/x.png" width="13" height="13" alt="" /></span>
+      </div>
+      <h1 id="enable-title">Add Argus to X</h1>
+      <p>Check posts and profiles directly on X.</p>
+      <ul class="enable-facts">
+        <li>
+          <span class="fact-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 5 6v5c0 4.2 2.7 7.4 7 10 4.3-2.6 7-5.8 7-10V6l-7-3Z" />
+            </svg>
+          </span>
+          <span>Chrome asks for access to X so Argus can add buttons to posts and profiles.</span>
+        </li>
+        <li>
+          <span class="fact-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12c2.4-3.5 5.4-5.4 9-5.4s6.6 1.9 9 5.4c-2.4 3.5-5.4 5.4-9 5.4S5.4 15.5 3 12Z" />
+              <circle cx="12" cy="12" r="2.3" />
+            </svg>
+          </span>
+          <span>Checks send selected post or profile information to the Argus service to find matching tokens.</span>
+        </li>
+        <li>
+          <span class="fact-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4.5" y="7" width="15" height="10" rx="5" />
+              <circle cx="9.5" cy="12" r="2.2" />
+            </svg>
+          </span>
+          <span>Turn the button off in Settings to remove access.</span>
+        </li>
+      </ul>
+      <button class="primary-button" id="allow" type="button">Allow access to X</button>
+      <div class="status" id="status" role="status"></div>
+    </main>
+    <script src="enable.js" type="module"></script>
+  </body>
 </html>

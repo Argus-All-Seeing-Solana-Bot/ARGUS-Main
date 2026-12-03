@@ -5,22 +5,28 @@
   "description": "Argus: identify Solana memecoins referenced by X posts",
   "type": "module",
   "engines": {
-    "node": ">=22.13"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "api": "node server/src/server.ts",
     "index": "node server/cli/index.ts",
     "coverage": "node server/cli/coverage.ts",
     "build": "node extension/build.mjs",
+    "build:store": "node extension/build.mjs --web-store",
     "build:test": "node extension/build.mjs --test",
+    "check:format": "prettier --check .prettierrc.json .github/workflows/ci.yml package.json tsconfig.base.json extension/build.mjs extension/static/enable.html extension/src/env.d.ts \"extension/src/{background,controller,enable,inpage,lookup-access,xorigins}.ts\" test/controller.test.ts \"scripts/smoke*.ts\" scripts/import-kols.ts scripts/export-d1-index.ts scripts/smoke-cloudflare-api.mjs server/cli/index.ts server/src/http.ts server/src/api-routes.ts server/src/api-policy.ts \"server/src/{live-http,runtime-config,runtime-deps,provider-cache,store-types,read-tokens,image-processing,imaging,post-images,candidate,enrich}.ts\" server/src/profile-tokens.ts \"server/src/{server,api-request,config,call-receipt,inline-history,validate,address-evidence,inline-tokens,token-reference,post-links,db,discover,indexer,providers,matcher,hash-distance,imaging}.ts\" \"server/src/{kol-*,mobula,metrics,holder-profile,request-task}.ts\" \"extension/src/{call-receipt*,inline-card*,inline-evidence,inline-feed,inline-history-view,inline-messages,price-plot,kol-view,token-card,sidepanel}.ts\" \"extension/src/{kol-timing,tracked-wallets,saved-call*}.ts\" \"extension/src/{profile-token*,token-preview,token-evidence}.ts\" shared/call-receipt.ts shared/inline-preview.ts shared/kol-identity.ts shared/kol-avatar.ts shared/profile-tokens.ts shared/x-profile.ts shared/types.ts shared/x-post.ts test/fixtures/pump.ts test/helpers.ts test/http.test.ts \"test/{cloudflare-api,d1-store,image-container,provider-cache}.test.ts\" \"test/profile-token*.test.ts\" \"test/saved-call*.test.ts\" \"test/{api,lookup,screening,indexer,imaging,inline-evidence,inline-history,inline-history-view,watcher,watcher-coverage,launch-outbox}.test.ts\" \"test/kol-*.test.ts\" \"workers/launch-watcher/src/*.ts\" \"workers/kol-directory/src/*.ts\" workers/kol-directory/wrangler.jsonc workers/argus-api/wrangler.jsonc workers/argus-api/tsconfig.json \"workers/argus-api/src/*.ts\" workers/argus-api/image-container/server.ts",
+    "cloudflare:check": "tsc -p workers/argus-api/tsconfig.json && node scripts/smoke-cloudflare-api.mjs",
+    "cloudflare:migrate": "node workers/launch-watcher/node_modules/wrangler/bin/wrangler.js d1 migrations apply argus-api-index --config workers/argus-api/wrangler.jsonc",
+    "cloudflare:deploy": "node workers/launch-watcher/node_modules/wrangler/bin/wrangler.js deploy --config workers/argus-api/wrangler.jsonc",
     "typecheck": "tsc -p tsconfig.json && tsc -p extension/tsconfig.json",
     "test": "node --test test/*.test.ts",
+    "smoke:store": "node scripts/smoke-web-store.ts",
     "smoke": "node scripts/smoke.ts",
     "demo": "node demos/run.ts",
     "eval": "node eval/run.ts"
   },
   "dependencies": {
-    "@solana/web3.js": "^1.99.0",
+    "@solana/addresses": "^8.6.0",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
@@ -30,6 +36,7 @@
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
+    "prettier": "3.9.6",
     "typescript": "^5.9.3"
   }
 }

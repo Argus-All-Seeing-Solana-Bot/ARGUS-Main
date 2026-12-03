@@ -1,7 +1,7 @@
 // Runs every suite and writes TEST_RESULTS.md with the real output.
 //   node scripts/test-report.ts
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -12,9 +12,13 @@ const run = (cmd: string, args: string[]) => {
 };
 
 const typecheck = run('npm', ['run', '--silent', 'typecheck']);
-const unit = run('node', ['--test', '--test-reporter=spec', ...['solana', 'extract', 'imaging', 'http', 'lookup', 'controller', 'indexer', 'api', 'related', 'watcher'].map((n) => `test/${n}.test.ts`)]);
-const smoke = run('node', ['scripts/smoke.ts']);
-const demo = run('node', ['demos/run.ts']);
+const suites = readdirSync(join(ROOT, 'test'))
+  .filter((name) => name.endsWith('.test.ts'))
+  .sort()
+  .map((name) => join('test', name));
+const unit = run(process.execPath, ['--test', '--test-reporter=spec', ...suites]);
+const smoke = run(process.execPath, ['scripts/smoke.ts']);
+const demo = run(process.execPath, ['demos/run.ts']);
 
 const tail = (s: string, re: RegExp) => s.split('\n').filter((l) => re.test(l)).join('\n');
 const unitSummary = tail(unit.out, /^ℹ (tests|pass|fail|duration)/);

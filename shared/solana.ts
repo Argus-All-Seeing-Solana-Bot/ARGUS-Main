@@ -41,6 +41,8 @@ export function isSolanaAddressFormat(s: string): boolean {
   return d !== null && d.length === 32;
 }
 
+export const MAX_INLINE_ADDRESSES = 6;
+
 export interface TextAddress {
   value: string;
   valid: boolean;
@@ -191,18 +193,29 @@ export const QUOTE_MINTS = new Set([
   'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', // USDT
 ]);
 
-/** X status URL -> post ID, or null when the URL is not an individual post. */
-export function statusIdFromUrl(url: string): string | null {
+function parseStatusId(url: string | null | undefined, allowQuotesView: boolean): string | null {
+  if (!url) return null;
   let u: URL;
   try {
     u = new URL(url);
   } catch {
     return null;
   }
-  const host = u.hostname.toLowerCase();
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
   if (!['x.com', 'twitter.com', 'mobile.x.com', 'mobile.twitter.com'].includes(host)) return null;
-  const m = u.pathname.match(/^\/(?:[A-Za-z0-9_]{1,15}|i\/web)\/status\/(\d{1,25})(?:\/(?:photo|video)\/\d+)?\/?$/);
-  return m ? m[1]! : null;
+  const m = u.pathname.match(
+    /^\/(?:[A-Za-z0-9_]{1,15}|i\/web)\/status\/(\d{1,25})(?:\/(?:photo|video)\/\d+|(\/quotes))?\/?$/,
+  );
+  return m && (allowQuotesView || !m[2]) ? m[1]! : null;
+}
+
+export function statusIdFromUrl(url: string | null | undefined): string | null {
+  return parseStatusId(url, false);
+}
+
+export function claimedStatusId(url: string | null | undefined): string | null {
+  return parseStatusId(url, true);
 }
 
 const CASHTAG_RE = /(?<![A-Za-z0-9_$])\$([A-Za-z][A-Za-z0-9_]{0,14})(?![A-Za-z0-9_])/g;

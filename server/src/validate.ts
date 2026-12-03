@@ -1,4 +1,5 @@
 import type { ExtractedImage, ExtractedLink, ExtractedPost, LookupRequest, QuotedSection } from '../../shared/types.ts';
+import { isSolanaAddressFormat, MAX_INLINE_ADDRESSES } from '../../shared/solana.ts';
 
 export class BadRequest extends Error {}
 
@@ -17,7 +18,10 @@ const arr = <T>(v: unknown, max: number, field: string, each: (x: unknown, i: nu
 function links(v: unknown, f: string): ExtractedLink[] {
   return arr(v, 30, f, (x, i) => {
     const o = (x ?? {}) as Record<string, unknown>;
-    return { href: str(o.href ?? '', 2048, `${f}[${i}].href`), display: str(o.display ?? '', 2048, `${f}[${i}].display`) };
+    return {
+      href: str(o.href ?? '', 2048, `${f}[${i}].href`),
+      display: str(o.display ?? '', 2048, `${f}[${i}].display`),
+    };
   });
 }
 function images(v: unknown, f: string): ExtractedImage[] {
@@ -39,8 +43,11 @@ export function parseLookupRequest(body: unknown): LookupRequest {
   let quoted: QuotedSection | null = null;
   if (p.quoted && typeof p.quoted === 'object') {
     const q = p.quoted as Record<string, unknown>;
+    const quotedPostId = optStr(q.postId, 25, 'quoted.postId');
+    if (quotedPostId !== null && !/^\d{1,25}$/.test(quotedPostId))
+      throw new BadRequest('quoted.postId must be a numeric X post ID');
     quoted = {
-      postId: optStr(q.postId, 25, 'quoted.postId'),
+      postId: quotedPostId,
       author: optStr(q.author, 100, 'quoted.author'),
       text: str(q.text ?? '', 10_000, 'quoted.text'),
       links: links(q.links, 'quoted.links'),
@@ -59,4 +66,38 @@ export function parseLookupRequest(body: unknown): LookupRequest {
     quoted,
   };
   return { post };
+}
+
+export function parseInlineTokenRequest(body: unknown): string[] {
+  const addresses = (body as { addresses?: unknown } | null)?.addresses;
+  if (
+    !Array.isArray(addresses) ||
+    !addresses.length ||
+    addresses.length > MAX_INLINE_ADDRESSES ||
+    !addresses.every((address) => typeof address === 'string' && isSolanaAddressFormat(address))
+  ) {
+    throw new BadRequest(`Provide one to ${MAX_INLINE_ADDRESSES} Solana addresses`);
+  }
+  return [...new Set(addresses)];
+}
+
+export function parseInlineHistoryRequest(body: unknown): { mint: string; postedAt: number; includeReceipt: boolean } {
+  const { mint, postedAt, includeReceipt } = (body ?? {}) as {
+    mint?: unknown;
+    postedAt?: unknown;
+    includeReceipt?: unknown;
+  };
+  if (typeof mint !== 'string' || !isSolanaAddressFormat(mint)) throw new BadRequest('Provide a Solana mint');
+  if (
+    typeof postedAt !== 'number' ||
+    !Number.isSafeInteger(postedAt) ||
+    postedAt < Date.UTC(2020, 0, 1) ||
+    postedAt > Date.now() + 60_000
+  ) {
+    throw new BadRequest('Provide a valid post timestamp in milliseconds');
+  }
+  if (includeReceipt !== undefined && typeof includeReceipt !== 'boolean') {
+    throw new BadRequest('includeReceipt must be a boolean');
+  }
+  return { mint, postedAt, includeReceipt: includeReceipt === true };
 }

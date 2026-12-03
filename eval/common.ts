@@ -1,7 +1,6 @@
 import { readFileSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createDeps } from '../server/src/app.ts';
-import type { Deps } from '../server/src/lookup.ts';
 import type { ExtractedPost } from '../shared/types.ts';
 import type { EvalPost } from './collect.ts';
 
@@ -16,13 +15,21 @@ export function loadPosts(): EvalPost[] {
 }
 
 /** A private working copy of the frozen index so evaluation never mutates the snapshot. */
-export function evalDeps(workName: string): Deps {
+export function evalDeps(workName: string) {
   const src = existsSync(SNAPSHOT) ? SNAPSHOT : join(ROOT, 'data/eval.sqlite');
   const work = join(ROOT, 'data', `${workName}.sqlite`);
   for (const ext of ['', '-wal', '-shm']) rmSync(work + ext, { force: true });
   copyFileSync(src, work);
   // No live launch watcher here: demos and the evaluation must replay identically.
-  return createDeps({ dbPath: work, httpMode: 'cache', fixtureDir: join(ROOT, 'eval/fixtures/http'), watcherUrl: '', watcherToken: '' });
+  return createDeps({
+    dbPath: work,
+    httpMode: 'cache',
+    fixtureDir: join(ROOT, 'eval/fixtures/http'),
+    watcherUrl: '',
+    watcherToken: '',
+    mobulaApiKey: '',
+    screenTokens: false,
+  });
 }
 
 export function toExtracted(p: EvalPost): ExtractedPost {
@@ -34,6 +41,15 @@ export function toExtracted(p: EvalPost): ExtractedPost {
     links: [],
     images: p.images.map((src) => ({ src, alt: null, kind: 'photo' as const })),
     cashtags: [],
-    quoted: p.quoted ? { postId: p.quoted.postId, author: p.quoted.author, text: p.quoted.text, links: [], images: p.quoted.images.map((src) => ({ src, alt: null, kind: 'photo' as const })), cashtags: [] } : null,
+    quoted: p.quoted
+      ? {
+          postId: p.quoted.postId,
+          author: p.quoted.author,
+          text: p.quoted.text,
+          links: [],
+          images: p.quoted.images.map((src) => ({ src, alt: null, kind: 'photo' as const })),
+          cashtags: [],
+        }
+      : null,
   };
 }

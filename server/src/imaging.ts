@@ -2,32 +2,37 @@
 // through exactly the same function so their hashes are comparable.
 import sharp, { type Metadata, type OutputInfo, type Sharp } from 'sharp';
 import { createHash } from 'node:crypto';
+import { ImageRejected, type ImageHashes, type ImageLimits, type ImageProcessor } from './image-processing.ts';
+export { hamming } from './hash-distance.ts';
+export { artworkRecord, ImageRejected, type ImageHashes, type ImageLimits } from './image-processing.ts';
 
 sharp.concurrency(2);
 sharp.cache(false);
 
-export interface ImageHashes {
-  width: number;
-  height: number;
-  /** sha256 over decoded, orientation-corrected, alpha-flattened sRGB pixels. Identical artwork => identical value. */
-  exact: string;
-  /** 64-bit DCT perceptual hash and 64-bit gradient hash, for the whole image squashed to a square... */
-  phashFull: string;
-  dhashFull: string;
-  /** ...and for the centred square crop (token icons are usually centre-cropped squares). */
-  phashCenter: string;
-  dhashCenter: string;
-  /** Near-uniform images (blank, solid colour) carry too little signal for perceptual matching. */
-  lowDetail: boolean;
-  thumb: string;
-}
-
-export class ImageRejected extends Error {}
-
 const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif', 'avif', 'heif']);
+const MAX_AVATAR_PIXELS = 1_000_000;
 
-export interface ImageLimits {
-  maxPixels: number;
+function extraCrops(width: number, height: number) {
+  const side = Math.min(width, height);
+  const horizontal = width > height;
+  const span = Math.max(width, height) - side;
+  const square = (left: number, top: number, size: number) => ({ left, top, width: size, height: size });
+  const crops = [];
+  if (span >= side / 4) {
+    const end = horizontal ? square(span, 0, side) : square(0, span, side);
+    crops.push(
+      { name: horizontal ? 'left' : 'top', region: square(0, 0, side) },
+      { name: horizontal ? 'right' : 'bottom', region: end },
+    );
+  }
+  if (side >= 96) {
+    const size = Math.floor(side * 0.72);
+    crops.push({
+      name: 'center-zoom',
+      region: square(Math.floor((width - size) / 2), Math.floor((height - size) / 2), size),
+    });
+  }
+  return crops;
 }
 
 // Bound concurrent decodes across the whole process.
@@ -44,11 +49,44 @@ async function slot<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-export function hashImage(buf: Buffer, limits: ImageLimits): Promise<ImageHashes> {
-  return slot(() => hashImageInner(buf, limits));
+async function decode<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  signal?.throwIfAborted();
+  return slot(async () => {
+    signal?.throwIfAborted();
+    const result = await fn();
+    signal?.throwIfAborted();
+    return result;
+  });
 }
 
-async function hashImageInner(buf: Buffer, limits: ImageLimits): Promise<ImageHashes> {
+export function hashImage(buf: Uint8Array, limits: ImageLimits, signal?: AbortSignal): Promise<ImageHashes> {
+  return decode(() => hashImageInner(buf, limits), signal);
+}
+
+function webpDataUrl(bytes: Buffer): string {
+  return `data:image/webp;base64,${bytes.toString('base64')}`;
+}
+
+async function imageResize(image: Sharp, side: number, quality: number): Promise<string> {
+  return webpDataUrl(await image.resize(side, side, { fit: 'cover' }).webp({ quality }).toBuffer());
+}
+
+export const nodeImageProcessor: ImageProcessor = {
+  hash: hashImage,
+  avatar(bytes, signal) {
+    return decode(async () => {
+      const avatar = sharp(bytes, { limitInputPixels: MAX_AVATAR_PIXELS, pages: 1 });
+      const { format } = await avatar.metadata();
+      if (!format || !ALLOWED_FORMATS.has(format)) throw new ImageRejected('Unsupported avatar format');
+      return imageResize(avatar.rotate(), 48, 72);
+    }, signal);
+  },
+  thumbnail(bytes, maxPixels, signal) {
+    return decode(() => imageResize(sharp(bytes, { limitInputPixels: maxPixels, pages: 1 }), 72, 70), signal);
+  },
+};
+
+async function hashImageInner(buf: Uint8Array, limits: ImageLimits): Promise<ImageHashes> {
   const opts = { limitInputPixels: limits.maxPixels, failOn: 'error' as const, pages: 1, sequentialRead: true };
   let meta: Metadata;
   try {
@@ -56,7 +94,8 @@ async function hashImageInner(buf: Buffer, limits: ImageLimits): Promise<ImageHa
   } catch (e) {
     throw new ImageRejected(`Not a decodable image: ${(e as Error).message}`);
   }
-  if (!meta.format || !ALLOWED_FORMATS.has(meta.format)) throw new ImageRejected(`Unsupported image format: ${meta.format ?? 'unknown'}`);
+  if (!meta.format || !ALLOWED_FORMATS.has(meta.format))
+    throw new ImageRejected(`Unsupported image format: ${meta.format ?? 'unknown'}`);
   if (!meta.width || !meta.height) throw new ImageRejected('Image has no dimensions');
   if (meta.width * meta.height > limits.maxPixels)
     throw new ImageRejected(`Image is ${meta.width}x${meta.height}; limit is ${limits.maxPixels} pixels`);
@@ -78,7 +117,12 @@ async function hashImageInner(buf: Buffer, limits: ImageLimits): Promise<ImageHa
   const src = () => sharp(raw.data, { raw: { width, height, channels } });
 
   const side = Math.min(width, height);
-  const crop = { left: Math.floor((width - side) / 2), top: Math.floor((height - side) / 2), width: side, height: side };
+  const crop = {
+    left: Math.floor((width - side) / 2),
+    top: Math.floor((height - side) / 2),
+    width: side,
+    height: side,
+  };
 
   const gray = async (img: Sharp, w: number, h: number) =>
     (await img.greyscale().resize(w, h, { fit: 'fill', kernel: 'lanczos3' }).raw().toBuffer()) as Buffer;
@@ -90,6 +134,16 @@ async function hashImageInner(buf: Buffer, limits: ImageLimits): Promise<ImageHa
     gray(src().extract(crop), 9, 8),
     src().resize(72, 72, { fit: 'cover' }).webp({ quality: 60 }).toBuffer(),
   ]);
+  const lowDetail = stddev(g32full) < 6;
+  const crops: NonNullable<ImageHashes['crops']> = [];
+  if (limits.postCrops && !lowDetail) {
+    for (const { name, region } of extraCrops(width, height)) {
+      const small = await gray(src().extract(region), 32, 32);
+      if (stddev(small) < 12) continue;
+      const edges = await gray(src().extract(region), 9, 8);
+      crops.push({ name, phash: phash(small), dhash: dhash(edges) });
+    }
+  }
 
   return {
     width,
@@ -99,13 +153,16 @@ async function hashImageInner(buf: Buffer, limits: ImageLimits): Promise<ImageHa
     dhashFull: dhash(g9full),
     phashCenter: phash(g32center),
     dhashCenter: dhash(g9center),
-    lowDetail: stddev(g32full) < 6,
-    thumb: `data:image/webp;base64,${thumbBuf.toString('base64')}`,
+    lowDetail,
+    ...(crops.length ? { crops } : {}),
+    thumb: webpDataUrl(thumbBuf),
   };
 }
 
 const N = 32;
-const COS: number[][] = Array.from({ length: 8 }, (_, u) => Array.from({ length: N }, (_, x) => Math.cos(((2 * x + 1) * u * Math.PI) / (2 * N))));
+const COS: number[][] = Array.from({ length: 8 }, (_, u) =>
+  Array.from({ length: N }, (_, x) => Math.cos(((2 * x + 1) * u * Math.PI) / (2 * N))),
+);
 
 /** DCT-II of a 32x32 grey image, low-frequency 8x8 block thresholded at its median (DC excluded). */
 export function phash(gray: Buffer): string {
@@ -155,18 +212,4 @@ function stddev(b: Buffer): number {
   let q = 0;
   for (const v of b) q += (v - m) ** 2;
   return Math.sqrt(q / b.length);
-}
-
-function popcount32(n: number): number {
-  n = n - ((n >>> 1) & 0x55555555);
-  n = (n & 0x33333333) + ((n >>> 2) & 0x33333333);
-  return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
-}
-
-export function hamming(a: string, b: string): number {
-  if (a.length !== 16 || b.length !== 16) return 64;
-  return (
-    popcount32((parseInt(a.slice(0, 8), 16) ^ parseInt(b.slice(0, 8), 16)) >>> 0) +
-    popcount32((parseInt(a.slice(8), 16) ^ parseInt(b.slice(8), 16)) >>> 0)
-  );
 }

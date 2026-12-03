@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ARGUS_SKIP_DOTENV: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.7.0'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            workers/launch-watcher/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: workers/launch-watcher
+      - run: npm run check:format
+      - run: npm run typecheck
+      - run: npm run typecheck
+        working-directory: workers/launch-watcher
+      - run: npm run cloudflare:check
+      - run: npm test
+      - run: npm run build
+      - run: npm exec -- playwright install --with-deps --no-shell chromium
+      - run: npm run smoke
+      - run: npm run smoke:store
+      - name: Build the Cloudflare image Container without pushing
+        run: |
+          docker build --platform linux/amd64 -t argus-image-ci -f workers/argus-api/image-container/Dockerfile .
+          docker run --rm --network none argus-image-ci node --input-type=module -e "await import('./workers/argus-api/image-container/server.ts');"
+      - name: Build the Worker without deploying
+        working-directory: workers/launch-watcher
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npm exec -- wrangler deploy --dry-run --outdir "$RUNNER_TEMP/argus-watcher"
+      - name: Build the KOL directory Worker without deploying
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npm exec --prefix workers/launch-watcher -- wrangler deploy --dry-run --config workers/kol-directory/wrangler.jsonc --outdir "$RUNNER_TEMP/argus-kol-directory"

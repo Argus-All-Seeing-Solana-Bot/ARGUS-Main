@@ -1,189 +1,167 @@
-import { DatabaseSync } from 'node:sqlite';
+import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Coverage } from '../../shared/types.ts';
+import { claimedStatusId } from '../../shared/solana.ts';
+import { exactPostLinks, exactProfileHandles, INDEXED_SOURCES } from './store-links.ts';
+import {
+  ARTWORK_HASHES,
+  ARTWORK_REFRESH_FAILURE,
+  ARTWORK_SOURCES,
+  ARTWORK_THUMB,
+  ARTWORK_UPSERT,
+  artworkValues,
+  DISTINCT_ARTWORKS,
+  LINKED_TOKEN_UPSERT,
+  linkedTokenValues,
+  PAIR_UPSERT,
+  pairValues,
+  POST_TOKENS,
+  PROFILE_TOKENS,
+  TOKEN_COVERAGE,
+  TOKEN_UPSERT,
+  tokenValues,
+} from './store-queries.ts';
+import { STORE_INDEX_REVISIONS, STORE_SCHEMA } from './store-schema.ts';
+import {
+  tokenSocialLinks,
+  type ArtworkHashes,
+  type ArtworkRow,
+  type CacheEntry,
+  type LinkedToken,
+  type LinkSnapshots,
+  type LinkSource,
+  type PairRow,
+  type StoreBackend,
+  type TokenRow,
+} from './store-types.ts';
 
-const SCHEMA = `
-CREATE TABLE IF NOT EXISTS tokens (
-  mint TEXT PRIMARY KEY,
-  program TEXT,
-  name TEXT,
-  symbol TEXT,
-  decimals INTEGER,
-  metadata_uri TEXT,
-  metadata_source TEXT,
-  index_status TEXT NOT NULL DEFAULT 'ok',
-  index_error TEXT,
-  discovered_via TEXT,
-  first_indexed_at TEXT NOT NULL,
-  refreshed_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS tokens_symbol ON tokens(symbol COLLATE NOCASE);
+export { tokenSocialLinks } from './store-types.ts';
+export type { ArtworkHashes, ArtworkRow, PairRow, TokenRow } from './store-types.ts';
 
-CREATE TABLE IF NOT EXISTS artworks (
-  id INTEGER PRIMARY KEY,
-  mint TEXT NOT NULL REFERENCES tokens(mint) ON DELETE CASCADE,
-  source TEXT NOT NULL,
-  url TEXT NOT NULL,
-  status TEXT NOT NULL,
-  error TEXT,
-  width INTEGER,
-  height INTEGER,
-  exact_sha TEXT,
-  phash_full TEXT,
-  dhash_full TEXT,
-  phash_center TEXT,
-  dhash_center TEXT,
-  low_detail INTEGER NOT NULL DEFAULT 0,
-  thumb TEXT,
-  fetched_at TEXT NOT NULL,
-  UNIQUE(mint, source)
-);
-CREATE INDEX IF NOT EXISTS artworks_exact ON artworks(exact_sha);
-
-CREATE TABLE IF NOT EXISTS pairs (
-  pair_address TEXT PRIMARY KEY,
-  mint TEXT NOT NULL,
-  quote_mint TEXT,
-  quote_symbol TEXT,
-  dex_id TEXT,
-  url TEXT,
-  price_usd REAL,
-  liquidity_usd REAL,
-  fdv REAL,
-  pair_created_at TEXT,
-  refreshed_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS pairs_mint ON pairs(mint);
-
-CREATE TABLE IF NOT EXISTS token_post_links (
-  mint TEXT NOT NULL,
-  post_id TEXT NOT NULL,
-  url TEXT NOT NULL,
-  PRIMARY KEY (mint, post_id)
-);
-CREATE INDEX IF NOT EXISTS token_post_links_post ON token_post_links(post_id);
-
-CREATE TABLE IF NOT EXISTS cache (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  expires_at INTEGER NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS index_runs (
-  id INTEGER PRIMARY KEY,
-  started_at TEXT NOT NULL,
-  finished_at TEXT,
-  source TEXT NOT NULL,
-  requested INTEGER NOT NULL,
-  indexed INTEGER NOT NULL DEFAULT 0,
-  skipped INTEGER NOT NULL DEFAULT 0,
-  failed INTEGER NOT NULL DEFAULT 0
-);
-`;
-
-export interface TokenRow {
-  mint: string;
-  program: string | null;
-  name: string | null;
-  symbol: string | null;
-  decimals: number | null;
-  metadata_uri: string | null;
-  metadata_source: string | null;
-  index_status: string;
-  index_error: string | null;
-  discovered_via: string | null;
-  first_indexed_at: string;
-  refreshed_at: string;
-  social_links?: string | null;
-  description?: string | null;
-}
-
-export interface ArtworkRow {
-  id: number;
-  mint: string;
-  source: string;
-  url: string;
-  status: string;
-  error: string | null;
-  width: number | null;
-  height: number | null;
-  exact_sha: string | null;
-  phash_full: string | null;
-  dhash_full: string | null;
-  phash_center: string | null;
-  dhash_center: string | null;
-  low_detail: number;
-  thumb: string | null;
-  fetched_at: string;
-}
-
-export interface PairRow {
-  pair_address: string;
-  mint: string;
-  quote_mint: string | null;
-  quote_symbol: string | null;
-  dex_id: string | null;
-  url: string | null;
-  price_usd: number | null;
-  liquidity_usd: number | null;
-  fdv: number | null;
-  pair_created_at: string | null;
-  refreshed_at: string;
-}
-
-export class Store {
+export class Store implements StoreBackend {
   readonly db: DatabaseSync;
-  private artworkCache: { rows: ArtworkRow[]; version: number } | null = null;
-  private version = 0;
+  private readonly revisionQuery: StatementSync;
+  private artworkCache: { rows: ArtworkHashes[]; version: number } | null = null;
+  private artworkCoverage: {
+    counts: Pick<Coverage, 'tokensWithArtwork' | 'artworks' | 'artworkSources'>;
+    version: number;
+  } | null = null;
+  private nextCachePurge = 0;
 
   constructor(path: string) {
     if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
     this.db = new DatabaseSync(path);
-    this.db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
-    this.db.exec(SCHEMA);
-    // Additive migrations for databases created by earlier versions.
-    const cols = (this.db.prepare('PRAGMA table_info(tokens)').all() as { name: string }[]).map((c) => c.name);
-    if (!cols.includes('social_links')) this.db.exec('ALTER TABLE tokens ADD COLUMN social_links TEXT');
-    if (!cols.includes('description')) this.db.exec('ALTER TABLE tokens ADD COLUMN description TEXT');
-    // Backfill the post-link table from links stored by older versions.
-    const n = (this.db.prepare('SELECT COUNT(*) n FROM token_post_links').get() as { n: number }).n;
-    if (!n) {
-      const rows = this.db.prepare("SELECT mint, social_links FROM tokens WHERE social_links LIKE '%/status/%'").all() as { mint: string; social_links: string }[];
-      for (const r of rows) this.writePostLinks(r.mint, JSON.parse(r.social_links) as string[]);
+    try {
+      this.db.exec('PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+      this.writeTransaction(() => this.migrate());
+      this.revisionQuery = this.db.prepare('SELECT artwork_revision, lookup_revision FROM index_state WHERE id = 1');
+    } catch (error) {
+      this.db.close();
+      throw error;
+    }
+  }
+
+  private writeTransaction(write: () => void) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      write();
+      this.db.exec('COMMIT');
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  private migrate() {
+    const hadSources = this.db
+      .prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'token_social_sources'")
+      .get();
+    const hadProfileLinks = this.db
+      .prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'token_profile_links'")
+      .get();
+    this.db.exec(STORE_SCHEMA);
+    const cols = new Set((this.db.prepare('PRAGMA table_info(tokens)').all() as { name: string }[]).map((c) => c.name));
+    const addColumns = { social_links: 'TEXT', description: 'TEXT', launch_created_at: 'INTEGER', launch_logo: 'TEXT' };
+    for (const [name, datatype] of Object.entries(addColumns)) {
+      if (!cols.has(name)) this.db.exec(`ALTER TABLE tokens ADD COLUMN ${name} ${datatype}`);
+    }
+    if (!hadSources) this.migrateSocialLinks();
+    if (!hadProfileLinks) this.migrateProfileLinks();
+    this.db.exec(STORE_INDEX_REVISIONS);
+  }
+
+  private migrateProfileLinks() {
+    const sources = this.db.prepare('SELECT mint, links AS social_links FROM token_social_sources').iterate();
+    const add = this.db.prepare('INSERT OR IGNORE INTO token_profile_links(mint, handle) VALUES (?, ?)');
+    for (const source of sources as Iterable<Pick<TokenRow, 'mint' | 'social_links'>>) {
+      for (const handle of exactProfileHandles(tokenSocialLinks(source))) add.run(source.mint, handle);
+    }
+  }
+
+  private migrateSocialLinks() {
+    const rows = this.db
+      .prepare('SELECT mint, social_links, discovered_via FROM tokens WHERE social_links IS NOT NULL')
+      .all() as Pick<TokenRow, 'mint' | 'social_links' | 'discovered_via'>[];
+    // The old post table accumulated links after they were removed from the current snapshot.
+    this.db.exec('DELETE FROM token_post_links');
+    const sourceRow = this.db.prepare(
+      'INSERT INTO token_social_sources(mint, source, links, observed_at) VALUES(?, ?, ?, 0)',
+    );
+    const postRow = this.db.prepare('INSERT INTO token_post_links(mint, post_id, url) VALUES(?, ?, ?)');
+    for (const row of rows) {
+      const source = row.discovered_via === 'launch-watcher' ? 'launch-watcher' : 'indexed';
+      const links = [...new Set(tokenSocialLinks(row))];
+      sourceRow.run(row.mint, source, JSON.stringify(links));
+      for (const [id, link] of exactPostLinks(links)) postRow.run(row.mint, id, link);
     }
   }
 
   private writePostLinks(mint: string, links: string[]) {
-    const ins = this.db.prepare('INSERT OR IGNORE INTO token_post_links(mint, post_id, url) VALUES(?,?,?)');
-    for (const l of links) {
-      const id = postIdOfLink(l);
-      if (id) ins.run(mint, id, l);
-    }
+    const posts = exactPostLinks(links);
+    const previous = this.db.prepare('SELECT post_id FROM token_post_links WHERE mint = ?').all(mint) as {
+      post_id: string;
+    }[];
+    const remove = this.db.prepare('DELETE FROM token_post_links WHERE mint = ? AND post_id = ?');
+    for (const { post_id } of previous) if (!posts.has(post_id)) remove.run(mint, post_id);
+    const ins = this.db.prepare(
+      'INSERT INTO token_post_links(mint, post_id, url) VALUES(?,?,?) ON CONFLICT(mint, post_id) DO UPDATE SET url = excluded.url WHERE token_post_links.url <> excluded.url',
+    );
+    for (const [id, link] of posts) ins.run(mint, id, link);
   }
 
   /** Tokens whose own metadata or DEX Screener profile links this X post. */
   tokensLinkingPost(postId: string): { mint: string; url: string }[] {
-    return this.db
-      .prepare("SELECT l.mint, l.url FROM token_post_links l JOIN tokens t ON t.mint = l.mint WHERE l.post_id = ? AND t.index_status = 'ok' LIMIT 50")
-      .all(postId) as { mint: string; url: string }[];
+    const rows = this.db.prepare(POST_TOKENS).all(postId) as { mint: string; url: string }[];
+    return rows.filter(({ url }) => claimedStatusId(url) === postId);
+  }
+
+  /** Tokens whose current source snapshots claim this exact X profile. */
+  tokensLinkingProfile(handle: string, limit: number): string[] {
+    const rows = this.db.prepare(PROFILE_TOKENS).all(handle.toLowerCase(), limit) as { mint: string }[];
+    return rows.map(({ mint }) => mint);
+  }
+
+  private writeProfileLinks(mint: string, links: string[]) {
+    const handles = JSON.stringify(exactProfileHandles(links));
+    this.db
+      .prepare('DELETE FROM token_profile_links WHERE mint = ? AND handle NOT IN (SELECT value FROM json_each(?))')
+      .run(mint, handles);
+    this.db
+      .prepare('INSERT OR IGNORE INTO token_profile_links(mint, handle) SELECT ?, value FROM json_each(?)')
+      .run(mint, handles);
   }
 
   /** Record a token another source vouched for (e.g. the launch watcher) without overwriting richer index data. */
-  noteLinkedToken(mint: string, t: { name: string | null; symbol: string | null; description: string | null; via: string }, links: string[]) {
+  noteLinkedToken(mint: string, t: LinkedToken, links: string[]) {
     const now = new Date().toISOString();
-    this.db
-      .prepare(
-        `INSERT INTO tokens(mint, program, name, symbol, decimals, metadata_uri, metadata_source, index_status, index_error, discovered_via, first_indexed_at, refreshed_at, description)
-         VALUES(?, NULL, ?, ?, NULL, NULL, NULL, 'ok', NULL, ?, ?, ?, ?)
-         ON CONFLICT(mint) DO UPDATE SET name=COALESCE(tokens.name, excluded.name), symbol=COALESCE(tokens.symbol, excluded.symbol),
-           description=COALESCE(tokens.description, excluded.description)`,
-      )
-      .run(mint, t.name, t.symbol?.replace(/^\$+/, '') ?? null, t.via, now, now, t.description);
-    const row = this.getToken(mint);
-    const existing: string[] = row?.social_links ? (JSON.parse(row.social_links) as string[]) : [];
-    this.setSocialLinks(mint, [...existing, ...links]);
-    this.version++;
+    this.writeTransaction(() => {
+      this.db.prepare(LINKED_TOKEN_UPSERT).run(...linkedTokenValues(mint, t, now));
+      const existing = this.db
+        .prepare("SELECT links AS social_links FROM token_social_sources WHERE mint = ? AND source = 'launch-watcher'")
+        .get(mint) as Pick<TokenRow, 'social_links'> | undefined;
+      this.writeLinkSnapshots(mint, { 'launch-watcher': [...tokenSocialLinks(existing), ...links] }, Date.now());
+    });
   }
 
   setDescription(mint: string, d: string | null) {
@@ -191,32 +169,106 @@ export class Store {
   }
 
   setSocialLinks(mint: string, links: string[]) {
-    const uniq = [...new Set(links.filter((l) => typeof l === 'string'))].slice(0, 20);
-    this.db.prepare('UPDATE tokens SET social_links = ? WHERE mint = ?').run(JSON.stringify(uniq), mint);
-    this.writePostLinks(mint, uniq);
+    this.refreshSocialLinks(mint, { indexed: links });
+  }
+
+  refreshSocialLinks(mint: string, snapshots: LinkSnapshots, observedAt = Date.now()) {
+    if (!Object.keys(snapshots).length) return;
+    this.writeTransaction(() => this.writeLinkSnapshots(mint, snapshots, observedAt));
+  }
+
+  private writeLinkSnapshots(mint: string, snapshots: LinkSnapshots, observedAt: number) {
+    const put = this.db.prepare(`
+      INSERT INTO token_social_sources(mint, source, links, observed_at)
+      SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM tokens WHERE mint = ?)
+      ON CONFLICT(mint, source) DO UPDATE SET links = excluded.links, observed_at = excluded.observed_at
+      WHERE excluded.observed_at >= observed_at AND (observed_at <> excluded.observed_at OR links <> excluded.links)
+    `);
+    const hasSnapshot = this.db.prepare('SELECT 1 FROM token_social_sources WHERE mint = ? AND source = ?');
+    for (const [source, links] of Object.entries(snapshots)) {
+      const authoritative = INDEXED_SOURCES[source as keyof typeof INDEXED_SOURCES];
+      if (authoritative && (snapshots[authoritative] || hasSnapshot.get(mint, authoritative))) continue;
+      put.run(mint, source, JSON.stringify([...new Set(links)]), observedAt, mint);
+    }
+    const read = this.db.prepare(`
+      SELECT source, links AS social_links FROM token_social_sources WHERE mint = ?
+      ORDER BY CASE source WHEN 'metadata' THEN 0 WHEN 'dexscreener' THEN 1 WHEN 'launch-watcher' THEN 3 ELSE 2 END, source
+    `);
+    const sources = read.all(mint) as { source: LinkSource; social_links: string }[];
+    const current = new Set(sources.map(({ source }) => source));
+    const obsolete = new Set<LinkSource>();
+    for (const [fallback, source] of Object.entries(INDEXED_SOURCES)) {
+      if (current.has(source)) obsolete.add(fallback as keyof typeof INDEXED_SOURCES);
+    }
+    if (current.has('dexscreener') && current.has('metadata') && snapshots.indexed === undefined)
+      obsolete.add('indexed');
+    const remove = this.db.prepare('DELETE FROM token_social_sources WHERE mint = ? AND source = ?');
+    for (const source of obsolete) if (current.has(source)) remove.run(mint, source);
+    const links = [...new Set(sources.flatMap((row) => (obsolete.has(row.source) ? [] : tokenSocialLinks(row))))];
+    const display = JSON.stringify(links.slice(0, 20));
+    this.db
+      .prepare('UPDATE tokens SET social_links = ? WHERE mint = ? AND social_links IS NOT ?')
+      .run(display, mint, display);
+    this.writePostLinks(mint, links);
+    this.writeProfileLinks(mint, links);
   }
 
   close() {
     this.db.close();
   }
 
-  /** Call after changing tokens/artworks with raw SQL so in-memory caches reload. */
+  /** Clear the local snapshots, including any filled inside a caller-managed transaction. */
   invalidate() {
-    this.version++;
+    this.artworkCache = null;
+    this.artworkCoverage = null;
+  }
+
+  private revisions() {
+    return this.revisionQuery.get() as {
+      artwork_revision: number;
+      lookup_revision: number;
+    };
+  }
+
+  indexRevision(): string {
+    const { artwork_revision, lookup_revision } = this.revisions();
+    return `${artwork_revision}:${lookup_revision}`;
   }
 
   // ---- cache -------------------------------------------------------------
   cacheGet<T>(key: string): T | undefined {
     const row = this.db.prepare('SELECT value, expires_at FROM cache WHERE key = ?').get(key) as
-      | { value: string; expires_at: number }
-      | undefined;
+      { value: string; expires_at: number } | undefined;
     if (!row || row.expires_at < Date.now()) return undefined;
     return JSON.parse(row.value) as T;
   }
   cacheSet(key: string, value: unknown, ttlMs: number) {
+    const now = Date.now();
+    if (now >= this.nextCachePurge) {
+      this.cachePurge();
+      this.nextCachePurge = now + 15 * 60_000;
+    }
     this.db
-      .prepare('INSERT INTO cache(key, value, expires_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires_at=excluded.expires_at')
-      .run(key, JSON.stringify(value), Date.now() + ttlMs);
+      .prepare(
+        'INSERT INTO cache(key, value, expires_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires_at=excluded.expires_at',
+      )
+      .run(key, JSON.stringify(value), now + ttlMs);
+  }
+
+  cacheGetMany<T>(keys: readonly string[]): Map<string, T> {
+    const values = new Map<string, T>();
+    for (const key of keys) {
+      const value = this.cacheGet<T>(key);
+      if (value !== undefined) values.set(key, value);
+    }
+    return values;
+  }
+
+  cacheSetMany(entries: readonly CacheEntry[]): void {
+    if (!entries.length) return;
+    this.writeTransaction(() => {
+      for (const { key, value, ttlMs } of entries) this.cacheSet(key, value, ttlMs);
+    });
   }
   cachePurge() {
     this.db.prepare('DELETE FROM cache WHERE expires_at < ?').run(Date.now());
@@ -224,20 +276,20 @@ export class Store {
 
   // ---- tokens ------------------------------------------------------------
   upsertToken(t: Omit<TokenRow, 'first_indexed_at' | 'refreshed_at'>, now = new Date().toISOString()) {
-    this.db
-      .prepare(
-        `INSERT INTO tokens(mint, program, name, symbol, decimals, metadata_uri, metadata_source, index_status, index_error, discovered_via, first_indexed_at, refreshed_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(mint) DO UPDATE SET program=excluded.program, name=COALESCE(excluded.name, tokens.name),
-           symbol=COALESCE(excluded.symbol, tokens.symbol), decimals=excluded.decimals, metadata_uri=excluded.metadata_uri,
-           metadata_source=excluded.metadata_source, index_status=excluded.index_status, index_error=excluded.index_error,
-           discovered_via=COALESCE(tokens.discovered_via, excluded.discovered_via), refreshed_at=excluded.refreshed_at`,
-      )
-      .run(t.mint, t.program, t.name, t.symbol, t.decimals, t.metadata_uri, t.metadata_source, t.index_status, t.index_error, t.discovered_via, now, now);
-    this.version++;
+    this.db.prepare(TOKEN_UPSERT).run(...tokenValues(t, now));
   }
   getToken(mint: string): TokenRow | undefined {
     return this.db.prepare('SELECT * FROM tokens WHERE mint = ?').get(mint) as TokenRow | undefined;
+  }
+
+  getTokens(mints: readonly string[]): Map<string, TokenRow> {
+    const records = new Map<string, TokenRow>();
+    for (const mint of mints) {
+      if (records.has(mint)) continue;
+      const token = this.getToken(mint);
+      if (token) records.set(mint, token);
+    }
+    return records;
   }
   tokensBySymbol(symbol: string): TokenRow[] {
     return this.db
@@ -246,43 +298,33 @@ export class Store {
   }
 
   // ---- artworks ----------------------------------------------------------
+  recordArtworkFailure(a: Omit<ArtworkRow, 'id'>, preserveHashed: boolean) {
+    this.db.prepare(preserveHashed ? ARTWORK_REFRESH_FAILURE : ARTWORK_UPSERT).run(...artworkValues(a));
+  }
+
   upsertArtwork(a: Omit<ArtworkRow, 'id'>) {
-    this.db
-      .prepare(
-        `INSERT INTO artworks(mint, source, url, status, error, width, height, exact_sha, phash_full, dhash_full, phash_center, dhash_center, low_detail, thumb, fetched_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(mint, source) DO UPDATE SET url=excluded.url, status=excluded.status, error=excluded.error, width=excluded.width,
-           height=excluded.height, exact_sha=excluded.exact_sha, phash_full=excluded.phash_full, dhash_full=excluded.dhash_full,
-           phash_center=excluded.phash_center, dhash_center=excluded.dhash_center, low_detail=excluded.low_detail,
-           thumb=excluded.thumb, fetched_at=excluded.fetched_at`,
-      )
-      .run(a.mint, a.source, a.url, a.status, a.error, a.width, a.height, a.exact_sha, a.phash_full, a.dhash_full, a.phash_center, a.dhash_center, a.low_detail, a.thumb, a.fetched_at);
-    this.version++;
+    this.db.prepare(ARTWORK_UPSERT).run(...artworkValues(a));
   }
   /** All hashed artworks, cached in memory until the index changes. */
-  hashedArtworks(): ArtworkRow[] {
-    if (this.artworkCache?.version === this.version) return this.artworkCache.rows;
-    const rows = this.db
-      .prepare("SELECT a.* FROM artworks a JOIN tokens t ON t.mint = a.mint WHERE a.status IN ('hashed','low_detail') AND t.index_status = 'ok'")
-      .all() as unknown as ArtworkRow[];
-    this.artworkCache = { rows, version: this.version };
+  hashedArtworks(): ArtworkHashes[] {
+    const version = this.revisions().artwork_revision;
+    if (this.artworkCache?.version === version) return this.artworkCache.rows;
+    const rows = this.db.prepare(ARTWORK_HASHES).all() as ArtworkHashes[];
+    this.artworkCache = { rows, version };
     return rows;
   }
   artworksFor(mint: string): ArtworkRow[] {
     return this.db.prepare('SELECT * FROM artworks WHERE mint = ?').all(mint) as unknown as ArtworkRow[];
   }
 
+  artworkThumb(mint: string): string | null {
+    const row = this.db.prepare(ARTWORK_THUMB).get(mint) as { thumb: string } | undefined;
+    return row?.thumb ?? null;
+  }
+
   // ---- pairs -------------------------------------------------------------
   upsertPair(p: PairRow) {
-    this.db
-      .prepare(
-        `INSERT INTO pairs(pair_address, mint, quote_mint, quote_symbol, dex_id, url, price_usd, liquidity_usd, fdv, pair_created_at, refreshed_at)
-         VALUES(?,?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(pair_address) DO UPDATE SET mint=excluded.mint, quote_mint=excluded.quote_mint, quote_symbol=excluded.quote_symbol,
-           dex_id=excluded.dex_id, url=excluded.url, price_usd=excluded.price_usd, liquidity_usd=excluded.liquidity_usd,
-           fdv=excluded.fdv, pair_created_at=excluded.pair_created_at, refreshed_at=excluded.refreshed_at`,
-      )
-      .run(p.pair_address, p.mint, p.quote_mint, p.quote_symbol, p.dex_id, p.url, p.price_usd, p.liquidity_usd, p.fdv, p.pair_created_at, p.refreshed_at);
+    this.db.prepare(PAIR_UPSERT).run(...pairValues(p));
   }
   getPair(addr: string): PairRow | undefined {
     return this.db.prepare('SELECT * FROM pairs WHERE pair_address = ?').get(addr) as PairRow | undefined;
@@ -306,35 +348,32 @@ export class Store {
       .run(new Date().toISOString(), c.indexed, c.skipped, c.failed, id);
   }
 
-  coverage(): Coverage {
+  private countArtworkCoverage() {
+    const version = this.revisions().artwork_revision;
+    if (this.artworkCoverage?.version === version) return this.artworkCoverage.counts;
     const one = <T>(sql: string) => this.db.prepare(sql).get() as T;
-    const tokens = one<{ n: number }>("SELECT COUNT(*) n FROM tokens WHERE index_status='ok'").n;
-    const withArt = one<{ n: number }>(
-      "SELECT COUNT(DISTINCT a.mint) n FROM artworks a JOIN tokens t ON t.mint=a.mint WHERE t.index_status='ok' AND a.status IN ('hashed','low_detail')",
-    ).n;
-    const arts = this.db
-      .prepare(
-        "SELECT a.source, COUNT(*) n FROM artworks a JOIN tokens t ON t.mint=a.mint WHERE t.index_status='ok' AND a.status IN ('hashed','low_detail') GROUP BY a.source",
-      )
-      .all() as { source: string; n: number }[];
-    const span = one<{ lo: string | null; hi: string | null }>(
-      "SELECT MIN(refreshed_at) lo, MAX(refreshed_at) hi FROM tokens WHERE index_status='ok'",
-    );
-    const run = one<{ t: string | null }>('SELECT MAX(finished_at) t FROM index_runs');
-    return {
-      tokens,
+    const withArt = one<{ n: number }>(DISTINCT_ARTWORKS).n;
+    const arts = this.db.prepare(ARTWORK_SOURCES).all() as { source: string; n: number }[];
+    const counts = {
       tokensWithArtwork: withArt,
       artworks: arts.reduce((s, r) => s + r.n, 0),
       artworkSources: Object.fromEntries(arts.map((r) => [r.source, r.n])),
-      oldestRefresh: span.lo,
-      newestRefresh: span.hi,
+    };
+    this.artworkCoverage = { counts, version };
+    return counts;
+  }
+
+  coverage(): Coverage {
+    const token = this.db.prepare(TOKEN_COVERAGE).get() as { n: number; lo: string | null; hi: string | null };
+    const run = this.db.prepare('SELECT MAX(finished_at) t FROM index_runs').get() as { t: string | null };
+    const artwork = this.countArtworkCoverage();
+    return {
+      tokens: token.n,
+      ...artwork,
+      artworkSources: { ...artwork.artworkSources },
+      oldestRefresh: token.lo,
+      newestRefresh: token.hi,
       lastIndexRun: run.t,
     };
   }
-}
-
-/** X status ID linked by a URL (x.com / twitter.com, any handle), or null. */
-export function postIdOfLink(url: string): string | null {
-  const m = url.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[A-Za-z0-9_]{1,15}|i)\/(?:web\/)?status\/(\d{5,25})/);
-  return m ? m[1]! : null;
 }

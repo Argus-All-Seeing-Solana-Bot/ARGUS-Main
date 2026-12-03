@@ -2,9 +2,12 @@ node_modules/
 dist/
 data/*.sqlite*
 .env
+.env.*
+!.env.example
 *.log
 test-results/
 # Cached third-party images (token artwork, X post media): fetched and cached locally on first run, not republished.
 eval/fixtures/http/artwork/
 eval/fixtures/http/post_images/
 fixtures/http/artwork/
+fixtures/http/post_images/

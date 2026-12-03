@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { lookup } from '../server/src/lookup.ts';
-import { discoveryQueries } from '../server/src/discover.ts';
+import { discoveryQueries, postTimeMs } from '../server/src/discovery-queries.ts';
 import { categorizeLinks } from '../server/src/enrich.ts';
 import { FakeHttp, testDeps, post, logo, indexArtwork, A } from './helpers.ts';
 
@@ -74,6 +74,29 @@ test('an RPC without DAS only loses details: the search still completes', async 
   assert.match(tm.message, /DAS/);
 });
 
+test('DAS enrichment follows the asset ID when the provider returns a batch out of order', async (t) => {
+  const http = new FakeHttp();
+  http.mint(A.mint1);
+  http.mint(A.mint2);
+  http.asset(A.mint1, { name: 'Dogwifhat', symbol: 'WIF' });
+  http.asset(A.mint2, { name: 'Jupiter', symbol: 'JUP' });
+  const first = http.assets.get(A.mint1);
+  http.assets.set(A.mint1, http.assets.get(A.mint2));
+  http.assets.set(A.mint2, first);
+  const deps = testDeps(http);
+  t.after(() => deps.store.close());
+  const result = await lookup({ post: post({ text: `${A.mint1} ${A.mint2}` }) }, deps, undefined, {
+    liveDiscovery: false,
+  });
+  assert.deepEqual(
+    new Map(result.candidates.map(({ mint, symbol }) => [mint, symbol])),
+    new Map([
+      [A.mint1, 'WIF'],
+      [A.mint2, 'JUP'],
+    ]),
+  );
+});
+
 test('live discovery finds a token outside the index by its image and its link, and remembers it', async () => {
   const http = new FakeHttp();
   const deps = testDeps(http);
@@ -89,6 +112,7 @@ test('live discovery finds a token outside the index by its image and its link, 
   const r = await lookup({ post: post({ postId: POST_ID, url: POST_URL, text: 'The Lord of the Watts ⚡', images: [{ src: IMG('watts'), alt: null, kind: 'photo' }] }) }, deps);
   assert.equal(r.discovery?.ran, true);
   assert.equal(r.discovery?.queries[0], 'The Lord of the Watts');
+  assert.equal(r.providers.find((p) => p.provider === 'dexscreener')?.state, 'ok');
   const c = r.candidates.find((x) => x.mint === A.mint3)!;
   assert.ok(c, 'found by live search');
   assert.deepEqual(new Set(c.evidence.map((e) => e.kind)), new Set(['linked_post', 'similar_artwork']));
@@ -97,6 +121,17 @@ test('live discovery finds a token outside the index by its image and its link, 
   assert.equal(deps.store.getToken(A.mint3)?.discovered_via, 'live-discovery');
   assert.equal(deps.store.tokensLinkingPost(POST_ID)[0]?.mint, A.mint3);
   assert.ok(deps.store.artworksFor(A.mint3).some((a) => a.status === 'hashed'));
+});
+
+test('live search reports a DEX Screener outage when searching only by a phrase', async (t) => {
+  const http = new FakeHttp();
+  http.dsDown = true;
+  const deps = testDeps(http);
+  t.after(() => deps.store.close());
+  const r = await lookup({ post: post({ text: 'The Lord of the Watts' }) }, deps);
+  assert.equal(r.discovery?.ran, true);
+  assert.equal(r.status, 'partial');
+  assert.equal(r.providers.find((p) => p.provider === 'dexscreener')?.state, 'degraded');
 });
 
 test('discovery queries: quoted words, then tickers, a short first line, then distinctive words', () => {
@@ -111,8 +146,133 @@ test('discovery queries: quoted words, then tickers, a short first line, then di
   assert.deepEqual(discoveryQueries([{ scope: 'post', text: '🚀🚀', cashtags: [] }]), []);
 });
 
-test('post time comes from the X snowflake ID', async () => {
-  const { postTimeMs } = await import('../server/src/discover.ts');
+test('live search can promote a ticker lead when its token profile links the exact post', async () => {
+  const http = new FakeHttp();
+  http.mint(A.mint1);
+  http.mint(A.mint2);
+  http.pair(A.pool, A.mint1, 'WATTS', 10);
+  http.pair(A.pair2, A.mint2, 'WATTS', 1_000_000);
+  http.pairs[0]!.info = { socials: [{ type: 'twitter', url: POST_URL }] };
+  const deps = testDeps(http);
+  const result = await lookup({ post: post({ postId: POST_ID, text: '$WATTS', cashtags: ['WATTS'] }) }, deps);
+  assert.equal(result.candidates[0]?.mint, A.mint1);
+  assert.equal(result.candidates[0]?.evidence[0]?.kind, 'linked_post');
+  assert.equal(result.weakLeads[0]?.mint, A.mint2);
+  assert.equal(http.calls.filter((call) => call.includes('search?q=WATTS')).length, 1);
+});
+
+test('a token already found by address keeps corroborating links from its trading profile', async () => {
+  const http = new FakeHttp();
+  http.mint(A.mint1);
+  http.pair(A.pool, A.mint1, 'WATTS');
+  http.pairs[0]!.info = { socials: [{ type: 'twitter', url: POST_URL }] };
+  const result = await lookup({ post: post({ postId: POST_ID, text: A.mint1 }) }, testDeps(http), undefined, {
+    liveDiscovery: false,
+  });
+  assert.equal(result.verdict, 'match');
+  assert.deepEqual(
+    result.candidates[0]?.evidence.map((e) => e.kind),
+    ['explicit_address', 'linked_post'],
+  );
+  assert.ok(result.candidates[0]?.links.some(({ url }) => url === POST_URL));
+});
+
+test('focal evidence and independent signals outrank quoted addresses and high liquidity', async () => {
+  const http = new FakeHttp();
+  http.mint(A.mint1);
+  http.mint(A.mint2);
+  http.mint(A.mint3);
+  http.pair(A.pool, A.mint3, 'VIRAL', 1_000_000);
+  const deps = testDeps(http);
+  const art = await logo(95);
+  await indexArtwork(deps, A.mint1, 'ORIGINAL', art);
+  await indexArtwork(deps, A.mint3, 'VIRAL', await logo(96));
+  deps.store.setSocialLinks(A.mint1, [POST_URL]);
+  deps.store.setSocialLinks(A.mint3, [POST_URL]);
+  http.images.set(SERVED('focal'), art);
+  const result = await lookup(
+    {
+      post: post({
+        postId: POST_ID,
+        images: [{ src: IMG('focal'), alt: null, kind: 'photo' }],
+        quoted: { postId: '2', author: 'quote', text: A.mint2, links: [], images: [], cashtags: [] },
+      }),
+    },
+    deps,
+    undefined,
+    { liveDiscovery: false },
+  );
+  assert.deepEqual(
+    result.candidates.map(({ mint }) => mint),
+    [A.mint1, A.mint3, A.mint2],
+  );
+  assert.equal(result.verdict, 'ambiguous');
+});
+
+test('live discovery can match a DEX Screener icon when the RPC has no DAS', async () => {
+  const http = new FakeHttp();
+  http.dasUnsupported = true;
+  http.mint(A.mint1);
+  http.pair(A.pool, A.mint1, 'WATTS');
+  const imageUrl = 'https://cdn.dexscreener.com/watts.png';
+  http.pairs[0]!.info = { imageUrl };
+  const art = await logo(97);
+  http.images.set(imageUrl, art);
+  http.images.set(SERVED('dex-icon'), art);
+  const deps = testDeps(http);
+  const result = await lookup(
+    { post: post({ postId: POST_ID, text: 'Watts', images: [{ src: IMG('dex-icon'), alt: null, kind: 'photo' }] }) },
+    deps,
+  );
+  assert.equal(result.candidates[0]?.mint, A.mint1);
+  assert.equal(result.candidates[0]?.evidence[0]?.artworkSource, 'dexscreener-icon');
+  assert.equal(deps.store.artworksFor(A.mint1)[0]?.url, imageUrl);
+});
+
+test('Mobula can find a Solana launch missing from DEX Screener with a verified X post link', async (t) => {
+  const http = new FakeHttp();
+  http.mint(A.mint5);
+  const deps = testDeps(http, { mobulaApiKey: 'test-mobula-key' });
+  t.after(() => deps.store.close());
+  http.extra = (req) => {
+    assert.equal(req.provider, 'mobula_search', 'complete search metrics remove the need for a token details request');
+    const asset = {
+      address: A.mint5,
+      chainId: 'solana:solana',
+      name: 'Grok Bot Growth',
+      symbol: 'GROK',
+      socials: { twitter: POST_URL },
+      marketCapUSD: 3111,
+      holdersCount: 10,
+      volume24hUSD: 300,
+      createdAt: '2026-11-29T16:10:00Z',
+    };
+    return {
+      status: 200,
+      headers: {},
+      body: Buffer.from(JSON.stringify({ data: [asset, { ...asset, address: A.mint3, chainId: 'evm:1' }] })),
+      finalUrl: req.url,
+    };
+  };
+  const result = await lookup({ post: post({ postId: POST_ID, text: 'Wow! Grok Bot Growth Is Exploding!' }) }, deps);
+  assert.equal(result.status, 'complete');
+  assert.deepEqual(
+    result.candidates.map((c) => c.mint),
+    [A.mint5],
+  );
+  assert.equal(result.candidates[0]?.evidence[0]?.kind, 'linked_post');
+  assert.equal(result.candidates[0]?.metrics.marketCapUsd?.value, 3111);
+  assert.equal(result.candidates[0]?.metrics.holders?.value, 10);
+  assert.equal(result.candidates[0]?.metrics.volume24hUsd?.value, 300);
+  assert.equal(result.candidates[0]?.metrics.createdAt?.value, '2026-11-29T16:10:00.000Z');
+  const terms = http.calls
+    .filter((call) => call.startsWith('mobula_search '))
+    .map((call) => new URL(call.slice('mobula_search '.length)).searchParams.get('input'));
+  assert.ok(terms.includes('Grok Bot Growth'));
+  assert.equal(terms.length, 2);
+});
+
+test('post time comes from the X snowflake ID', () => {
   assert.equal(new Date(postTimeMs('2127174562173636652')!).toISOString().slice(0, 16), '2026-11-29T22:55');
   assert.equal(postTimeMs('abc'), null);
 });

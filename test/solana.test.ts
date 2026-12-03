@@ -1,6 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { base58Decode, findAddressesInText, findCashtags, isSolanaAddressFormat, parseTokenLink, statusIdFromUrl, cleanSymbol } from '../shared/solana.ts';
+import {
+  base58Decode,
+  claimedStatusId,
+  findAddressesInText,
+  findCashtags,
+  isSolanaAddressFormat,
+  parseTokenLink,
+  statusIdFromUrl,
+  cleanSymbol,
+} from '../shared/solana.ts';
 
 test('base58 decodes known addresses to 32 bytes', () => {
   assert.equal(base58Decode('11111111111111111111111111111111')!.length, 32);
@@ -62,6 +71,13 @@ test('status URLs', () => {
   assert.equal(statusIdFromUrl('https://x.com/alice/status/123/analytics'), null);
   assert.equal(statusIdFromUrl('https://x.com/home'), null);
   assert.equal(statusIdFromUrl('https://evil.com/alice/status/123'), null);
+});
+
+test('metadata can cite the quotes view of an exact post', () => {
+  const quotes = 'https://www.x.com/alice/status/123/quotes?s=10';
+  assert.equal(claimedStatusId(quotes), '123');
+  assert.equal(statusIdFromUrl(quotes), null);
+  assert.equal(claimedStatusId('https://x.com/alice/status/123xyz/quotes'), null);
 });
 
 test('cashtags ignore dollar amounts', () => {

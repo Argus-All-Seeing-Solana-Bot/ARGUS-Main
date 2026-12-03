@@ -1,0 +1,9 @@
+{
+  "$schema": "../launch-watcher/node_modules/wrangler/config-schema.json",
+  "name": "argus-kol-directory",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "argus-kol-directory", "database_id": "d9196c9f-58bd-493c-8f60-1fad34f5062d" },
+  ],
+}
