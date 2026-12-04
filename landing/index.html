@@ -3,553 +3,588 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Argus · See the coin behind every post</title>
-  <meta name="description" content="Click any post on X. Argus finds the Solana token behind it, verifies it on chain and shows the proof. No wallet.">
-  <meta name="theme-color" content="#050407">
-  <meta property="og:title" content="Argus · See the coin behind every post">
-  <meta property="og:description" content="Click any post on X. Argus finds the Solana token behind it and shows the proof.">
-  <meta property="og:image" content="assets/logo.png">
+  <title>Argus · See the coin behind every post on X</title>
+  <meta name="description" content="Click the eye on any X post. Argus finds the Solana token it's about, verifies it on chain, and shows the proof. A Chrome extension. No wallet.">
+  <meta name="theme-color" content="#050308">
+  <meta property="og:title" content="Argus · See the coin behind every post on X">
+  <meta property="og:description" content="Click the eye on any post. Argus finds the Solana token it's about, verifies it on chain, and shows the proof.">
+  <meta property="og:image" content="shots/receipt-sticker.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@JoinArgus">
   <link rel="icon" href="assets/argus-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demo.css">
-  <link rel="stylesheet" href="hero.css">
-  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready');document.querySelectorAll('[data-reveal]').forEach(function(e){e.getBoundingClientRect().top<innerHeight&&e.classList.add('in')})},3000)</script>
-  <script src="main.js" defer></script>
-  <script src="hero.js" defer></script>
+  <script src="fx.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <canvas class="eye-cursor" aria-hidden="true"></canvas>
+<!-- shared icons -->
+<svg class="icon-defs" aria-hidden="true">
+  <symbol id="i-mark" viewBox="7 1 82 72"><path d="M48 7 83.5 68.5H12.5Z" fill="none" stroke="currentColor" stroke-width="4.4"/><path d="M28 48Q48 29.2 68 48 48 66.8 28 48Z" fill="currentColor"/><circle cx="48" cy="48" r="9.5" fill="#761cf4"/><circle cx="48" cy="48" r="3.8" fill="#100d18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0"/><circle cx="12" cy="14.2" r=".9" fill="#050407"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5 9.5-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3.75 7 2.75v4.75c0 3.9-2.75 6.85-7 9-4.25-2.15-7-5.1-7-9V6.5zM9 11.75l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65"><rect x="8.25" y="8.25" width="11.5" height="11.5" rx="1.45"/><path d="M15.75 5.75v-.25A1.25 1.25 0 0 0 14.5 4.25h-9A1.25 1.25 0 0 0 4.25 5.5v9a1.25 1.25 0 0 0 1.25 1.25h.25"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.25 10.25a7.5 7.5 0 1 0-1.1 6.7M19.25 4.75v5.5h-5.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.25H4.25V8.5m11.25-4.25h4.25V8.5m0 7v4.25H15.5m-7 0H4.25V15.5M7.25 12S9.25 9 12 9s4.75 3 4.75 3-2 3-4.75 3-4.75-3-4.75-3Z"/><circle cx="12" cy="12" r=".9"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.75h8.5L18 7.25v13H6zM14.5 3.75v3.5H18M9 11h6m-6 3h6m-6 3h3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.75V12l3 2"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M4.25 6.75h4.5m3.5 0h7.5M4.25 12h10m3.5 0h2M4.25 17.25h2.5m3.5 0h9.5"/><circle cx="10.5" cy="6.75" r="1.75"/><circle cx="16" cy="12" r="1.75"/><circle cx="8.5" cy="17.25" r="1.75"/></g></symbol>
+</svg>
 
-  <!-- ================= HEADER ================= -->
-  <header class="nav-wrap">
-    <nav class="nav container" aria-label="Main">
+<div class="page">
+  <canvas class="tide" id="tide" aria-hidden="true"></canvas>
+  <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+
+  <div class="content">
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
       <a class="brand" href="#top" aria-label="Argus home">
-        <svg class="mark" viewBox="7 1 82 72" aria-hidden="true"><path d="M48 7 83.5 68.5H12.5Z" fill="none" stroke="currentColor" stroke-width="4.4"/><path d="M28 48Q48 29.2 68 48 48 66.8 28 48Z" fill="currentColor"/><circle cx="48" cy="48" r="9.5" fill="#761cf4"/><circle cx="48" cy="48" r="3.8" fill="#100d18"/></svg>
-        <span class="wordmark">ARGUS</span>
+        <svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span>ARGUS</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#product">Product</a></li>
-        <li><a href="#evidence">Evidence</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#token">$ARGUS</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a class="ticker-pill" href="#token"><span class="dot"></span>$ARGUS</a>
-        <a class="btn btn-primary btn-sm" data-link="chrome" href="#faq">Chrome release info</a>
-        <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-      </div>
-    </nav>
-    <div class="mobile-menu" hidden>
-      <a href="#product">Product</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#features">Features</a>
-      <a href="#token">$ARGUS</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-primary" data-link="chrome" href="#faq">Chrome release info</a>
-    </div>
-  </header>
+      <nav class="site-nav" aria-label="Main">
+        <a class="hide-sm" href="#uses" data-hover-scramble>Use cases</a>
+        <a class="hide-sm" href="#proof" data-hover-scramble>Proof</a>
+        <a class="hide-sm" href="#engine" data-hover-scramble>Engine</a>
+        <a class="hide-sm" href="#faq" data-hover-scramble>FAQ</a>
+        <a class="nav-x" data-link="x" href="https://x.com/JoinArgus" target="_blank" rel="noopener" aria-label="Argus on X"><img src="brands/x.png" alt=""><span data-hover-scramble>@JoinArgus</span></a>
+        <a class="nav-cta" data-link="chrome" href="https://chromewebstore.google.com/detail/argus/aebcfkaaiifadhkgigmhjapgjlaiedfb" target="_blank" rel="noopener" data-hover-scramble><span class="dot dot-v"></span>Add to Chrome</a>
+      </nav>
+    </header>
 
-  <main id="top">
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <!-- the eye itself is drawn by hero.js inside the background, over this box -->
-      <div class="hero-mark" data-mark role="img" aria-label="The Argus eye, watching your cursor"></div>
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="top" class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow eyebrow" data-reveal="0">
+              <span class="sq" data-blink="1200"></span>
+              <span data-scramble="900">Chrome extension · Solana · No wallet</span>
+            </div>
+            <h1 class="h1" data-reveal="80">
+              <span class="nowrap">See the <span class="cycle" data-cycle="coin|$WIF|$JUP|$BONK|$PNUT|$CROAK" data-cycle-ms="2400"><span data-cycle-text>coin</span></span></span>
+              <span>behind every</span>
+              <span class="dim">post on X.</span>
+            </h1>
+            <p class="hero-sub" data-reveal="250">Click the eye on any post. Argus finds the Solana token it's about, verifies it on chain, and shows the proof: <em>price since the post, who's holding, and where to trade.</em></p>
+            <div class="hero-ctas" data-reveal="400">
+              <a class="btn-cream" data-link="chrome" href="https://chromewebstore.google.com/detail/argus/aebcfkaaiifadhkgigmhjapgjlaiedfb" target="_blank" rel="noopener" data-hover-scramble>Add to Chrome <span class="arrow">→</span></a>
+              <a class="btn-ghost" href="#uses" data-hover-scramble>Every use case</a>
+            </div>
+            <div class="entry-row" data-reveal="520">
+              <span>Eye on posts</span><span class="sep">/</span><span>Toolbar</span><span class="sep">/</span><span>Right-click</span><span class="sep">/</span>
+              <span class="keys-sm" aria-label="Alt Shift A"><span>⌥</span><span>⇧</span><span>A</span></span>
+            </div>
+          </div>
 
-      <div class="container hero-inner">
-        <p class="hero-tag"><span class="pulse"></span>Watching new Solana launches</p>
-        <div class="hero-row">
-          <h1 class="hero-title">
-            <span class="line"><span>Find tokens</span></span>
-            <span class="line"><span class="dim">referenced on X.</span></span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub">Check a post or profile. Argus verifies Solana token matches on chain and shows the evidence it found.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" data-link="chrome" href="#faq">Chrome release info
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="btn btn-ghost btn-lg" href="#product">See it work</a>
+          <!-- hero demo: X timeline + side panel, a 13-step loop -->
+          <div class="demo" data-reveal="300" id="demo" aria-label="Demo: checking a post with Argus">
+            <div class="demo-meta label">
+              <span class="demo-status"><span class="dot" data-h="status-dot"></span><span data-h="status">Scrolling x.com</span></span>
+              <span>x.com/home · <span data-h="clock">00:00:00 UTC</span></span>
+            </div>
+            <div class="demo-stage brackets">
+              <div class="x-ui x-tl">
+                <div class="x-tabs"><b>For you</b><span>Following</span></div>
+                <div class="x-post faded rule-b">
+                  <span class="x-av av-blue"></span>
+                  <div class="x-body"><div class="x-who"><b>Degen Daily</b> <span>@degendaily · 41m</span></div><div class="x-text">SOL back above 250. the trenches are cooking again</div></div>
+                </div>
+                <div class="x-post demo-post" data-h="post">
+                  <span class="scan" data-h="scan"></span>
+                  <span class="x-av av-warm"></span>
+                  <div class="x-body">
+                    <div class="x-who"><b>Night Oracle</b> <span>@night_oracle · 12m</span></div>
+                    <div class="x-text">the dog never left. <span class="mint-mark" data-h="mint">EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm</span></div>
+                    <div class="x-actions">
+                      <span><svg><use href="#i-reply"/></svg>214</span>
+                      <span><svg><use href="#i-repost"/></svg>1.1K</span>
+                      <span><svg><use href="#i-like"/></svg>8.9K</span>
+                      <span class="x-eye" data-h="eye">
+                        <svg><use href="#i-eye"/></svg>
+                        <span class="x-tip" data-h="tip">Check with Argus</span>
+                        <svg class="cursor" data-h="cursor" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3.5v19.2l4.6-4.4 2.9 6.6 3.3-1.4-2.9-6.5h6.4z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="x-post faded rule-t">
+                  <span class="x-av av-vio"></span>
+                  <div class="x-body"><div class="x-who"><b>chartless</b> <span>@chartless · 3h</span></div><div class="x-text">if you can't name the contract you don't own the coin</div></div>
+                </div>
+              </div>
+
+              <div class="p-panel demo-panel" data-h="panel">
+                <div class="p-head"><svg class="mark"><use href="#i-mark"/></svg><b>ARGUS</b><span class="p-pill"><i></i>Connected</span></div>
+                <div class="p-view">
+                  <div class="p-layer" data-h="checking">
+                    <div class="p-title">Checking post</div>
+                    <div class="p-check-ring"><span class="ring" data-spin="6000"></span><img src="assets/logo.png" alt=""></div>
+                    <div class="p-steps">
+                      <div data-h="t1"><svg><use href="#i-check"/></svg>Reading the post</div>
+                      <div data-h="t2"><svg><use href="#i-check"/></svg>Verifying addresses on Solana</div>
+                      <div data-h="t3"><svg><use href="#i-check"/></svg>Matching images against indexed artwork</div>
+                    </div>
+                    <div class="p-noise"><span>mint </span><b data-b58="32">x</b></div>
+                  </div>
+                  <div class="p-layer result" data-h="result">
+                    <div class="p-title-row"><div><span class="p-title">Token matches</span><span class="p-count">1</span></div><span class="p-iconbtn"><svg><use href="#i-refresh"/></svg></span></div>
+                    <div class="t-card">
+                      <div class="t-head">
+                        <img src="assets/wif.png" alt="">
+                        <div class="t-name"><b>dogwifhat</b><span>$WIF</span></div>
+                        <span class="t-verified"><svg><use href="#i-shield"/></svg>Verified</span>
+                      </div>
+                      <div class="t-body">
+                        <div class="t-ev"><i><svg><use href="#i-check"/></svg></i>Address appears in this post.</div>
+                        <div class="t-stats">
+                          <div><span class="k">Market cap</span><span class="v">$136.4M</span></div>
+                          <div><span class="k">24h volume</span><span class="v">$285.5K</span></div>
+                          <div><span class="k">Holders</span><span class="v">265,982</span></div>
+                          <div><span class="k">Token age</span><span class="v">3.0y</span></div>
+                        </div>
+                      </div>
+                      <div class="t-ca"><span>CA</span><code>EKpQGSJtjMFqKZ9KQa…M65zcjm</code><svg><use href="#i-copy"/></svg></div>
+                      <div class="t-trade"><span><img src="brands/axiom.png" alt="">Open in Axiom</span><span><svg><use href="#i-chev"/></svg></span></div>
+                    </div>
+                    <div class="p-source"><i><img src="brands/x.png" alt=""></i><div><b>@night_oracle</b><p>the dog never left. EKpQGSJtjMFqKZ9KQan…</p></div></div>
+                  </div>
+                </div>
+                <div class="p-nav">
+                  <span class="on"><svg><use href="#i-scan"/></svg>Matches</span>
+                  <span><svg><use href="#i-doc"/></svg>Evidence</span>
+                  <span><svg><use href="#i-clock"/></svg>Saved</span>
+                  <span><svg><use href="#i-sliders"/></svg>Settings</span>
+                </div>
+              </div>
+            </div>
+            <div class="phases" data-h="phases">
+              <span class="phase">Scroll X</span><span class="phase">Click the eye</span><span class="phase">Argus checks</span><span class="phase">Token + proof</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="hero-foot"><span>Scroll</span><span>Illustrative post · real Argus UI</span></div>
+      </section>
 
-    <!-- ================= SOURCES ================= -->
-    <section class="sources" aria-label="Link sources Argus understands">
-      <div class="container sources-row">
-        <p class="label">Reads links from</p>
-        <div class="marquee">
-          <div class="marquee-track">
-            <span>DEX Screener</span><span>pump.fun</span><span>Birdeye</span><span>Solscan</span><span>Jupiter</span><span>GMGN</span><span>GeckoTerminal</span><span>DEXTools</span><span>Photon</span><span>Axiom</span>
-            <span aria-hidden="true">DEX Screener</span><span aria-hidden="true">pump.fun</span><span aria-hidden="true">Birdeye</span><span aria-hidden="true">Solscan</span><span aria-hidden="true">Jupiter</span><span aria-hidden="true">GMGN</span><span aria-hidden="true">GeckoTerminal</span><span aria-hidden="true">DEXTools</span><span aria-hidden="true">Photon</span><span aria-hidden="true">Axiom</span>
+      <div class="solid">
+        <!-- ================= SOURCES ================= -->
+        <div class="sources" aria-label="Link sources Argus understands">
+          <div class="sources-label"><span class="dot dot-v" data-blink="1000"></span>Reads links from</div>
+          <div class="sources-track">
+            <div class="marquee" data-marquee="48000">
+              <div>
+                <span>DEX Screener</span><span><img src="brands/pumpfun.png" alt="">pump.fun</span><span>Birdeye</span><span><img src="brands/solscan.png" alt="">Solscan</span><span><img src="brands/jupiter.png" alt="">Jupiter</span><span><img src="brands/gmgn.png" alt="">GMGN</span><span>GeckoTerminal</span><span>DEXTools</span><span>Photon</span><span><img src="brands/axiom.png" alt="">Axiom</span>
+              </div>
+              <div aria-hidden="true">
+                <span>DEX Screener</span><span><img src="brands/pumpfun.png" alt="">pump.fun</span><span>Birdeye</span><span><img src="brands/solscan.png" alt="">Solscan</span><span><img src="brands/jupiter.png" alt="">Jupiter</span><span><img src="brands/gmgn.png" alt="">GMGN</span><span>GeckoTerminal</span><span>DEXTools</span><span>Photon</span><span><img src="brands/axiom.png" alt="">Axiom</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= PRODUCT DEMO ================= -->
-    <section id="product" class="demo-section">
-      <header class="container section-head" data-reveal>
-        <span class="label">01 — Product</span>
-        <h2>Click the eye. <span class="dim">Get the token.</span></h2>
-      </header>
-
-      <div class="demo-scroll" data-demo>
-        <div class="demo-sticky">
-          <div class="container demo-top">
-            <ol class="demo-steps">
-              <li class="on"><b>01</b>Scroll X</li>
-              <li><b>02</b>Click the Argus eye</li>
-              <li><b>03</b>Argus checks the post</li>
-              <li><b>04</b>Token + proof</li>
-            </ol>
-            <div class="demo-progress"><i></i></div>
+        <!-- ================= USE CASES ================= -->
+        <section id="uses" class="uses">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-scramble="700">01 / Use cases</span>
+              <h2 class="h2" data-reveal="0">One eye. Eight ways to stop guessing.</h2>
+            </div>
+            <p class="lead" data-reveal="100">Every screen below is the shipping extension: the side panel, the inline cards under posts and the receipts it exports.</p>
           </div>
 
-          <div class="demo-stage">
-            <div class="demo-canvas">
-              <div class="chrome">
-                <!-- tab strip -->
-                <div class="ch-tabs">
-                  <div class="ch-lights"><i></i><i></i><i></i></div>
-                  <div class="ch-tab">
-                    <svg class="x-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    <span>Home / X</span>
-                    <svg class="ch-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
-                  </div>
-                  <div class="ch-plus"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></div>
-                </div>
-                <!-- toolbar -->
-                <div class="ch-toolbar">
-                  <div class="ch-navs">
-                    <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                    <svg viewBox="0 0 24 24" class="off"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg>
-                  </div>
-                  <div class="ch-omni">
-                    <svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>
-                    <span>x.com/home</span>
-                    <svg class="star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19l1.2-5.6L4 9.6l5.6-.6z"/></svg>
-                  </div>
-                  <div class="ch-ext">
-                    <span class="ch-argus" title="Argus"><img src="assets/logo.png" alt=""></span>
-                    <svg viewBox="0 0 24 24"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7H4V4h5z"/></svg>
-                    <svg viewBox="0 0 24 24" class="ch-sp"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14 4.5v15"/></svg>
-                    <span class="ch-avatar"></span>
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
-                  </div>
-                </div>
+          <div class="uc-layout">
+            <div class="uc-list">
+              <article class="uc-item" data-uc="0"><div class="uc-num"><span>01</span><i></i><span>Check</span></div><h3 class="uc-title">Check any post</h3><p class="uc-desc">Click the eye in a post's action row. Argus reads that post only, finds mints and token links, and verifies each one on Solana.</p><div class="uc-tags">Explicit address · Token links · Live search</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="1"><div class="uc-num"><span>02</span><i></i><span>Proof</span></div><h3 class="uc-title">See why it matched</h3><p class="uc-desc">Every candidate shows its evidence and safety flags. Copy the findings as plain text and paste them anywhere.</p><div class="uc-tags">Evidence view · Mint &amp; freeze authority · Copy findings</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="2"><div class="uc-num"><span>03</span><i></i><span>Inline</span></div><h3 class="uc-title">Price since the post</h3><p class="uc-desc">Right under the post: a chart marked at the second it was published, and how far price has moved since.</p><div class="uc-tags">Inline card · Post marker · 1h before / since</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="3"><div class="uc-num"><span>04</span><i></i><span>Share</span></div><h3 class="uc-title">Post the receipt</h3><p class="uc-desc">Turn any call into a receipt. Sticker or Signal style, copied or downloaded as a PNG.</p><div class="uc-tags">Call receipt · Sticker · Signal · PNG</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="4"><div class="uc-num"><span>05</span><i></i><span>Wallets</span></div><h3 class="uc-title">Follow the smart money</h3><p class="uc-desc">See which known trader wallets hold the token, who bought before the post, and their realized and unrealized PnL. Track the ones you trust.</p><div class="uc-tags">KOL wallets · Bought before · PnL · Holder profile</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="5"><div class="uc-num"><span>06</span><i></i><span>Profiles</span></div><h3 class="uc-title">Scan a whole profile</h3><p class="uc-desc">Open any profile and find every token whose listing links back to that account.</p><div class="uc-tags">Profile lookup · Linked listings · Recent price</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="6"><div class="uc-num"><span>07</span><i></i><span>Saved</span></div><h3 class="uc-title">Save the call</h3><p class="uc-desc">Keep calls in Chrome. Come back days later and check the move since the post.</p><div class="uc-tags">Saved calls · Price move · Stored locally</div><div class="uc-slot"></div></article>
+              <article class="uc-item" data-uc="7"><div class="uc-num"><span>08</span><i></i><span>Trade</span></div><h3 class="uc-title">Trade in one click</h3><p class="uc-desc">Open the verified mint in Axiom, GMGN, pump.fun or Jupiter. No copy-pasting contract addresses.</p><div class="uc-tags">Axiom · GMGN · pump.fun · Jupiter</div><div class="uc-slot"></div></article>
+            </div>
 
-                <div class="ch-body">
-                  <!-- ======== X page ======== -->
-                  <div class="ch-page">
-                    <div class="x-app">
-                      <!-- left nav -->
-                      <nav class="x-nav">
-                        <div class="x-mark"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
-                        <a class="act"><svg viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5.5v-6h-5v6H4a.5.5 0 0 1-.5-.5z" fill="currentColor" stroke="none"/></svg><span>Home</span></a>
-                        <a><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Explore</span></a>
-                        <a><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span>Notifications</span></a>
-                        <a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg><span>Messages</span></a>
-                        <a><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 16l8-8"/></svg><span>Grok</span></a>
-                        <a><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span>Bookmarks</span></a>
-                        <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c1.8.7 3 2.5 3.5 5.3"/></svg><span>Communities</span></a>
-                        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span>Profile</span></a>
-                        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="16" cy="12" r=".8"/></svg><span>More</span></a>
-                        <div class="x-postbtn"><span>Post</span></div>
-                        <div class="x-me">
-                          <span class="x-av av-me"></span>
-                          <div><b>you</b><small>@you_trenches</small></div>
-                        </div>
-                      </nav>
+            <div class="uc-stage-wrap">
+              <div class="uc-stage-meta label"><span style="color:var(--cream)" data-uc-head>01 / 08 — Check any post</span><span class="live"><span class="dot dot-g" data-blink="1400"></span>Real UI · demo data</span></div>
+              <div class="uc-stage brackets">
+                <div class="uc-progress"><span data-uc-progress></span></div>
 
-                      <!-- timeline -->
-                      <main class="x-main">
-                        <div class="x-head">
-                          <div class="x-mtop"><span class="x-av av-me"></span><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span></span></div>
-                          <div class="x-tabs"><span class="on">For you</span><span>Following</span></div>
-                        </div>
-                        <div class="x-viewport">
-                          <div class="x-scroller">
-                            <div class="x-compose">
-                              <span class="x-av av-me"></span>
-                              <div>
-                                <div class="x-ph">What’s happening?</div>
-                                <div class="x-ctools">
-                                  <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-8 8"/></svg>
-                                  <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M9 14v-4H7.5M9 12h-1.5M12 10v4M15 14v-4h2.5M15 12h2"/></svg>
-                                  <svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM10.5 9h3v10h-3zM16 13h3v6h-3z"/></svg>
-                                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><path d="M8.5 14c2 2 5 2 7 0"/></svg>
-                                  <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg>
-                                  <span class="x-cbtn">Post</span>
-                                </div>
-                              </div>
-                            </div>
-                            <div class="x-show">Show 38 posts</div>
-
-                            <article class="xp">
-                              <span class="x-av av-1"></span>
-                              <div class="xp-b">
-                                <div class="xp-h"><b>Degen Daily</b><span class="vf"></span><span class="mut">@degendaily · 41m</span><i class="xp-dots"></i></div>
-                                <p>SOL back above 250. the trenches are cooking again</p>
-                                <div class="xp-chart"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ba7c" stop-opacity=".35"/><stop offset="1" stop-color="#00ba7c" stop-opacity="0"/></linearGradient></defs><path d="M0 95 L30 90 L60 98 L90 80 L120 84 L150 66 L180 72 L210 50 L240 58 L270 40 L300 44 L330 26 L360 30 L400 12 L400 120 L0 120Z" fill="url(#cg)"/><path d="M0 95 L30 90 L60 98 L90 80 L120 84 L150 66 L180 72 L210 50 L240 58 L270 40 L300 44 L330 26 L360 30 L400 12" fill="none" stroke="#00ba7c" stroke-width="2.5"/></svg><span>SOL/USD · 1D</span></div>
-                                <div class="xa"><span><svg viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z"/></svg>96</span><span><svg viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5"/></svg>312</span><span><svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/></svg>2.4K</span><span><svg viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10"/></svg>88K</span><span class="xa-r"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M4.5 14v5.5h15V14"/></svg></span><span class="xa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="#050407" stroke="none"/></svg></span></div>
-                              </div>
-                            </article>
-
-                            <article class="xp">
-                              <span class="x-av av-2"></span>
-                              <div class="xp-b">
-                                <div class="xp-h"><b>pixel monk</b><span class="mut">@pixelmonk · 1h</span><i class="xp-dots"></i></div>
-                                <p>who’s still holding from the summer run. be honest</p>
-                                <div class="xa"><span><svg viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z"/></svg>241</span><span><svg viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5"/></svg>18</span><span><svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/></svg>604</span><span><svg viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10"/></svg>31K</span><span class="xa-r"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M4.5 14v5.5h15V14"/></svg></span><span class="xa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="#050407" stroke="none"/></svg></span></div>
-                              </div>
-                            </article>
-
-                            <!-- the post Argus checks -->
-                            <article class="xp xp-target">
-                              <span class="x-av av-3"></span>
-                              <div class="xp-b">
-                                <div class="xp-h"><b>Night Oracle</b><span class="vf"></span><span class="mut">@night_oracle · 12m</span><i class="xp-dots"></i></div>
-                                <p>the frog has seen the other side. he is not coming back the same 🐸</p>
-                                <div class="xp-media">
-                                  <div class="meme"><div class="meme-moon"></div><div class="meme-stars"></div><div class="meme-frog">🐸</div></div>
-                                </div>
-                                <div class="xa"><span><svg viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z"/></svg>214</span><span><svg viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5"/></svg>1.1K</span><span><svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/></svg>8.9K</span><span><svg viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10"/></svg>412K</span><span class="xa-r"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M4.5 14v5.5h15V14"/></svg></span><span class="xa-btn" data-argus-target><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="#050407" stroke="none"/></svg><span class="tip">Check with Argus</span></span></div>
-                              </div>
-                            </article>
-
-                            <article class="xp">
-                              <span class="x-av av-4"></span>
-                              <div class="xp-b">
-                                <div class="xp-h"><b>Moon Clerk</b><span class="mut">@moonclerk · 2h</span><i class="xp-dots"></i></div>
-                                <p>new meta just dropped and nobody noticed yet</p>
-                                <div class="xa"><span><svg viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z"/></svg>57</span><span><svg viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5"/></svg>23</span><span><svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/></svg>310</span><span><svg viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10"/></svg>19K</span><span class="xa-r"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M4.5 14v5.5h15V14"/></svg></span><span class="xa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="#050407" stroke="none"/></svg></span></div>
-                              </div>
-                            </article>
-
-                            <article class="xp">
-                              <span class="x-av av-5"></span>
-                              <div class="xp-b">
-                                <div class="xp-h"><b>chartless</b><span class="mut">@chartless · 3h</span><i class="xp-dots"></i></div>
-                                <p>if you can’t name the contract you don’t own the coin</p>
-                                <div class="xa"><span><svg viewBox="0 0 24 24"><path d="M12 4.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5c-.9 0-1.7-.1-2.5-.3L5 19.5l1-3.5C4.8 14.8 4 13 4 11c0-3.6 3.6-6.5 8-6.5z"/></svg>12</span><span><svg viewBox="0 0 24 24"><path d="M4 8.5l3-3 3 3M7 5.5v9.5a2 2 0 0 0 2 2h5M20 15.5l-3 3-3-3M17 18.5V9a2 2 0 0 0-2-2h-5"/></svg>41</span><span><svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/></svg>377</span><span><svg viewBox="0 0 24 24"><path d="M6 19.5v-7M12 19.5v-14M18 19.5v-10"/></svg>22K</span><span class="xa-r"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M4.5 14v5.5h15V14"/></svg></span><span class="xa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 22 20H2L12 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.6 14.2c3-3.4 7.8-3.4 10.8 0-3 3.4-7.8 3.4-10.8 0z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="12" cy="14.2" r="2.1" fill="#7a3cf0" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="#050407" stroke="none"/></svg></span></div>
-                              </div>
-                            </article>
+                <!-- 01 · side panel, token matches -->
+                <div class="uc-screen" data-screen="0">
+                  <div class="p-panel" style="width:340px">
+                    <div class="p-head"><svg class="mark"><use href="#i-mark"/></svg><b>ARGUS</b><span class="p-pill"><i></i>Connected</span></div>
+                    <div class="p-body">
+                      <div class="p-title-row"><div><span class="p-title" style="font-size:22px">Token matches</span><span class="p-count">1</span></div></div>
+                      <div class="t-card">
+                        <div class="t-head"><img src="assets/wif.png" alt=""><div class="t-name"><b>dogwifhat</b><span>$WIF</span></div><span class="t-verified"><svg><use href="#i-shield"/></svg>Verified</span></div>
+                        <div class="t-body">
+                          <div class="t-ev"><i><svg><use href="#i-check"/></svg></i>Exact address match</div>
+                          <div class="t-stats">
+                            <div><span class="k">Market cap</span><span class="v">$136.4M</span></div>
+                            <div><span class="k">24h volume</span><span class="v">$285.5K</span></div>
+                            <div><span class="k">Holders</span><span class="v">265,982</span></div>
+                            <div><span class="k">Token age</span><span class="v">3.0y</span></div>
                           </div>
                         </div>
-                      </main>
-
-                      <!-- right column -->
-                      <aside class="x-side">
-                        <div class="x-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>Search</div>
-                        <div class="x-box">
-                          <h4>What’s happening</h4>
-                          <div class="x-trend"><small>Trending in Crypto</small><b>Solana</b><small>182K posts</small></div>
-                          <div class="x-trend"><small>Business &amp; finance · Trending</small><b>#memecoins</b><small>41.3K posts</small></div>
-                          <div class="x-trend"><small>Trending</small><b>Frog Season</b><small>9,204 posts</small></div>
-                          <div class="x-trend"><small>Crypto · Trending</small><b>$SOL</b><small>66K posts</small></div>
-                          <div class="x-more">Show more</div>
-                        </div>
-                        <div class="x-box">
-                          <h4>Who to follow</h4>
-                          <div class="x-follow"><span class="x-av av-2"></span><div><b>pixel monk</b><small>@pixelmonk</small></div><span class="x-fbtn">Follow</span></div>
-                          <div class="x-follow"><span class="x-av av-4"></span><div><b>Moon Clerk</b><small>@moonclerk</small></div><span class="x-fbtn">Follow</span></div>
-                        </div>
-                      </aside>
+                        <div class="t-ca"><span>CA</span><code>EKpQGSJtjMFqKZ9KQa…M65zcjm</code><svg><use href="#i-copy"/></svg></div>
+                        <div class="t-trade"><span><img src="brands/axiom.png" alt="">Open in Axiom</span><span><svg><use href="#i-chev"/></svg></span></div>
+                        <div class="t-row"><span>Token details</span><svg><use href="#i-chev"/></svg></div>
+                      </div>
+                      <div class="p-source-label">Source post</div>
+                      <div class="p-source"><i><img src="brands/x.png" alt=""></i><div><b>@night_oracle</b><p>the dog never left. EKpQGSJtjMFqKZ9KQan…</p></div><span class="go">↗</span></div>
                     </div>
                   </div>
+                </div>
 
-                  <!-- ======== Chrome side panel with Argus ======== -->
-                  <aside class="ch-side">
-                    <div class="ch-side-in">
-                      <div class="ch-side-head">
-                        <span class="ch-sel"><img src="assets/logo.png" alt="">Argus<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span>
-                        <span class="ch-sh-r">
-                          <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg>
-                          <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
-                        </span>
-                      </div>
-                      <div class="ap" data-state="busy1">
-                        <header class="ap-header">
-                          <img class="ap-logo" src="assets/logo.png" alt="">
-                          <div class="ap-wordmark">Argus<small>Token finder for X posts</small></div>
-                          <span class="ap-pill"><span class="dot"></span>Online</span>
-                        </header>
-                        <div class="ap-view">
-                          <div class="ap-inner">
-                            <!-- loading -->
-                            <div class="ap-busy">
-                              <section class="ap-scan">
-                                <div class="orb"><img class="ap-logo" src="assets/logo.png" alt=""><span class="ring"></span></div>
-                                <ul class="ap-progress">
-                                  <li data-s="0"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Reading the post</li>
-                                  <li data-s="1"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Verifying addresses and links on Solana</li>
-                                  <li data-s="2"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Matching images against indexed artwork</li>
-                                </ul>
-                              </section>
-                              <section class="ap-post ap-post-busy">
-                                <div class="meta"><span class="handle">@night_oracle</span><span class="mini-chip">1 image</span></div>
-                                <p class="text">the frog has seen the other side. he is not coming back the same 🐸</p>
-                              </section>
-                              <div class="ap-skeleton"></div>
-                            </div>
+                <!-- 02 · evidence view -->
+                <div class="uc-screen" data-screen="1">
+                  <div class="p-panel" style="width:340px;background:radial-gradient(130% 40% at 10% 100%,rgba(118,28,244,.3),transparent 60%),var(--bg)">
+                    <div class="p-head" style="background:none"><svg class="mark"><use href="#i-mark"/></svg><b>ARGUS</b></div>
+                    <div class="p-body">
+                      <div class="p-title" style="font-size:22px">Evidence</div>
+                      <div class="e-card e-post"><img src="brands/x.png" alt=""><div><b>@night_oracle</b><p>the dog never left. EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm</p></div></div>
+                      <div class="e-card"><div style="font-size:17px;font-weight:700">dogwifhat</div><div class="e-line"><i></i>Address appears in this post.</div><div class="flags"><span class="flag">Mint verified · SPL</span><span class="flag">Mint renounced</span><span class="flag">No freeze</span></div></div>
+                      <div class="e-card e-row"><span>Addresses found</span><span style="color:var(--muted)">⌄</span></div>
+                      <div class="e-card violet"><div class="e-row"><span>Copy preview</span><span style="color:var(--violet-l)">⌃</span></div><pre class="e-pre">Argus findings:
+$WIF
+EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm (address in post)</pre></div>
+                      <div class="e-card e-row"><span>Search details</span><span style="color:var(--muted)">⌄</span></div>
+                    </div>
+                  </div>
+                </div>
 
-                            <!-- result -->
-                            <div class="ap-result">
-                              <section class="ap-post">
-                                <div class="meta"><span class="handle">@night_oracle</span><span class="mini-chip">1 image</span></div>
-                                <p class="text">the frog has seen the other side. he is not coming back the same 🐸</p>
-                              </section>
-                              <section class="ap-verdict">
-                                <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-                                <div class="body">
-                                  <div class="title">Match found</div>
-                                  <p class="headline">$CROAK links to this post in its own metadata and uses its image. That ties the token to the post; it is not proof the post endorses it.</p>
-                                </div>
-                              </section>
-                              <div class="ap-sectitle"><span>Candidate</span><span>by evidence</span></div>
-                              <article class="ap-card">
-                                <div class="card-head">
-                                  <div class="avatar">🐸</div>
-                                  <div class="who">
-                                    <div class="name">Croak Society <span class="ticker">$CROAK</span></div>
-                                    <div class="badges"><span class="badge">Token-2022</span><span class="badge ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Mint verified</span></div>
-                                  </div>
-                                </div>
-                                <p class="desc">The frog has seen the other side.</p>
-                                <div class="links">
-                                  <span class="link-chip"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>@croaksociety</span>
-                                  <span class="link-chip"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>Telegram</span>
-                                </div>
-                                <div class="mint-field"><code>CRoAK7vQe9xN2bTzWm4J<wbr>fHs8LkPq3RyUd5VcLq4Hpump</code><span class="icon-btn"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></div>
-                                <ul class="evidence">
-                                  <li class="ev k-linked"><span class="dot"></span><div><div class="kind">Links this post</div><div class="lbl">This token links to this post in its own metadata.</div><span class="detail">Recorded by the launch watcher 3 min after launch.</span></div></li>
-                                  <li class="ev k-same"><span class="dot"></span><div><div class="kind">Same artwork</div><div class="lbl">Same image as the token’s on-chain metadata.</div><span class="detail">Exact pixel hash match.</span></div></li>
-                                </ul>
-                                <div class="stats">
-                                  <div class="stat"><div class="k">Market cap</div><div class="v">$212.4K</div></div>
-                                  <div class="stat"><div class="k">Holders</div><div class="v">1,284</div></div>
-                                  <div class="stat"><div class="k">Pair vol. (24h)</div><div class="v">$96.1K</div></div>
-                                  <div class="stat"><div class="k">Launch age</div><div class="v">14m</div></div>
-                                </div>
-                                <div class="auths"><span class="auth ok"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Mint renounced</span><span class="auth ok"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No freeze</span></div>
-                                <div class="card-foot"><span>pumpswap · SOL pair</span><span class="ext">DEX Screener <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span></div>
-                              </article>
-                              <div class="ap-details"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Images checked<span class="count">1</span></div>
-                              <div class="ap-details"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Preview of copied findings</div>
-                              <div class="ap-meta">
-                                <span class="prov"><span class="dot"></span>X images</span>
-                                <span class="prov"><span class="dot"></span>Solana RPC</span>
-                                <span class="prov"><span class="dot"></span>Helius</span>
-                                <span class="prov"><span class="dot"></span>DEX Screener</span>
-                                <span class="prov"><span class="dot"></span>Launch watcher</span>
-                              </div>
-                              <div class="ap-foot">Argus never asks you to connect a wallet.</div>
-                            </div>
+                <!-- 03 · inline card under an X post -->
+                <div class="uc-screen" data-screen="2">
+                  <div class="x-ui x-post" style="width:480px;box-shadow:0 40px 100px -30px rgba(118,28,244,.6)">
+                    <span class="x-av av-warm"></span>
+                    <div class="x-body" style="gap:8px">
+                      <div class="x-who"><b>Night Oracle</b> <span>@night_oracle · 1h</span></div>
+                      <div class="x-text">the dog never left.</div>
+                      <div class="ic">
+                        <div class="ic-strip"><svg class="mark"><use href="#i-mark"/></svg><b>$WIF</b><span class="m">$300K cap</span><span class="m" style="color:var(--muted-2)">$3.877M liq.</span><span class="m" style="color:var(--green)">+50% since post</span><span class="ic-pill">CONTRACT</span></div>
+                        <div class="ic-chart">
+                          <div class="ic-axis"><span>PRICE IN USD</span><b>$3</b></div>
+                          <div class="ic-plot">
+                            <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#761cf4" stop-opacity=".6"/><stop offset="1" stop-color="#761cf4" stop-opacity="0"/></linearGradient></defs><path d="M0 30H300M0 60H300M0 90H300" stroke="rgba(250,238,215,.06)" vector-effect="non-scaling-stroke"/><path d="M2 108 L20 106 L36 110 L52 104 L68 107 L84 102 L100 105 L116 100 L132 103 L148 97 L164 100 L180 95 L196 98 L212 93 L226 96 L238 88 L248 38 L256 46 L264 26 L272 32 L282 18 L298 20 L298 120 L2 120Z" fill="url(#ga)"/><path d="M2 108 L20 106 L36 110 L52 104 L68 107 L84 102 L100 105 L116 100 L132 103 L148 97 L164 100 L180 95 L196 98 L212 93 L226 96 L238 88 L248 38 L256 46 L264 26 L272 32 L282 18 L298 20" fill="none" stroke="#a370ff" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M240 10V120" stroke="#a370ff" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
+                            <span class="ic-marker">POST PUBLISHED</span>
                           </div>
+                          <div class="ic-dates"><span>Dec 1, 9:10 PM</span><span>Dec 1, 10:20 PM</span></div>
                         </div>
-                        <div class="ap-actions">
-                          <span class="ap-btn"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy findings</span>
-                          <span class="ap-btn sec"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></span>
+                        <div class="ic-receipt">
+                          <h4>CALL RECEIPT</h4>
+                          <div class="ic-metrics"><div><span>1 hour before</span><b>+100%</b></div><div><span>Since the post</span><b>+50%</b></div></div>
+                          <div class="ic-actions"><span class="cream">Copy receipt</span><span class="link">Download PNG</span><span class="link">Save call</span></div>
                         </div>
                       </div>
                     </div>
-                  </aside>
+                  </div>
                 </div>
 
-                <!-- pointer -->
-                <div class="cursor" aria-hidden="true">
-                  <svg viewBox="0 0 28 28"><path d="M6 3.5v19.2l4.6-4.4 2.9 6.6 3.3-1.4-2.9-6.5h6.4z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                  <span class="ripple"></span>
+                <!-- 04 · exported receipt PNGs -->
+                <div class="uc-screen" data-screen="3">
+                  <div class="receipts">
+                    <img class="back" src="shots/receipt-signal.png" alt="Signal-style call receipt" loading="lazy">
+                    <img class="front" src="shots/receipt-sticker.png" alt="Sticker-style call receipt" loading="lazy">
+                    <span class="tag">PNG · 1200 × 675</span>
+                  </div>
+                </div>
+
+                <!-- 05 · KOL wallets + holder profile (illustrative wallets) -->
+                <div class="uc-screen" data-screen="4">
+                  <div class="kol-card">
+                    <div class="kol-head"><span>KOLS · $WIF</span><span style="color:var(--muted-2)">‹</span></div>
+                    <div class="kol-note">3 holding · 2 bought before · checked 214 wallets</div>
+                    <div class="kol-tabs"><span class="on">All</span><span>Tracked</span></div>
+                    <div class="kol">
+                      <span class="kol-av" style="background:linear-gradient(135deg,#761cf4,#ff6b8a)">N</span>
+                      <div class="kol-id"><b>Night Desk</b><u>@nightdesk</u> <u>5Q54…e4j1</u></div>
+                      <span class="kol-state">Holding</span>
+                      <div class="kol-pnl"><div>Realized PnL<b>+$1,840</b></div><div>Unrealized PnL<b>+$612</b></div></div>
+                      <span class="kol-time">First buy 41m before this post</span>
+                      <span class="kol-track on">Tracked</span>
+                    </div>
+                    <div class="kol">
+                      <span class="kol-av" style="background:linear-gradient(135deg,#f6b24e,#761cf4)">B</span>
+                      <div class="kol-id"><b>bagwork</b><u>@bagwork_sol</u> <u>9xQm…Lp2a</u></div>
+                      <span class="kol-state">Holding</span>
+                      <div class="kol-pnl"><div>Realized PnL<b>+$420</b></div><div>Unrealized PnL<b>+$2,104</b></div></div>
+                      <span class="kol-time">First buy 6m before this post</span>
+                      <span class="kol-track">Track</span>
+                    </div>
+                    <div class="kol">
+                      <span class="kol-av" style="background:linear-gradient(135deg,#5bf0a2,#1d9bf0)">F</span>
+                      <div class="kol-id"><b>frogmode</b><u>@frogmode</u> <u>Fr0g…7tQd</u></div>
+                      <span class="kol-state">Holding</span>
+                      <div class="kol-pnl"><div>Realized PnL<b class="na">—</b></div><div>Unrealized PnL<b>+$88</b></div></div>
+                      <span class="kol-time after">First buy after this post</span>
+                      <span class="kol-track">Track</span>
+                    </div>
+                    <div class="holder-head">HOLDER PROFILE</div>
+                    <div class="grid3"><div><small>Holders</small><b>265,982</b></div><div><small>Top 10 share</small><b>21%</b></div><div><small>Top 50 share</small><b>45%</b></div></div>
+                  </div>
+                </div>
+
+                <!-- 06 · profile scan -->
+                <div class="uc-screen" data-screen="5">
+                  <div class="profile">
+                    <div class="profile-title"><svg class="mark"><use href="#i-mark"/></svg>Tokens for @croaksociety</div>
+                    <div class="profile-pick"><span>2 matches</span><span>$CROAK · CRoAK…Hpump ▾</span></div>
+                    <div class="kol-note">The token listing links to this X profile.</div>
+                    <div class="profile-card">
+                      <div class="bar"><b style="font-size:14px">$CROAK</b><span style="color:var(--violet-l)">⌄</span></div>
+                      <div class="chart">
+                        <div class="ic-axis"><span>RECENT PRICE (USD)</span><b>$0.0021</b></div>
+                        <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#761cf4" stop-opacity=".55"/><stop offset="1" stop-color="#761cf4" stop-opacity="0"/></linearGradient></defs><path d="M2 100 L40 96 L70 98 L100 80 L120 84 L150 60 L170 66 L190 40 L210 46 L232 24 L250 30 L270 14 L298 18 L298 110 L2 110Z" fill="url(#gb)"/><path d="M2 100 L40 96 L70 98 L100 80 L120 84 L150 60 L170 66 L190 40 L210 46 L232 24 L250 30 L270 14 L298 18" fill="none" stroke="#a370ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                      </div>
+                      <div style="padding:2px 12px 10px;font-size:15px;font-weight:700">Croak Society</div>
+                      <div class="grid3"><div><small class="k">MARKET CAP</small><b>$212.4K</b></div><div><small class="k">LIQUIDITY</small><b>$41.0K</b></div><div><small class="k">TOKEN AGE</small><b>14m</b></div></div>
+                      <div class="duo"><span class="cream"><img src="brands/axiom.png" alt="">Axiom ↗</span><span><img src="brands/gmgn.png" alt="">GMGN ↗</span></div>
+                      <div class="bar mono-row"><span>KOLS</span><span>›</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 07 · saved calls -->
+                <div class="uc-screen" data-screen="6">
+                  <div class="p-panel saved">
+                    <div class="p-head" style="background:none"><svg class="mark"><use href="#i-mark"/></svg><b>ARGUS</b><span class="p-pill"><i></i>Connected</span></div>
+                    <div class="p-body">
+                      <div class="p-title" style="font-size:22px">Saved Calls</div>
+                      <div class="call"><div class="top"><b>dogwifhat</b><u>Remove</u></div><div class="when">Posted Dec 1, 2026, 10:10 PM</div><code>EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm</code><div class="links"><span>Open post ↗</span><u>Check price move</u></div><div class="move"><b class="up">+50%</b> since post · Dec 1, 10:20 PM</div></div>
+                      <div class="call"><div class="top"><b>Croak Society</b><u>Remove</u></div><div class="when">Posted Nov 30, 2026, 4:02 PM</div><code>CRoAK7vQe9xN2bTzWm4JfHs8LkPq3RyUd5VcLq4Hpump</code><div class="links"><span>Open post ↗</span><u>Check price move</u></div><div class="move"><b class="up">+212%</b> since post · Dec 2, 9:41 AM</div></div>
+                      <div class="call"><div class="top"><b>Moon Clerk</b><u>Remove</u></div><div class="when">Posted Nov 28, 2026, 11:47 AM</div><code>MCLRk2pX8wQd7Fz1sTn4vYh9JbE6uRa3GcK5mN8pump</code><div class="links"><span>Open post ↗</span><u>Check price move</u></div><div class="move"><b class="down">-38%</b> since post · Dec 2, 9:41 AM</div></div>
+                    </div>
+                    <div class="p-nav">
+                      <span><svg><use href="#i-scan"/></svg>Matches</span>
+                      <span><svg><use href="#i-doc"/></svg>Evidence</span>
+                      <span class="on"><svg><use href="#i-clock"/></svg>Saved</span>
+                      <span><svg><use href="#i-sliders"/></svg>Settings</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 08 · trade menu -->
+                <div class="uc-screen" data-screen="7">
+                  <div class="trade-card">
+                    <div class="t-head"><img src="assets/wif.png" alt=""><div class="t-name"><b style="font-size:20px">dogwifhat</b><span class="plain">$WIF · Solana</span></div></div>
+                    <div class="t-ca"><span>Contract address</span><code>EKpQGSJtjMFqKZ9KQa…M65zcjm</code></div>
+                    <div class="trade-main"><span><img src="brands/axiom.png" alt="">Open in Axiom</span><span>⌃</span></div>
+                    <div class="trade-list" data-trades>
+                      <div><img src="brands/gmgn.png" alt="">GMGN<span>↗</span></div>
+                      <div><img src="brands/pumpfun.png" alt="">pump.fun<span>↗</span></div>
+                      <div><img src="brands/jupiter.png" alt="">Jupiter<span>↗</span></div>
+                      <div><img src="brands/solscan.png" alt="">Solscan<span>↗</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="demo-note">Illustrative post and token. The panel is the real Argus UI.</p>
+        </section>
+      </div>
+
+      <!-- ================= PROOF LENS ================= -->
+      <section id="proof" class="proof">
+        <div class="proof-copy">
+          <span class="eyebrow" data-scramble="700">02 / Proof</span>
+          <h2 class="h2" data-reveal="0">X shows you a post. Argus shows you what's under it.</h2>
+          <p data-reveal="150">Addresses verified on chain. Artwork hashed and matched. Token metadata that points back at the post. Every candidate is labelled by why it's there, and a <span class="mono">$TICKER</span> alone is only ever a weak lead.</p>
+          <div class="lens-hint" data-reveal="250"><i></i>Move across the post to see through Argus</div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= EVIDENCE ================= -->
-    <section id="evidence" class="section container evidence">
-      <div class="evidence-copy" data-reveal>
-        <span class="label">02 — Evidence</span>
-        <h2>Every answer <span class="dim">shows its proof.</span></h2>
-        <p>Each candidate is labelled by why it’s there. A <span class="mono">$TICKER</span> alone is only ever a weak lead.</p>
-        <div class="abstain ticks">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
-          <div><b>“No reliable match in the current index.”</b><span>When the evidence is weak, Argus says so. It never guesses.</span></div>
-        </div>
-      </div>
-
-      <div class="evidence-list panel-box ticks" data-reveal>
-        <div class="ev-row" style="--w:100%;--c:var(--mint)"><i></i><div class="ev-text"><b>Explicit address</b><span>Mint is in the post</span></div><div class="meter"><span></span></div><em>Proof</em></div>
-        <div class="ev-row" style="--w:92%;--c:var(--mint)"><i></i><div class="ev-text"><b>Token link</b><span>DEX, launchpad or explorer link</span></div><div class="meter"><span></span></div><em>Proof</em></div>
-        <div class="ev-row" style="--w:80%;--c:var(--violet-hi)"><i></i><div class="ev-text"><b>Links this post</b><span>Token metadata points here</span></div><div class="meter"><span></span></div><em>Strong</em></div>
-        <div class="ev-row" style="--w:72%;--c:var(--violet-hi)"><i></i><div class="ev-text"><b>Same artwork</b><span>Pixel-identical image</span></div><div class="meter"><span></span></div><em>Strong</em></div>
-        <div class="ev-row" style="--w:48%;--c:var(--amber)"><i></i><div class="ev-text"><b>Similar artwork</b><span>Perceptual hash match</span></div><div class="meter"><span></span></div><em>Support</em></div>
-        <div class="ev-row" style="--w:18%;--c:var(--rose)"><i></i><div class="ev-text"><b>Ticker text</b><span>A $TICKER mention</span></div><div class="meter"><span></span></div><em>Weak</em></div>
-      </div>
-    </section>
-
-    <!-- ================= FEATURES ================= -->
-    <section id="features" class="section container">
-      <header class="section-head" data-reveal>
-        <span class="label">03 — Features</span>
-        <h2>Built for the trenches.</h2>
-      </header>
-
-      <div class="bento">
-        <article class="card card-watcher" data-reveal style="--d:0">
-          <div class="card-top"><span class="card-k">Launch watcher</span><span class="live"><i></i>Live</span></div>
-          <h3>New Solana launches.</h3>
-          <p>Argus watches Mobula’s Solana launch feed and records X posts found in token metadata.</p>
-          <div class="feed" aria-hidden="true"></div>
-        </article>
-
-        <article class="card card-hash" data-reveal style="--d:1">
-          <span class="card-k">Artwork match</span>
-          <h3>Same meme, found.</h3>
-          <p>Exact and perceptual hashes against every indexed token.</p>
-          <div class="hash-compare" aria-hidden="true">
-            <div class="hgrid" data-hgrid="a"></div>
-            <div class="hmid"><span>dist</span><b data-hdist>0/64</b></div>
-            <div class="hgrid" data-hgrid="b"></div>
+        <div class="lens" data-reveal="200" data-lens>
+          <div class="x-ui" style="border:0">
+            <div class="lens-bar"><span>What X shows</span><span>x.com</span></div>
+            <div class="x-post">
+              <span class="x-av av-vio"></span>
+              <div class="x-body">
+                <div class="x-who"><b>chartless</b> <span>@chartless · 2h</span></div>
+                <div class="x-text">he's back and he never took the hat off $wif</div>
+                <div class="lens-img"><img src="assets/wif.png" alt="A meme image attached to the post"></div>
+                <div class="lens-counts"><span>41</span><span>212</span><span>1.9K</span><span>88K</span></div>
+              </div>
+            </div>
           </div>
-        </article>
-
-        <article class="card card-search" data-reveal style="--d:2">
-          <span class="card-k">Live search</span>
-          <h3>Beyond the index.</h3>
-          <p>Searches DEX Screener live. Every check makes it sharper.</p>
-          <div class="search-demo mono" aria-hidden="true"><span>“frog other side”</span><span class="caret"></span></div>
-        </article>
-
-        <article class="card card-safety" data-reveal style="--d:3">
-          <span class="card-k">Safety</span>
-          <h3>Red flags up front.</h3>
-          <p>Mint and freeze authority, holders, volume, age.</p>
-          <div class="auth-row">
-            <span class="tag ok">Mint renounced</span>
-            <span class="tag ok">No freeze</span>
-            <span class="tag warn">Freeze active</span>
+          <div class="lens-layer" data-lens-layer aria-hidden="true">
+            <div class="lens-bar"><span>What Argus sees</span><span>post 2127…6284</span></div>
+            <div class="x-post">
+              <span class="skip">SKIP</span>
+              <div class="x-body">
+                <div class="reads">reads this post only · replies ignored</div>
+                <div class="x-text" style="font-family:var(--font)">he's back and he never took the hat off <span class="weak-tk">$wif</span> <span class="weak-note">ticker · weak</span></div>
+                <div class="lens-img">
+                  <img src="assets/wif.png" alt="">
+                  <div class="hash-over" data-lens-bits></div>
+                  <span class="same-art">SAME ARTWORK · dist 2/64 → $WIF</span>
+                </div>
+                <div class="lens-flags"><span>MINT VERIFIED</span><span>NO FREEZE</span><span class="v">265,982 HOLDERS</span></div>
+              </div>
+            </div>
           </div>
-        </article>
+          <div class="lens-ring" data-lens-ring></div>
+        </div>
+      </section>
 
-        <article class="card card-private" data-reveal style="--d:4">
-          <span class="card-k">Privacy</span>
-          <h3>No wallet. Ever.</h3>
-          <p>Checks the post or profile you select. Inline previews are optional.</p>
-        </article>
-
-        <article class="card card-ways" data-reveal style="--d:5">
-          <div>
-            <span class="card-k">Four ways in</span>
-            <h3>However you click.</h3>
+      <div class="solid">
+        <!-- ================= EVIDENCE LADDER ================= -->
+        <section class="ladder" aria-label="Evidence ladder">
+          <div class="section-head">
+            <h2 class="h2" data-reveal="0">Six kinds of evidence. Ranked, never blended.</h2>
+            <div class="callout" data-reveal="100"><span>!</span><div><b>"No reliable match in the current index."</b><small>When the evidence is weak, Argus says so. It doesn't guess.</small></div></div>
           </div>
-          <div class="ways">
-            <span class="way"><img src="assets/logo.png" alt="">Eye on posts</span>
-            <span class="way">Toolbar icon</span>
-            <span class="way">Right-click</span>
-            <span class="keys" aria-label="Keyboard shortcut Alt Shift A"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>A</kbd></span>
+          <div class="rungs">
+            <div class="rung" style="--w:100%;--c:#5bf0a2"><span class="n">01</span><div><b>Explicit address</b><small>The mint is in the post</small></div><div class="meter"><i data-meter="0"></i></div><span class="lvl">Proof</span></div>
+            <div class="rung" style="--w:92%;--c:#5bf0a2"><span class="n">02</span><div><b>Token link</b><small>DEX, launchpad or explorer link</small></div><div class="meter"><i data-meter="90"></i></div><span class="lvl">Proof</span></div>
+            <div class="rung" style="--w:80%;--c:#a370ff"><span class="n">03</span><div><b>Links this post</b><small>Token metadata points back here</small></div><div class="meter"><i data-meter="180"></i></div><span class="lvl">Strong</span></div>
+            <div class="rung" style="--w:72%;--c:#a370ff"><span class="n">04</span><div><b>Same artwork</b><small>Pixel-identical image</small></div><div class="meter"><i data-meter="270"></i></div><span class="lvl">Strong</span></div>
+            <div class="rung" style="--w:48%;--c:#f6b24e"><span class="n">05</span><div><b>Similar artwork</b><small>Perceptual hash match</small></div><div class="meter"><i data-meter="360"></i></div><span class="lvl">Support</span></div>
+            <div class="rung" style="--w:18%;--c:#ff6b8a"><span class="n">06</span><div><b>Ticker text</b><small>A $TICKER mention</small></div><div class="meter"><i data-meter="450"></i></div><span class="lvl">Weak</span></div>
           </div>
-        </article>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================= STATS ================= -->
-    <section class="section container">
-      <div class="stats ticks" data-reveal>
-        <div class="stat"><b data-count="0">0</b><span>confident wrong matches</span></div>
-        <div class="stat"><b data-count="100" data-suffix="%">0</b><span>of answers had the right token</span></div>
-        <div class="stat"><b data-count="2029" data-format="comma">0</b><span>tokens in the test index</span></div>
-        <div class="stat"><b data-count="6">0</b><span>evidence types</span></div>
-      </div>
-      <p class="footnote" data-reveal>Held-out test on 50 public posts, 29 Nov 2026. Argus abstains when evidence is weak.</p>
-    </section>
+        <!-- ================= ENGINE ================= -->
+        <section id="engine" class="engine">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" data-scramble="700">03 / Engine</span>
+              <h2 class="h2" data-reveal="0">Awake before the post goes viral.</h2>
+            </div>
+            <p class="lead" data-reveal="100">An always-on launch watcher, an artwork index and live search that gets sharper with every check.</p>
+          </div>
+          <div class="bento">
+            <div class="tile wide" data-reveal="0">
+              <div class="tile-top"><span style="color:var(--violet-l)">Launch watcher</span><span class="live"><span class="dot dot-g" data-blink="1200"></span>Live</span></div>
+              <div class="tile-h">New Solana launches, read as they land.</div>
+              <div class="feed" data-feed aria-label="Illustrative launch feed"></div>
+            </div>
+            <div class="tile" data-reveal="120">
+              <span class="tile-k">Artwork match</span>
+              <div class="tile-h">Same meme, found.</div>
+              <p>Exact and perceptual hashes against every indexed token, with edge crops for wide and tall images.</p>
+              <div class="hashes" aria-hidden="true"><div class="hgrid" data-hash="a"></div><div class="hdist">DIST<b data-hash-dist>0/64</b></div><div class="hgrid" data-hash="b"></div></div>
+            </div>
+            <div class="tile" data-reveal="0">
+              <span class="tile-k">On-chain verify</span>
+              <div class="tile-h">Mints, not lookalikes.</div>
+              <p>Every address checked over Solana RPC. Mints are kept apart from wallets, pools and token accounts.</p>
+              <div class="pills"><span class="ok">SPL mint ✓</span><span class="ok">Token-2022 ✓</span><span class="no">Wallet</span><span class="no">Pool</span><span class="warn">Freeze active</span></div>
+            </div>
+            <div class="tile" data-reveal="120">
+              <span class="tile-k">Live search</span>
+              <div class="tile-h">Beyond the index.</div>
+              <p>Searches DEX Screener and Mobula live, checks what it finds for corroborating links and art, then indexes the verified mints.</p>
+              <div class="search-box">"dog never left hat"<i data-blink="900"></i></div>
+            </div>
+            <div class="tile tint" data-reveal="240">
+              <span class="tile-k">Inline previews · opt-in</span>
+              <div class="tile-h">Your feed, annotated.</div>
+              <p>Turn it on and recognized token references in visible posts get a chart strip, right in the timeline.</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat" data-reveal="0"><b data-count="0">0</b><span>Confident wrong matches</span></div>
+            <div class="stat" data-reveal="100"><b class="g" data-count="100" data-suffix="%">0%</b><span>Of answers had the right token</span></div>
+            <div class="stat" data-reveal="200"><b data-count="2029" data-comma>0</b><span>Tokens in the test index</span></div>
+            <div class="stat" data-reveal="300"><b data-count="50">0</b><span>Held-out public posts tested</span></div>
+          </div>
+          <p class="footnote">Held-out test on 50 public posts, 29 Nov 2026. Argus abstains when evidence is weak.</p>
+        </section>
 
-    <!-- ================= TOKEN ================= -->
-    <section id="token" class="section container token">
-      <div class="coin-stage" data-reveal>
-        <div class="coin-glow"></div>
-        <div class="coin">
-          <div class="coin-edge"></div>
-          <div class="coin-face front"><img src="assets/logo.png" alt="$ARGUS coin"></div>
-          <div class="coin-face back"><span>$ARGUS</span></div>
+        <!-- ================= FOUR WAYS IN ================= -->
+        <section class="ways" aria-label="Four ways in">
+          <div class="ways-head">
+            <span class="eyebrow" data-scramble="700">04 / Four ways in</span>
+            <h2 class="h2" data-reveal="0">However you click.</h2>
+          </div>
+          <div class="ways-grid">
+            <div class="way" data-reveal="0">
+              <span class="n">→ 01</span>
+              <div class="way-art x"><svg><use href="#i-like"/></svg><svg><use href="#i-views"/></svg><span class="way-eye" data-float="4"><svg><use href="#i-eye"/></svg></span></div>
+              <h3>The eye on posts</h3>
+              <p>Turn on Argus buttons on X once. Every post's action row gets the eye.</p>
+            </div>
+            <div class="way" data-reveal="100">
+              <span class="n">→ 02</span>
+              <div class="way-art chrome"><div class="omni"><span>x.com/night_oracle/status/…</span><img data-float="3" src="assets/logo.png" alt=""></div></div>
+              <h3>Toolbar icon</h3>
+              <p>Open any post and click Argus in Chrome's toolbar.</p>
+            </div>
+            <div class="way" data-reveal="200">
+              <span class="n">→ 03</span>
+              <div class="way-art x"><div class="ctx"><div>Save image as…</div><div class="hl"><img src="assets/logo.png" alt="">Check this post with Argus</div></div></div>
+              <h3>Right-click</h3>
+              <p>On a post's image or timestamp, anywhere on x.com.</p>
+            </div>
+            <div class="way tint" data-reveal="300">
+              <span class="n">→ 04</span>
+              <div class="way-art keys"><span class="keycap">⌥</span><span class="keycap">⇧</span><span class="keycap hot">A</span></div>
+              <h3>Keyboard</h3>
+              <p>⌥⇧A on an open post. Rebind it in Chrome's shortcuts.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= NO WALLET ================= -->
+        <section class="nowallet" aria-label="Privacy">
+          <h2 class="giant" data-scramble="1400">No wallet. <span class="glow">Ever.</span></h2>
+          <div class="privacy-table">
+            <div data-reveal="0"><span>Reads</span><span>Only the post or profile you select</span></div>
+            <div data-reveal="80"><span>Inline previews</span><span>Off until you turn them on</span></div>
+            <div data-reveal="160"><span>Saved calls · tracked wallets</span><span>Stay in Chrome</span></div>
+            <div data-reveal="240"><span>Signing · approvals</span><span class="noise" data-b58="12">x</span></div>
+          </div>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section id="faq" class="faq">
+          <div class="faq-head">
+            <span class="eyebrow" data-scramble="700">05 / FAQ</span>
+            <h2 class="h2" data-reveal="0">Questions.</h2>
+          </div>
+          <div class="faq-list">
+            <details><summary>Does Argus need my wallet?</summary><p>No. It never connects to a wallet and never asks for one.</p></details>
+            <details><summary>What does it read on X?</summary><p>A check sends the post you select, or a profile's handle and token references, to Argus. If you turn on inline previews, recognized token references in visible posts are checked automatically. Details are in the <a href="privacy.html">privacy policy</a>.</p></details>
+            <details><summary>Is it always right?</summary><p>No tool is. When the evidence is weak, Argus says "No reliable match in the current index." instead of guessing.</p></details>
+            <details><summary>Is a match a buy signal?</summary><p>No. It tells you which token is tied to a post and why. Not financial advice.</p></details>
+            <details><summary>Where do the KOL and price numbers come from?</summary><p>Price history and holder data come from Mobula and DEX Screener. Wallet activity is checked against a directory of known trader wallets.</p></details>
+            <details><summary>Which browsers?</summary><p>Chrome 116 or newer on macOS, Windows and Linux. Install it from the <a data-link="chrome" href="https://chromewebstore.google.com/detail/argus/aebcfkaaiifadhkgigmhjapgjlaiedfb" target="_blank" rel="noopener">Chrome Web Store</a>.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= FINAL CTA ================= -->
+      <section id="get" class="final">
+        <div class="final-eye" data-eye="7" data-eye-y=".64" aria-hidden="true">
+          <svg viewBox="7 1 82 72"><path d="M48 7 83.5 68.5H12.5Z" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M28 48Q48 29.2 68 48 48 66.8 28 48Z" fill="currentColor"/><g data-pupil><circle cx="48" cy="48" r="9.5" fill="#761cf4"/><circle cx="48" cy="48" r="3.8" fill="#100d18"/><circle cx="45.5" cy="45.5" r="1.4" fill="#faeed7" opacity=".8"/></g></svg>
         </div>
-        <div class="coin-shadow"></div>
-      </div>
+        <h2 data-scramble="1600"><span>Stop guessing.</span><span class="dim">Start seeing.</span></h2>
+        <div data-reveal="200"><a class="btn-cream" data-link="chrome" href="https://chromewebstore.google.com/detail/argus/aebcfkaaiifadhkgigmhjapgjlaiedfb" target="_blank" rel="noopener" data-hover-scramble>Add Argus to Chrome <span class="arrow">→</span></a></div>
+        <span class="note">Chrome 116+ · macOS · Windows · Linux</span>
+      </section>
+    </main>
 
-      <div class="token-copy" data-reveal>
-        <span class="label">04 — Token</span>
-        <h2>$ARGUS</h2>
-        <p>The native token of Argus. Launch details come only from official channels.</p>
-        <div class="ca ticks">
-          <div><small>Contract address</small><span class="mono" data-ca>Not launched yet</span></div>
-          <button class="btn btn-ghost btn-sm" data-copy-ca disabled>Copy</button>
-        </div>
-        <div class="token-actions">
-          <a class="btn btn-ghost" data-link="x" href="#">X</a>
-          <a class="btn btn-ghost" data-link="telegram" href="#">Telegram</a>
-        </div>
-        <p class="warn">Argus never DMs you or asks for your wallet or seed phrase.</p>
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="footer-row">
+        <span>Shows which token a post refers to and why. Not financial advice.</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a data-link="x" href="https://x.com/JoinArgus" target="_blank" rel="noopener" data-hover-scramble>X</a>
+          <a data-link="chrome" href="https://chromewebstore.google.com/detail/argus/aebcfkaaiifadhkgigmhjapgjlaiedfb" target="_blank" rel="noopener" data-hover-scramble>Chrome Web Store</a>
+          <a href="support.html" data-hover-scramble>Support</a>
+          <a href="privacy.html" data-hover-scramble>Privacy</a>
+        </nav>
       </div>
-    </section>
-
-    <!-- ================= FAQ ================= -->
-    <section id="faq" class="section container faq">
-      <header class="section-head" data-reveal>
-        <span class="label">05 — FAQ</span>
-        <h2>Questions.</h2>
-      </header>
-      <div class="faq-list" data-reveal>
-        <details open><summary>Does Argus need my wallet?<i></i></summary><p>No. It never connects to a wallet.</p></details>
-        <details><summary>What does it read on X?<i></i></summary><p>A check sends the post you select or the profile’s displayed handle and token references to Argus. If you enable inline previews, Argus automatically checks recognized token references in visible posts.</p></details>
-        <details><summary>Where can I install Argus?<i></i></summary><p data-chrome-release>The Chrome Web Store release is in preparation.</p></details>
-        <details><summary>Is it always right?<i></i></summary><p>No tool is. When evidence is weak, Argus says “No reliable match” instead of guessing.</p></details>
-        <details><summary>Is a match a buy signal?<i></i></summary><p>No. It tells you which token is tied to a post and why. Not financial advice.</p></details>
-        <details><summary>Which browsers?<i></i></summary><p>Chrome 116 or newer on macOS, Windows and Linux.</p></details>
-      </div>
-    </section>
-
-    <!-- ================= CTA ================= -->
-    <section class="section container">
-      <div class="final ticks" data-reveal>
-        <img class="final-eye" src="assets/logo.png" alt="">
-        <h2>Stop guessing. <span class="dim">Start seeing.</span></h2>
-        <div class="hero-actions center">
-          <a class="btn btn-primary btn-lg" data-link="chrome" href="#faq">Chrome release info
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer container">
-    <div class="footer-top">
-      <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="24" height="24"><span class="wordmark">ARGUS</span></a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#product">Product</a>
-        <a href="#features">Features</a>
-        <a href="#token">$ARGUS</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a data-link="x" href="#">X</a>
-        <a data-link="telegram" href="#">Telegram</a>
-      </nav>
-    </div>
-    <p class="disclaimer">Argus shows which token a post refers to and why. It does not endorse tokens. Not financial advice.</p>
-    <p class="copyright">© <span data-year>2026</span> Argus</p>
-  </footer>
+      <div class="wordmark-xl" data-reveal="0" aria-hidden="true">ARGUS</div>
+    </footer>
+  </div>
+</div>
 </body>
 </html>

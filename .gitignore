@@ -11,3 +11,4 @@ eval/fixtures/http/artwork/
 eval/fixtures/http/post_images/
 fixtures/http/artwork/
 fixtures/http/post_images/
+.DS_Store

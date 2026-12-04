@@ -1,6 +1,11 @@
+/* Support and privacy pages: same tokens and type as the landing page (styles.css). */
 .info-page {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 75% 0%, #211239, transparent 34rem), var(--bg);
+  font-family: var(--font);
+  background:
+    radial-gradient(50% 40% at 80% 0%, rgba(118, 28, 244, 0.22), transparent 70%),
+    radial-gradient(40% 30% at 0% 100%, rgba(118, 28, 244, 0.1), transparent 70%),
+    var(--bg);
 }
 
 .info-shell {
@@ -9,57 +14,99 @@
 }
 
 .info-nav {
-  min-height: 68px;
+  display: flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--hair);
 }
 
 .info-nav .footer-links {
-  flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 10px 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.info-nav .footer-links a[aria-current='page'] {
+  color: var(--cream);
+}
+
+.info-nav .info-cta {
+  padding: 9px 13px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.info-nav .info-cta:hover {
+  background: var(--violet-l);
+  color: var(--bg);
 }
 
 .info-main {
-  padding-block: clamp(36px, 8vw, 84px);
+  padding-block: clamp(40px, 8vw, 96px);
+}
+
+.info-main .label {
+  color: var(--violet-l);
 }
 
 .info-main h1 {
-  margin: 0;
-  font-size: clamp(2.4rem, 8vw, 4.25rem);
-  line-height: 1.05;
+  margin: 14px 0 0;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.045em;
 }
 
 .info-main .intro {
-  margin: 20px 0 36px;
-  color: var(--ivory-2);
+  margin: 20px 0 40px;
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 .info-main section {
-  padding-block: 22px;
-  border-top: 1px solid var(--line);
+  padding-block: 24px;
+  border-top: 1px solid var(--hair);
 }
 
 .info-main h2 {
   margin: 0 0 10px;
-  font-size: 1.25rem;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .info-main section p,
 .info-main section li {
-  color: var(--ivory-2);
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.info-main strong {
+  color: var(--cream);
 }
 
 .info-main section p:last-child {
   margin-bottom: 0;
 }
 
+.info-main ul {
+  padding-left: 20px;
+}
+
 .info-main li + li {
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .info-main a {
-  color: var(--violet-hi);
+  color: var(--violet-l);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
